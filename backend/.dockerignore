@@ -1,0 +1,8 @@
+.air.toml
+tmp/
+server
+*.exe
+.git
+.gitignore
+Dockerfile
+.dockerignore

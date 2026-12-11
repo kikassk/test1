@@ -1,0 +1,126 @@
+import { Link } from "react-router-dom"
+import { motion } from "framer-motion"
+import { Sparkles, ListChecks, ArrowUpRight, ScanSearch } from "lucide-react"
+import { Reveal, SplitText } from "../../anim/motion"
+
+/**
+ * Инструменты: квиз-расчёт, трекер заявки, чек-лист документов.
+ */
+export function ToolsSection() {
+  return (
+    <section id="quiz" className="relative bg-canvas py-20 md:py-28 overflow-hidden scroll-mt-24 border-t border-line">
+      <div className="relative mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
+        <Reveal className="flex items-center gap-4 mb-10">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
+            05 / Инструменты
+          </span>
+          <span className="h-px flex-1 bg-line" aria-hidden="true" />
+        </Reveal>
+
+        <Reveal className="mb-12 max-w-3xl">
+          <h2 className="font-display font-semibold text-4xl sm:text-5xl lg:text-[56px] leading-[1.02] text-ink">
+            <SplitText text="ПОПРОБУЙТЕ САМИ" stagger={0.018} />
+          </h2>
+          <p className="mt-5 text-ink-500 max-w-xl leading-relaxed">
+            Расчёт, трекер и чек-лист — бесплатно и без регистрации.
+          </p>
+        </Reveal>
+
+        <div className="grid lg:grid-cols-12 gap-4">
+          {/* Расчёт — большая панель */}
+          <Reveal className="lg:col-span-7">
+            <Link
+              to="/order"
+              className="group block h-full relative overflow-hidden rounded-lg bg-ink text-white p-8 lg:p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-pop"
+            >
+              <div className="relative">
+                <div className="w-12 h-12 rounded-md border border-white/20 flex items-center justify-center mb-6 transition-colors duration-300 group-hover:bg-white group-hover:text-ink">
+                  <Sparkles className="w-6 h-6" aria-hidden="true" />
+                </div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50 mb-3">
+                  Расчёт · 1 минута
+                </div>
+                <h3 className="font-display font-semibold text-3xl lg:text-4xl mb-4">
+                  Расчёт стоимости
+                  <br />и план действий
+                </h3>
+                <p className="text-white/60 max-w-md leading-relaxed mb-8">
+                  Укажите количество человек и телефон — покажем стоимость
+                  с семейной скидкой и перезвоним в рабочее время.
+                </p>
+                <span className="inline-flex items-center gap-2 text-sm font-medium border-b border-white/40 pb-1 group-hover:border-white transition-colors">
+                  Рассчитать стоимость
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+
+          {/* Трекер и чек-лист */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            <Reveal delay={0.08}>
+              <Link
+                to="/track"
+                id="tracker"
+                className="group block relative overflow-hidden rounded-lg bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
+              >
+                <div className="flex items-start justify-between mb-5">
+                  <div className="w-11 h-11 rounded-md bg-canvas border border-line text-ink flex items-center justify-center transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
+                    <ScanSearch className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                    по ссылке-доступу
+                  </span>
+                </div>
+                <h3 className="font-display font-semibold text-xl text-ink mb-2">
+                  Трекер заявки
+                </h3>
+                <p className="text-sm text-ink-500 leading-relaxed">
+                  Ссылка для отслеживания появляется после отправки заявки —
+                  по ней вы видите этап: от получения до подачи в госорган.
+                </p>
+
+                <div className="mt-5 flex items-center gap-1.5" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((n) => (
+                    <motion.div
+                      key={n}
+                      className={`h-1 flex-1 rounded-full ${n < 3 ? "bg-accent" : "bg-line"}`}
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.15 * n, duration: 0.4, ease: [0.22, 0.72, 0.2, 1] }}
+                      style={{ originX: 0 }}
+                    />
+                  ))}
+                </div>
+              </Link>
+            </Reveal>
+
+            <Reveal delay={0.16}>
+              <Link
+                to="/checklist"
+                className="group block relative overflow-hidden rounded-lg bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift lg:translate-x-6"
+              >
+                <div className="w-11 h-11 rounded-md bg-canvas border border-line text-ink flex items-center justify-center mb-5 transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
+                  <ListChecks className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <h3 className="font-display font-semibold text-xl text-ink mb-2">
+                  Чек-лист документов
+                </h3>
+                <p className="text-sm text-ink-500 leading-relaxed">
+                  Отметьте, что уже есть на руках — получите персональный список
+                  недостающего и сроки.
+                </p>
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+
+        <Reveal delay={0.2} className="mt-8 text-xs text-muted leading-relaxed max-w-2xl">
+          Инструменты носят справочный характер и не заменяют консультацию
+          специалиста. Расчёт не является публичной офертой.
+        </Reveal>
+      </div>
+    </section>
+  )
+}

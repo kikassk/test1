@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased font-sans;
+    overflow-x: hidden;
+    font-feature-settings: "ss01" on;
+  }
+  ::selection {
+    @apply bg-accent text-white;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid #785039;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden
+      bg-ink text-white px-6 py-3.5 rounded-md font-semibold text-sm
+      transition-colors duration-300 active:scale-[0.98];
+  }
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #785039;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(.22,.72,.2,1);
+  }
+  .btn-primary:hover::before {
+    transform: scaleX(1);
+  }
+  .btn-primary > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2.5
+      border border-line-strong text-ink px-6 py-3.5 rounded-md font-semibold text-sm
+      bg-transparent transition-all duration-300
+      hover:border-ink hover:bg-surface hover:shadow-card;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-ink px-4 py-2 text-sm font-medium
+      transition-colors duration-300 hover:text-accent;
+  }
+
+  /* Пилюля-надзаголовок секции */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 rounded-full border border-line
+      bg-surface/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em]
+      text-ink-500 backdrop-blur-sm;
+  }
+  .eyebrow-dark {
+    @apply border-white/15 bg-white/5 text-white/60;
+  }
+
+  /* Поле ввода в новой форме */
+  .field {
+    @apply w-full rounded-md border border-line bg-canvas px-4 py-3.5 text-sm text-ink
+      outline-none transition-colors placeholder:text-muted
+      focus:border-accent focus:ring-1 focus:ring-accent;
+  }
+
+  .form-panel {
+    @apply relative overflow-hidden rounded-xl border border-line/90 bg-surface shadow-card;
+    background-image:
+      radial-gradient(ellipse at 100% 0%, rgba(229, 206, 183, 0.58), transparent 40%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(251, 247, 241, 0.92));
+  }
+
+  .form-input {
+    @apply w-full rounded-lg border border-line-strong/70 bg-white/55 px-4 py-3.5 text-sm text-ink
+      outline-none transition-all duration-300 placeholder:text-muted/80
+      focus:border-accent focus:bg-white/85 focus:ring-4 focus:ring-accent/10;
+    box-shadow: inset 0 1px 2px rgba(52, 39, 31, 0.035);
+  }
+
+  .form-label {
+    @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-500;
+  }
+
+  .form-checkbox {
+    @apply h-4 w-4 shrink-0 rounded border-line-strong text-accent focus:ring-accent/20;
+  }
+
+  /* Мягкая карточка */
+  .card-soft {
+    @apply rounded-4xl border border-line/80 bg-surface;
+  }
+
+  .section-dark {
+    @apply bg-ink text-white;
+  }
+
+  .section-light {
+    @apply bg-canvas text-ink;
+  }
+
+  .hero-arch {
+    border-radius: 48% 48% 14px 14px;
+  }
+
+  .paper-panel {
+    background:
+      radial-gradient(ellipse at 82% 0%, rgba(229, 206, 183, 0.72), transparent 42%),
+      #FBF7F1;
+  }
+
+  .label-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-1 hover:shadow-lift;
+  }
+}
+
+@layer utilities {
+  .text-outline {
+    -webkit-text-stroke: 1.5px rgba(52,39,31, 0.24);
+    color: transparent;
+  }
+
+  .text-outline-accent {
+    -webkit-text-stroke: 1.5px rgba(154,107,78, 0.55);
+    color: transparent;
+  }
+
+  /* Тонкая линия-разделитель, «прорисовывается» при появлении */
+  .rule-in {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(.22,.72,.2,1);
+  }
+  .rule-in.is-visible {
+    transform: scaleX(1);
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Soft warm toning keeps photography aligned with the sand-and-walnut palette. */
+  .photo-warm {
+    filter: saturate(0.84) sepia(0.08) contrast(1.02) brightness(1);
+  }
+
+  /* Лёгкая зернистая фактура песочных оттенков */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Плавное проявление фото при загрузке */
+  .img-in {
+    opacity: 0;
+    transition: opacity 0.9s cubic-bezier(.22,.72,.2,1);
+  }
+  .img-in.is-loaded {
+    opacity: 1;
+  }
+
+  /* Мягкое сияние под заголовками/карточками */
+  .halo {
+    background: radial-gradient(closest-side, rgba(181, 133, 95, 0.24), rgba(181, 133, 95, 0));
+  }
+
+  /* Fine grain dots form a soft circular motif rather than a square grid. */
+  .dotted-ring {
+    background-image: radial-gradient(circle, rgba(154, 107, 78, 0.36) 1px, transparent 1px);
+    background-size: 8px 8px;
+    mask-image: radial-gradient(circle, black 0 44%, transparent 70%);
+  }
+}
+
+/* Low-contrast warm scrollbar. */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FBF7F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #C1AD99;
+  border-radius: 999px;
+  border: 2px solid #FBF7F1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9A6B4E;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
