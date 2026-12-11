@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Reveal, SplitText } from "../../anim/motion"
+import { Reveal, SplitText, Stagger, StaggerItem } from "../../anim/motion"
 
 const faqs = [
   {
@@ -34,7 +34,7 @@ export function FaqStrip() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="relative bg-canvas py-20 md:py-28 scroll-mt-24 border-t border-line">
+    <section id="faq" className="relative bg-canvas py-20 md:py-28 scroll-mt-24 border-t border-line sec-round-t">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <Reveal className="flex items-center gap-4 mb-10">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -49,12 +49,12 @@ export function FaqStrip() {
           </h2>
         </Reveal>
 
-        <div className="border-t border-line">
+        <Stagger className="border-t border-line" gap={0.05} amount={0.1}>
           {faqs.map((item, i) => {
             const isOpen = open === i
             const panelId = `faq-panel-${i}`
             return (
-              <Reveal key={item.q} delay={i * 0.04} direction="none">
+              <StaggerItem key={item.q} y={16}>
                 <div
                   className={`group relative overflow-hidden border-b border-line transition-colors duration-300 ${
                     isOpen ? "bg-surface" : "hover:bg-surface/60"
@@ -122,10 +122,10 @@ export function FaqStrip() {
                     )}
                   </AnimatePresence>
                 </div>
-              </Reveal>
+              </StaggerItem>
             )
           })}
-        </div>
+        </Stagger>
       </div>
     </section>
   )

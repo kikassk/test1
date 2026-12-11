@@ -159,6 +159,23 @@
     @apply bg-canvas text-ink;
   }
 
+  /* Крупные скругления секций с наездом на предыдущую — визуальный приём образца */
+  .sec-round-t {
+    border-radius: 56px 56px 0 0;
+    margin-top: -34px;
+    position: relative;
+  }
+  .sec-round-b {
+    border-radius: 0 0 56px 56px;
+    position: relative;
+  }
+  .sec-round-both {
+    border-radius: 56px;
+    position: relative;
+  }
+
+  /* Асимметричный радиус карточки: один угол «хвост» — см. @layer utilities */
+
   .hero-arch {
     border-radius: 48% 48% 14px 14px;
   }
@@ -180,6 +197,20 @@
 }
 
 @layer utilities {
+  /* Асимметричный радиус — «хвост» образца; должен идти после rounded-* */
+  .radius-br-lg {
+    border-radius: 34px 34px 110px 34px;
+  }
+  .radius-tr-lg {
+    border-radius: 34px 110px 34px 34px;
+  }
+  .radius-bl-lg {
+    border-radius: 34px 34px 34px 110px;
+  }
+  .radius-photo {
+    border-radius: 40px 40px 120px 40px;
+  }
+
   .text-outline {
     -webkit-text-stroke: 1.5px rgba(52,39,31, 0.24);
     color: transparent;
@@ -208,6 +239,26 @@
     background-clip: text;
     color: transparent;
     animation: gradientPan 7s ease infinite;
+  }
+
+  /* Курсивный serif-акцент внутри заголовка — визуальный приём образца */
+  .em {
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: #9A6B4E;
+  }
+  .em-ink {
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  /* Курсивный акцент на тёмном фоне */
+  .em-on-dark {
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: #E8D3B4;
   }
 
   /* Блик, пробегающий по кнопке/карточке при наведении */

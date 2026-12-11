@@ -245,6 +245,116 @@ export function Parallax({
   )
 }
 
+/** Контейнер для каскадного (stagger) въезда дочерних элементов. */
+export function Stagger({
+  children,
+  className = "",
+  delay = 0,
+  gap = 0.08,
+  amount = 0.3,
+}: {
+  children: ReactNode
+  className?: string
+  delay?: number
+  gap?: number
+  amount?: number
+}) {
+  const reduceMotion = useReducedMotion()
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount }}
+      variants={{
+        hidden: {},
+        show: { transition: { staggerChildren: reduceMotion ? 0 : gap, delayChildren: reduceMotion ? 0 : delay } },
+      }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/** Элемент для Stagger: мягкое появление с лёгким размытием. */
+export function StaggerItem({
+  children,
+  className = "",
+  y = 26,
+}: {
+  children: ReactNode
+  className?: string
+  y?: number
+}) {
+  const reduceMotion = useReducedMotion()
+  return (
+    <motion.div
+      className={className}
+      variants={{
+        hidden: reduceMotion ? { opacity: 0 } : { opacity: 0, y, filter: "blur(6px)" },
+        show: {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          transition: { duration: 0.7, ease: [0.22, 0.72, 0.2, 1] },
+        },
+      }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/** Появление с размытием — для блоков, которые не нуждаются в сдвиге. */
+export function BlurIn({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode
+  className?: string
+  delay?: number
+}) {
+  const reduceMotion = useReducedMotion()
+  return (
+    <motion.div
+      className={className}
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, filter: "blur(10px)", scale: 1.02 }}
+      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, filter: "blur(0px)", scale: 1 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.85, delay, ease: [0.22, 0.72, 0.2, 1] }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/** Независимо «дышащий» блок — лёгкое парение вверх-вниз. */
+export function Float({
+  children,
+  className = "",
+  range = 10,
+  duration = 6,
+}: {
+  children: ReactNode
+  className?: string
+  range?: number
+  duration?: number
+}) {
+  const reduceMotion = useReducedMotion()
+  if (reduceMotion) return <div className={className}>{children}</div>
+  return (
+    <motion.div
+      className={className}
+      animate={{ y: [-range, range, -range] }}
+      transition={{ duration, ease: "easeInOut", repeat: Infinity }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/** Счётчик с «прокруткой» цифр и форматированием (100 000 ₽). */
 export function useElementProgress(ref: React.RefObject<HTMLElement | null>) {
   const { scrollYProgress } = useScroll({
     target: ref,

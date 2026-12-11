@@ -1,5 +1,5 @@
 import { Check } from "lucide-react"
-import { Reveal, SplitText } from "../../anim/motion"
+import { Reveal, SplitText, Stagger, StaggerItem, Tilt } from "../../anim/motion"
 
 const standards = [
   {
@@ -22,7 +22,7 @@ const standards = [
 
 export function WorkStandards() {
   return (
-    <section className="relative border-t border-line bg-blush py-16 md:py-24">
+    <section className="relative border-t border-line bg-blush py-16 md:py-24 sec-round-t">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <Reveal className="mb-10 flex items-center gap-4">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -36,14 +36,15 @@ export function WorkStandards() {
             <SplitText text="ПОНЯТНЫЕ УСЛОВИЯ БЕЗ НЕОБОСНОВАННЫХ ОБЕЩАНИЙ" stagger={0.012} />
           </h2>
           <p className="mt-5 max-w-2xl leading-relaxed text-ink-500">
-            Помогаем с подготовкой и сопровождением, а полномочия по принятию решения остаются у государственного органа.
+            Помогаем с подготовкой и сопровождением, а полномочия по принятию решения <span className="em">остаются у государственного органа</span>.
           </p>
         </Reveal>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {standards.map((item, index) => (
-            <Reveal key={item.title} delay={index * 0.06}>
-              <article className="group relative h-full overflow-hidden glass rounded-2xl p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-lift">
+        <Stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" gap={0.09}>
+          {standards.map((item) => (
+            <StaggerItem key={item.title}>
+              <Tilt max={6} className="h-full">
+              <article className="group relative h-full overflow-hidden glass rounded-2xl p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-lift radius-tr-lg">
                 <span
                   className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-accent/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
                   aria-hidden="true"
@@ -54,9 +55,10 @@ export function WorkStandards() {
                 <h3 className="relative mt-5 font-display text-lg font-semibold text-ink transition-colors duration-300 group-hover:text-accent">{item.title}</h3>
                 <p className="relative mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
               </article>
-            </Reveal>
+              </Tilt>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   )

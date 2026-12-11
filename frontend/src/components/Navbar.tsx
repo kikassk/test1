@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
-import { Menu, X, Phone, Mail, ChevronDown, ArrowUpRight } from "lucide-react"
+import { Menu, X, Phone, ChevronDown, ArrowUpRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { openLeadModal } from "./LeadModal"
 
@@ -48,65 +48,84 @@ export function Navbar() {
     }
   }
 
+  /** Активный пункт: точное совпадение пути либо якорь видимой секции на главной */
+  const [activeHash, setActiveHash] = useState("")
+
+  useEffect(() => {
+    if (location.pathname !== "/") {
+      setActiveHash("")
+      return
+    }
+    const anchors = navLinks.filter((l) => l.to.startsWith("/#")).map((l) => l.to.slice(1))
+    const onSpy = () => {
+      const line = 160
+      let current = ""
+      for (const hash of anchors) {
+        const el = document.querySelector(hash)
+        if (!el) continue
+        if (el.getBoundingClientRect().top <= line) current = hash
+      }
+      setActiveHash(current)
+    }
+    onSpy()
+    window.addEventListener("scroll", onSpy, { passive: true })
+    return () => window.removeEventListener("scroll", onSpy)
+  }, [location.pathname])
+
+  const isActive = (to: string) =>
+    to.startsWith("/#") ? location.pathname === "/" && activeHash === to.slice(1) : location.pathname === to
+
   return (
     <>
       <motion.header
-        initial={{ y: -64, opacity: 0 }}
+        initial={{ y: -72, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 0.72, 0.2, 1] }}
-        className={`fixed top-0 z-50 w-full border-b border-white/10 bg-ink/95 backdrop-blur-xl transition-all duration-500 ${
-          scrolled ? "shadow-card" : ""
-        }`}
+        transition={{ duration: 0.65, ease: [0.22, 0.72, 0.2, 1] }}
+        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-3.5"
       >
-        {/* Верхняя тонкая строка: контакты и режим работы (только десктоп) */}
-        <div className="hidden border-b border-white/10 lg:block">
-          <div className="mx-auto flex max-w-wrap items-center justify-between gap-6 px-8 py-1.5 text-[11px] xl:px-12">
-            <div className="flex items-center gap-5">
-              <a
-                href="tel:+74950000000"
-                className="flex items-center gap-1.5 whitespace-nowrap text-canvas/70 transition-colors hover:text-white"
-              >
-                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                +7 (495) 000-00-00
-              </a>
-              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
-              <a
-                href="mailto:info@registrationpro.ru"
-                className="hidden items-center gap-1.5 whitespace-nowrap text-canvas/60 transition-colors hover:text-white xl:flex"
-              >
-                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                info@registrationpro.ru
-              </a>
-            </div>
-            <div className="flex items-center gap-5 whitespace-nowrap text-canvas/50">
-              <span>Пн–Пт 9:00–19:00 · Сб 10:00–16:00</span>
-              <span className="hidden h-3 w-px bg-white/15 xl:block" aria-hidden="true" />
-              <span className="hidden xl:inline">Москва и Московская область</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Основной ряд: логотип, навигация, CTA */}
-        <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-8 xl:px-12">
-          <div className="flex items-center justify-between gap-4 py-3">
+        <div
+          className={`mx-auto max-w-wrap rounded-[22px] border border-line bg-[#FAF7F1]/92 backdrop-blur-xl transition-all duration-500 ${
+            scrolled ? "shadow-lift" : "shadow-card"
+          }`}
+        >
+          <div className="flex items-center justify-between gap-4 px-4 py-2.5 sm:px-5 lg:px-6">
             <Link to="/" className="flex shrink-0 items-center gap-2.5 group" aria-label="Регистрация PRO — на главную">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent transition-colors duration-300 group-hover:bg-accent-hover">
-                <span className="text-white font-display font-bold text-sm">Р</span>
-              </div>
-              <span className="font-display text-lg tracking-tight text-canvas">
-                Регистрация<span className="text-accent-soft">PRO</span>
+              <motion.div
+                whileHover={{ rotate: -8, scale: 1.06 }}
+                transition={{ type: "spring", stiffness: 320, damping: 16 }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-white"
+              >
+                <span className="font-display font-bold text-sm">Р</span>
+              </motion.div>
+              <span className="leading-tight">
+                <span className="block font-display text-[15px] font-semibold tracking-tight text-ink">
+                  Регистрация<span className="text-accent">PRO</span>
+                </span>
+                <span className="block text-[8px] font-semibold uppercase tracking-[0.18em] text-muted">
+                  Москва и область
+                </span>
               </span>
             </Link>
 
-            <nav className="hidden lg:flex min-w-0 items-center gap-4 xl:gap-6" aria-label="Основная навигация">
+            <nav className="hidden lg:flex min-w-0 items-center gap-5 xl:gap-7" aria-label="Основная навигация">
               {navLinks.slice(0, 3).map((l) => (
                 <button
                   key={l.label}
                   onClick={() => (l.to.startsWith("/#") ? goSection(l.to.slice(1)) : navigate(l.to))}
-                  className="group relative whitespace-nowrap text-sm font-medium text-canvas/70 transition-colors duration-300 hover:text-white"
+                  className={`group relative whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors duration-300 ${
+                    isActive(l.to) ? "text-accent" : "text-ink-700 hover:text-accent"
+                  }`}
                 >
+                  {isActive(l.to) && (
+                    <motion.span
+                      layoutId="nav-active"
+                      className="absolute inset-0 -z-10 rounded-full bg-accent/10"
+                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                      aria-hidden="true"
+                    />
+                  )}
                   {l.label}
-                  <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-accent-soft transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
                 </button>
               ))}
 
@@ -119,7 +138,7 @@ export function Navbar() {
                   onClick={() => setArticlesOpen((v) => !v)}
                   aria-expanded={articlesOpen}
                   aria-haspopup="true"
-                  className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-canvas/70 transition-colors duration-300 hover:text-white"
+                  className="flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold text-ink-700 transition-colors duration-300 hover:text-accent"
                 >
                   Статьи
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${articlesOpen ? "rotate-180" : ""}`} />
@@ -154,28 +173,47 @@ export function Navbar() {
                 <button
                   key={l.label}
                   onClick={() => (l.to.startsWith("/#") ? goSection(l.to.slice(1)) : navigate(l.to))}
-                  className="group relative whitespace-nowrap text-sm font-medium text-canvas/70 transition-colors duration-300 hover:text-white"
+                  className={`group relative whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors duration-300 ${
+                    isActive(l.to) ? "text-accent" : "text-ink-700 hover:text-accent"
+                  }`}
                 >
+                  {isActive(l.to) && (
+                    <motion.span
+                      layoutId="nav-active"
+                      className="absolute inset-0 -z-10 rounded-full bg-accent/10"
+                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                      aria-hidden="true"
+                    />
+                  )}
                   {l.label}
-                  <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-accent-soft transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
                 </button>
               ))}
             </nav>
 
-            <div className="hidden shrink-0 items-center gap-3 lg:flex">
-              <button
+            <div className="hidden shrink-0 items-center gap-4 lg:flex">
+              <a
+                href="tel:+74950000000"
+                className="hidden whitespace-nowrap text-[13px] font-semibold text-ink-700 transition-colors hover:text-accent xl:flex xl:items-center xl:gap-1.5"
+              >
+                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                +7 (495) 000-00-00
+              </a>
+              <motion.button
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => openLeadModal("header")}
-                className="btn-primary !bg-accent shrink-0 whitespace-nowrap"
+                className="btn-primary shrink-0 whitespace-nowrap !bg-ink px-5 py-2.5 text-[12px]"
                 data-lead="header"
               >
-                <span className="hidden xl:inline">Рассчитать стоимость</span>
-                <span className="xl:hidden">Расчёт</span>
+                <span className="hidden xl:inline">Связаться с нами</span>
+                <span className="xl:hidden">Связаться</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </motion.button>
             </div>
 
             <button
-              className="p-2 text-canvas lg:hidden"
+              className="p-2 text-ink lg:hidden"
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? "Закрыть меню" : "Открыть меню"}
               aria-expanded={isOpen}

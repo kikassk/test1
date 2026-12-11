@@ -38,7 +38,9 @@ export function PhotoBand() {
         </Reveal>
 
         <h2 className="font-display font-semibold text-3xl sm:text-5xl lg:text-[56px] leading-[1.04] text-white max-w-4xl">
-          <SplitText text="СПОКОЙНО, ПО ЗАКОНУ, БЕЗ СУЕТЫ" stagger={0.016} />
+          <SplitText text="СПОКОЙНО, ПО ЗАКОНУ," stagger={0.016} />
+          <br className="hidden sm:block" />{" "}
+          <span className="em-on-dark">без суеты</span>
         </h2>
 
         <Reveal delay={0.25} className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4 max-w-3xl">

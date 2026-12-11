@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import { ArrowRight, ArrowUpRight, FileText, Check } from "lucide-react"
-import { Reveal, SplitText } from "../anim/motion"
+import { Reveal, SplitText, Tilt, BlurIn } from "../anim/motion"
 import { Breadcrumbs } from "../components/Breadcrumbs"
 
 type Extended = {
@@ -107,12 +107,12 @@ export default function Services() {
             <SplitText text="Услуги и сопровождение" stagger={0.012} />
           </h1>
           <p className="text-ink-500 mt-5 max-w-xl leading-relaxed">
-            Помогаем сориентироваться в требованиях, подготовить документы и выбрать дальнейший порядок действий. Условия и ориентировочную стоимость уточняем до начала работы.
+            Помогаем сориентироваться в требованиях, подготовить документы и <span className="em">выбрать дальнейший порядок действий</span>. Условия и ориентировочную стоимость уточняем до начала работы.
           </p>
         </Reveal>
 
         {/* Фото-полоса */}
-        <Reveal delay={0.15} className="mb-10 relative overflow-hidden rounded-2xl border border-line bg-line/40 aspect-[21/9]">
+        <BlurIn delay={0.1} className="mb-10 relative overflow-hidden rounded-2xl border border-line bg-line/40 aspect-[21/9]">
           <img
             src="/img/included.jpg"
             alt="Папки с документами"
@@ -125,13 +125,14 @@ export default function Services() {
           <p className="absolute bottom-5 left-6 right-6 text-white/90 text-sm sm:text-base font-medium">
             Подбираем пакет документов под вашу ситуацию
           </p>
-        </Reveal>
+        </BlurIn>
 
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
           {catalog.map((item, i) => {
             const price = item.priceFrom
             return (
               <Reveal key={item.key} delay={(i % 3) * 0.07} className="h-full">
+                <Tilt max={5} className="h-full">
                 <article className="group h-full flex flex-col bg-surface border border-line rounded-2xl p-6 sm:p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
@@ -170,6 +171,7 @@ export default function Services() {
                     <div className="mt-4 text-[11px] text-muted">{item.terms}</div>
                   </div>
                 </article>
+                </Tilt>
               </Reveal>
             )
           })}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { ArrowUpRight, Loader2 } from "lucide-react"
-import { Reveal, SplitText, CountUp } from "../../anim/motion"
+import { Reveal, SplitText, CountUp, Tilt, Magnetic, BlurIn } from "../../anim/motion"
 import { calculatePrice, getServices, Service } from "../../services/api"
 import { PeopleGroup, peopleGroupMinimumCount, PeopleSelector } from "../PeopleSelector"
 
@@ -91,7 +91,7 @@ export function Pricing() {
     "form-input"
 
   return (
-    <section id="pricing" className="relative bg-milk py-20 md:py-28 scroll-mt-24 border-t border-line">
+    <section id="pricing" className="relative bg-sand-pale py-20 md:py-28 scroll-mt-24 border-t border-line sec-round-t">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <Reveal className="flex items-center gap-4 mb-10">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -109,7 +109,7 @@ export function Pricing() {
               </h2>
               <p className="mt-6 text-ink-500 leading-relaxed max-w-md">
                 Указаны ориентировочные цены на содействие в оформлении.
-                Итоговая стоимость зависит от ситуации и фиксируется в договоре
+                Итоговая стоимость зависит от ситуации и <span className="em">фиксируется в договоре</span>
                 после консультации.
               </p>
             </Reveal>
@@ -134,7 +134,7 @@ export function Pricing() {
               пошлина. Решение о регистрации принимает ГУВМ МВД России.
             </Reveal>
 
-            <Reveal delay={0.3} className="mt-8 relative overflow-hidden rounded-2xl border border-line bg-line/40 aspect-[16/10]">
+            <BlurIn delay={0.3} className="mt-8 relative overflow-hidden border border-line bg-line/40 aspect-[16/10] radius-photo">
               <img
                 src="/img/benefits.jpg"
                 alt="Договор и ручка на столе"
@@ -143,11 +143,12 @@ export function Pricing() {
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover photo-warm"
               />
-            </Reveal>
+            </BlurIn>
           </div>
 
           {/* Правая часть — калькулятор */}
           <Reveal delay={0.1} className="lg:col-span-7">
+            <Tilt max={3}>
             <div className="form-panel p-6 sm:p-8">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="font-display font-semibold text-xl text-ink">
@@ -255,10 +256,12 @@ export function Pricing() {
                     </span>
                   )}
                 </div>
-                <Link to="/order" className="btn-primary shrink-0" data-lead="pricing">
-                  <span>Точный расчёт</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
+                <Magnetic strength={0.2}>
+                  <Link to="/order" className="btn-primary shrink-0" data-lead="pricing">
+                    <span>Точный расчёт</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </Magnetic>
               </div>
 
               <p className="text-[11px] text-muted mt-4 leading-relaxed">
@@ -266,6 +269,7 @@ export function Pricing() {
                 после консультации и фиксируем в договоре.
               </p>
             </div>
+            </Tilt>
           </Reveal>
         </div>
       </div>

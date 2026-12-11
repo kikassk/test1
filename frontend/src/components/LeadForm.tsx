@@ -213,7 +213,7 @@ export function LeadForm({
               <input
                 id={`${uid}-phone`}
                 type="tel"
-                className={`${fieldCls} pl-11`}
+                className={`${fieldCls} pr-12 pl-11`}
                 placeholder="+7 (___) ___-__-__"
                 value={phone}
                 onChange={(e) => setPhone(formatPhone(e.target.value))}
@@ -222,6 +222,24 @@ export function LeadForm({
                 autoComplete="tel"
                 aria-invalid={phone.length > 0 && !phoneValid}
               />
+              {/* Живое кольцо заполненности номера */}
+              <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 26 26" className="-rotate-90">
+                  <circle cx="13" cy="13" r="10.5" fill="none" strokeWidth="2.5" className="stroke-line" />
+                  <motion.circle
+                    cx="13"
+                    cy="13"
+                    r="10.5"
+                    fill="none"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    className={phoneValid ? "stroke-emerald-500" : "stroke-accent"}
+                    strokeDasharray={66}
+                    animate={{ strokeDashoffset: 66 - (Math.min(phone.replace(/\D/g, "").length, 11) / 11) * 66 }}
+                    transition={{ duration: 0.35, ease: [0.22, 0.72, 0.2, 1] }}
+                  />
+                </svg>
+              </span>
             </div>
           </motion.div>
 

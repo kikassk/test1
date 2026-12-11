@@ -1,7 +1,7 @@
 import { useState, KeyboardEvent, useRef } from "react"
 import { Link } from "react-router-dom"
 import { motion } from "framer-motion"
-import { Reveal, SplitText } from "../../anim/motion"
+import { Reveal, SplitText, Magnetic, Parallax } from "../../anim/motion"
 import { Check } from "lucide-react"
 
 const tabs = [
@@ -64,7 +64,7 @@ export function DocumentTabs() {
   const tab = tabs[active]
 
   return (
-    <section id="documents" className="relative bg-surface py-20 md:py-28 scroll-mt-24 border-t border-line">
+    <section id="documents" className="relative bg-surface py-20 md:py-28 scroll-mt-24 border-t border-line sec-round-t">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <Reveal className="flex items-center gap-4 mb-10">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -80,21 +80,25 @@ export function DocumentTabs() {
             </h2>
             <p className="mt-5 text-ink-500 leading-relaxed max-w-sm">
               Базовый список для типовой ситуации. Точный персональный чек-лист
-              формируем под вашу ситуацию — после расчёта или обращения.
+              формируем <span className="em">под вашу ситуацию</span> — после расчёта или обращения.
             </p>
-            <Link to="/checklist" className="btn-outline mt-7 inline-flex">
-              Открыть чек-лист
-            </Link>
+            <Magnetic strength={0.22}>
+              <Link to="/checklist" className="btn-outline mt-7 inline-flex">
+                Открыть чек-лист
+              </Link>
+            </Magnetic>
 
             <Reveal delay={0.2} className="mt-9 relative overflow-hidden rounded-2xl border border-line bg-line/40 aspect-[4/3]">
-              <img
-                src="/img/included.jpg"
-                alt="Папки с документами"
-                width={1600}
-                height={1132}
-                loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover photo-warm"
-              />
+              <Parallax speed={0.07} className="absolute inset-0">
+                <img
+                  src="/img/included.jpg"
+                  alt="Папки с документами"
+                  width={1600}
+                  height={1132}
+                  loading="lazy"
+                  className="absolute inset-0 h-[118%] w-full object-cover photo-warm"
+                />
+              </Parallax>
             </Reveal>
           </Reveal>
 

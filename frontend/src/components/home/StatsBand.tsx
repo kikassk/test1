@@ -1,4 +1,4 @@
-import { Reveal, CountUp } from "../../anim/motion"
+import { Stagger, StaggerItem, CountUp } from "../../anim/motion"
 
 type Stat = {
   to: number
@@ -43,11 +43,10 @@ export function StatsBand() {
       className="relative border-t border-line bg-surface py-14 md:py-16"
     >
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <Stagger className="grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4" gap={0.1}>
           {stats.map((s, i) => (
-            <Reveal
+            <StaggerItem
               key={s.label}
-              delay={i * 0.08}
               className={`lg:px-8 ${
                 i % 2 === 1 ? "sm:border-l sm:border-line" : ""
               } ${i >= 2 ? "sm:border-t sm:border-line lg:border-t-0" : ""} ${
@@ -65,9 +64,9 @@ export function StatsBand() {
                   {s.note}
                 </span>
               )}
-            </Reveal>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   )

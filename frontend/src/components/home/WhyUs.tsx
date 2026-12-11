@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import { ArrowUpRight, MapPin, Handshake, FileSignature } from "lucide-react"
-import { Reveal } from "../../anim/motion"
+import { Reveal, Stagger, StaggerItem, Tilt, Parallax } from "../../anim/motion"
 import { SectionHead } from "./SectionHead"
 
 const reasons = [
@@ -34,7 +34,7 @@ export function WhyUs() {
             label="Почему к нам"
             title={
               <>
-                Понятный порядок <span className="text-accent">на каждом этапе</span>
+                Понятный порядок <span className="em">на каждом этапе</span>
               </>
             }
             sub="Сначала разбираем ситуацию и требования, затем согласуем документы, стоимость и порядок действий."
@@ -43,15 +43,18 @@ export function WhyUs() {
           <div className="mt-12 grid gap-4 lg:grid-cols-12">
             {/* Фото */}
             <Reveal className="lg:col-span-5">
-              <div className="relative h-full min-h-[320px] overflow-hidden rounded-4xl border border-line bg-line/40">
+              <Tilt max={5} className="h-full">
+              <div className="relative h-full min-h-[320px] overflow-hidden border border-line bg-line/40 radius-photo">
+                <Parallax speed={0.08} className="absolute inset-0">
                 <img
                   src="/img/trust.jpg"
-                  alt="                  Документы и условия до начала работы"
+                  alt="Документы и условия до начала работы"
                   width={1600}
                   height={1059}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover photo-warm"
+                  className="absolute inset-0 h-[118%] w-full object-cover photo-warm"
                 />
+                </Parallax>
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" aria-hidden="true" />
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">
@@ -62,12 +65,13 @@ export function WhyUs() {
                   </p>
                 </div>
               </div>
+              </Tilt>
             </Reveal>
 
             {/* Преимущества */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-1">
+            <Stagger className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-1" gap={0.1}>
               {reasons.map((r, i) => (
-                <Reveal key={r.title} delay={i * 0.08} className={i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}>
+                <StaggerItem key={r.title} className={i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}>
                   <div className="group relative flex h-full items-start gap-5 overflow-hidden rounded-4xl border border-line/80 bg-canvas/70 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-canvas hover:shadow-lift sm:p-7">
                     <span
                       className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -90,9 +94,9 @@ export function WhyUs() {
                       <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{r.desc}</p>
                     </div>
                   </div>
-                </Reveal>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
 
           <Reveal delay={0.2} className="mt-8">

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import { ArrowUpRight, User, Users, Baby, Home, Sparkles, MapPin } from "lucide-react"
-import { Reveal } from "../../anim/motion"
+import { Reveal, Stagger, StaggerItem, Magnetic } from "../../anim/motion"
 import { SectionHead } from "./SectionHead"
 
 type Item = {
@@ -58,22 +58,22 @@ const items: Item[] = [
 
 export function ServicesIslands() {
   return (
-    <section id="services" className="relative scroll-mt-24 bg-canvas py-16 md:py-24">
+    <section id="services" className="relative scroll-mt-24 bg-canvas py-16 md:py-24 sec-round-t">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <SectionHead
           num="03"
           label="Для кого оформляем"
           title={
             <>
-              Подготовка документов <span className="text-accent">под вашу ситуацию</span>
+              Подготовка документов <span className="em">под вашу ситуацию</span>
             </>
           }
           sub="Выберите направление и изучите порядок действий, документы и предварительные условия."
         />
 
-        <div className="mt-10 divide-y divide-line border-y border-line">
-          {items.map((item, i) => (
-            <Reveal key={item.num} delay={i * 0.04}>
+        <Stagger className="mt-10 divide-y divide-line border-y border-line" gap={0.06} amount={0.15}>
+          {items.map((item) => (
+            <StaggerItem key={item.num} y={18}>
               <Link
                 to={item.to}
                 className="group relative flex items-center gap-4 overflow-hidden py-5 transition-colors duration-300 hover:bg-surface/60 sm:gap-6 sm:py-6"
@@ -97,20 +97,22 @@ export function ServicesIslands() {
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </Link>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
 
         <Reveal delay={0.15} className="mt-6">
-          <div className="flex flex-col items-start justify-between gap-5 rounded-4xl border border-dashed border-line-strong bg-surface/40 px-6 py-6 sm:flex-row sm:items-center sm:px-8">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-4xl border border-dashed border-line-strong bg-surface/40 px-6 py-6 sm:flex-row sm:items-center sm:px-8 radius-br-lg">
             <div>
               <p className="font-display text-lg font-semibold text-ink">Не нашли свой вариант?</p>
               <p className="mt-1 text-sm text-ink-500">Опишите задачу — поможем понять, какие вопросы нужно проверить.</p>
             </div>
-            <Link to="/order" className="btn-primary shrink-0" data-lead="situations">
-              <span>Задать вопрос</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <Magnetic strength={0.25}>
+              <Link to="/order" className="btn-primary shrink-0" data-lead="situations">
+                <span>Задать вопрос</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Magnetic>
           </div>
         </Reveal>
       </div>

@@ -2,7 +2,7 @@ import { useRef } from "react"
 import { MessageSquareText, FolderCheck, Send, Handshake, ArrowUpRight } from "lucide-react"
 import { Link } from "react-router-dom"
 import { motion, useScroll, useSpring } from "framer-motion"
-import { Reveal, SplitText } from "../../anim/motion"
+import { Reveal, SplitText, Magnetic } from "../../anim/motion"
 
 const steps = [
   {
@@ -40,7 +40,7 @@ export function HowItWorks() {
   const lineProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 26, restDelta: 0.001 })
 
   return (
-    <section id="how" className="scroll-mt-24 border-y border-line bg-blush py-16 text-ink md:py-24">
+    <section id="how" className="scroll-mt-24 border-y border-line bg-blush py-16 text-ink md:py-24 sec-round-t">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <Reveal className="mb-10 flex items-center gap-4">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -54,7 +54,7 @@ export function HowItWorks() {
             <SplitText text="Путь от первого вопроса до подачи документов" stagger={0.08} />
           </h2>
           <p className="max-w-xl leading-relaxed text-ink-500 lg:col-span-5 lg:justify-self-end">
-            Разделяем процесс на понятные шаги и заранее отмечаем, что зависит от вас, а что — от требований государственного органа.
+            Разделяем процесс на понятные шаги и заранее отмечаем, что зависит от вас, а что — <span className="em">от требований государственного органа</span>.
           </p>
         </Reveal>
 
@@ -77,8 +77,10 @@ export function HowItWorks() {
                   transition={{ type: "spring", stiffness: 260, damping: 18 }}
                   aria-hidden="true"
                 />
-                <Reveal delay={index * 0.06} className="grid gap-3 py-6 sm:grid-cols-[100px_1fr] sm:gap-8">
-                  <span className="font-display text-2xl tabular-nums text-accent">0{index + 1}</span>
+                <Reveal delay={index * 0.09} className="grid gap-3 py-6 sm:grid-cols-[100px_1fr] sm:gap-8">
+                  <span className="font-display text-3xl tabular-nums text-accent transition-all duration-300 hover:animate-glow-soft hover:text-accent-hover">
+                    0{index + 1}
+                  </span>
                   <div className="flex items-start gap-4">
                     <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong/60 bg-white/70 text-accent">
                       <Icon className="h-4 w-4" aria-hidden="true" />
@@ -102,10 +104,12 @@ export function HowItWorks() {
               Заполните короткую форму — уточним задачу и подскажем, с чего начать.
             </p>
           </div>
-          <Link to="/order" className="btn-primary shrink-0 !bg-accent" data-lead="how-cta">
-            <span>Перейти к заявке</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <Magnetic strength={0.22}>
+            <Link to="/order" className="btn-primary shrink-0 !bg-accent" data-lead="how-cta">
+              <span>Перейти к заявке</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Magnetic>
         </Reveal>
       </div>
     </section>

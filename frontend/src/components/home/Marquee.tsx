@@ -22,7 +22,7 @@ export function Marquee({ items, tone = "dark", dual = false, className = "" }: 
       key={key}
       className={`flex w-max shrink-0 items-center ${
         reduceMotion ? "" : reverse ? "animate-marquee-reverse" : "animate-marquee"
-      }`}
+      } group-hover:[animation-play-state:paused]`}
       aria-hidden={key === "b"}
     >
       {[0, 1].map((copy) => (
@@ -32,9 +32,9 @@ export function Marquee({ items, tone = "dark", dual = false, className = "" }: 
               <span
                 className={`whitespace-nowrap px-6 font-display text-2xl lowercase tracking-tight sm:text-3xl lg:text-4xl ${
                   dark ? "text-canvas/85" : "text-ink/85"
-                }`}
+                } ${item.startsWith("~") ? "italic text-accent" : ""}`}
               >
-                {item}
+                {item.startsWith("~") ? item.slice(1) : item}
               </span>
               <span
                 className={`h-1.5 w-1.5 shrink-0 rounded-full ${dark ? "bg-accent" : "bg-accent"}`}
@@ -54,7 +54,7 @@ export function Marquee({ items, tone = "dark", dual = false, className = "" }: 
         dark ? "border-white/10 bg-ink" : "border-line bg-surface"
       } ${className}`}
     >
-      <div className="marquee-mask flex flex-col gap-3">
+      <div className="group marquee-mask flex flex-col gap-3">
         {row(false, "a")}
         {dual && row(true, "b")}
       </div>

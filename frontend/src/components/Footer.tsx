@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import { Phone, Mail, MapPin, ArrowUpRight, Plus } from "lucide-react"
-import { Reveal } from "../anim/motion"
+import { Reveal, Stagger, StaggerItem } from "../anim/motion"
 
 const services = [
   { label: "Временная регистрация", to: "/services" },
@@ -76,8 +76,8 @@ export function Footer() {
   return (
     <footer className="relative bg-surface text-ink border-t border-line overflow-hidden">
       <div className="relative mx-auto max-w-wrap px-5 sm:px-8 lg:px-12 pt-16 md:pt-20 pb-10">
-        <Reveal className="grid md:grid-cols-12 gap-8 md:gap-10 mb-14">
-          <div className="md:col-span-4">
+        <Stagger className="grid md:grid-cols-12 gap-8 md:gap-10 mb-14" gap={0.07}>
+          <StaggerItem className="md:col-span-4">
             <div className="flex items-center gap-2.5 mb-5">
               <div className="w-9 h-9 rounded-xl bg-ink flex items-center justify-center">
                 <span className="text-white font-display font-bold text-sm">Р</span>
@@ -105,9 +105,9 @@ export function Footer() {
                 <Mail className="w-4 h-4" aria-hidden="true" /> info@registrationpro.ru
               </a>
             </div>
-          </div>
+          </StaggerItem>
 
-          <div className="md:col-span-2">
+          <StaggerItem className="md:col-span-2">
             <FooterColumn title="Услуги" id="services" open={openCol} onToggle={toggle}>
               <ul className="space-y-1">
                 {services.map((s) => (
@@ -119,9 +119,9 @@ export function Footer() {
                 ))}
               </ul>
             </FooterColumn>
-          </div>
+          </StaggerItem>
 
-          <div className="md:col-span-3">
+          <StaggerItem className="md:col-span-3">
             <FooterColumn title="Компания" id="company" open={openCol} onToggle={toggle}>
               <ul className="space-y-1">
                 {company.map((l) => (
@@ -133,9 +133,9 @@ export function Footer() {
                 ))}
               </ul>
             </FooterColumn>
-          </div>
+          </StaggerItem>
 
-          <div className="md:col-span-3">
+          <StaggerItem className="md:col-span-3">
             <FooterColumn title="Документы" id="legal" open={openCol} onToggle={toggle}>
               <ul className="space-y-1">
                 {legal.map((l) => (
@@ -147,8 +147,8 @@ export function Footer() {
                 ))}
               </ul>
             </FooterColumn>
-          </div>
-        </Reveal>
+          </StaggerItem>
+        </Stagger>
 
         <Reveal className="border border-line bg-canvas rounded-2xl p-5 md:p-6 mb-10">
           <p className="text-sm text-ink-500 leading-relaxed">

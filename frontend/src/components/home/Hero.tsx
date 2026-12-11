@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "framer-motion"
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react"
-import { Reveal } from "../../anim/motion"
+import { Reveal, CountUp, Magnetic, Tilt, Float } from "../../anim/motion"
 import { LeadForm } from "../LeadForm"
 
 const assurances = ["Условия до начала работы", "Проверка требований", "Понятный список документов"]
@@ -42,7 +42,11 @@ export function Hero() {
       ref={sectionRef}
       id="hero"
       onPointerMove={onPointerMove}
-      className="relative overflow-hidden bg-milk pb-20 pt-32 text-ink md:pb-28 md:pt-40 lg:pb-40"
+      className="relative overflow-hidden pb-20 pt-32 text-ink md:pb-28 md:pt-40 lg:pb-40"
+      style={{
+        background:
+          "radial-gradient(circle at 84% 18%, rgba(216,189,149,.42), transparent 34%), linear-gradient(132deg, #FBF8F2 0%, #F2E8D9 58%, #EADBC6 100%)",
+      }}
     >
       {/* Световое пятно за курсором */}
       {!reduceMotion && (
@@ -85,7 +89,7 @@ export function Hero() {
               <span className="absolute inset-0 rounded-full bg-accent animate-pulse-ring" />
               <span className="relative h-2 w-2 rounded-full bg-accent" />
             </span>
-            Регистрация в Москве
+            01 / Регистрация в Москве
           </span>
           <span className="h-px flex-1 bg-line" aria-hidden="true" />
           <span className="hidden text-[10px] uppercase tracking-[0.18em] text-muted sm:inline">
@@ -108,9 +112,9 @@ export function Hero() {
                 initial={{ opacity: 0, y: 30, clipPath: "inset(0 0 30% 0)" }}
                 animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
                 transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 0.72, 0.2, 1] }}
-                className="block text-gradient-ink"
+                className="block"
               >
-                без лишней
+                <span className="em">без лишней</span>
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 30, clipPath: "inset(0 0 30% 0)" }}
@@ -128,30 +132,44 @@ export function Hero() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.48} className="mt-8 flex flex-wrap items-center gap-3">
+            <Reveal delay={0.42} className="mt-9 flex items-center gap-6 border-t border-line-strong/50 pt-6">
+              <div>
+                <span className="block font-display text-5xl font-semibold leading-none tracking-tight text-ink sm:text-6xl">
+                  <CountUp to={100000} prefix="от " suffix=" ₽" />
+                </span>
+              </div>
+              <span className="max-w-[150px] text-[11px] leading-relaxed text-muted">
+                за одного человека<br />для семей — скидка 20%
+              </span>
+            </Reveal>
+
+            <Reveal delay={0.48} className="mt-7 flex flex-wrap items-center gap-3">
+              <Magnetic strength={0.25}>
+                <Link
+                  to="/order"
+                  className="btn-primary !bg-ink text-white inline-flex items-center gap-2"
+                  data-lead="hero"
+                >
+                  <span>Подобрать условия</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Magnetic>
               <Link
-                to="/order"
-                className="btn-primary !bg-accent text-white inline-flex items-center gap-2"
-                data-lead="hero"
+                to="/ceny"
+                className="group inline-flex items-center gap-1.5 border-b border-ink/40 pb-1 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
               >
-                <span>Рассчитать условия</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/dlya-semi"
-                className="inline-flex items-center gap-2 rounded-xl border border-line-strong px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-              >
-                Оформление для семьи
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Цены и условия
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </Link>
             </Reveal>
 
-            <Reveal delay={0.58} className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+            <Reveal delay={0.58} className="mt-9 flex flex-wrap gap-2">
               {assurances.map((item) => (
-                <span key={item} className="inline-flex items-center gap-2 text-xs text-ink-500">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full border border-accent/40 text-accent">
-                    <Check className="h-3 w-3" aria-hidden="true" />
-                  </span>
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line-strong/50 bg-white/55 px-3.5 py-2 text-[11px] font-semibold text-ink-700 backdrop-blur-sm transition-colors duration-300 hover:border-accent/50 hover:text-accent"
+                >
+                  <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   {item}
                 </span>
               ))}
@@ -159,11 +177,16 @@ export function Hero() {
           </div>
 
           <div className="relative lg:col-span-5 lg:pb-12">
+            <Tilt max={6} className="relative">
             <motion.div
               initial={{ opacity: 0, scale: 0.96, clipPath: "inset(8% 0 0 0 round 48% 48% 14px 14px)" }}
               animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0 0 0 round 48% 48% 14px 14px)" }}
               transition={{ duration: 1, delay: 0.16, ease: [0.22, 0.72, 0.2, 1] }}
-              className="hero-arch relative aspect-[4/3] overflow-hidden border border-white bg-line/40 shadow-pop sm:aspect-[16/11] lg:aspect-[4/5]"
+              className="relative aspect-[4/3] overflow-hidden border border-white/70 bg-line/40 sm:aspect-[16/11] lg:aspect-[4/5]"
+              style={{
+                borderRadius: "44px 44px 150px 44px",
+                boxShadow: "16px 18px 0 rgba(201,177,145,.38)",
+              }}
             >
               <motion.img
                 src="/img/hero.jpg"
@@ -184,10 +207,11 @@ export function Hero() {
                 </span>
               </div>
             </motion.div>
+            </Tilt>
 
-            <div className="absolute -left-4 top-[18%] hidden h-20 w-20 rounded-full border border-accent-soft/45 lg:block" aria-hidden="true">
-              <span className="absolute -right-1 top-1/2 h-2.5 w-2.5 rounded-full bg-accent-soft" />
-            </div>
+            <Float range={9} duration={7} className="absolute -left-4 top-[18%] hidden h-20 w-20 rounded-full border border-accent-soft/45 lg:block">
+              <span className="absolute -right-1 top-1/2 h-2.5 w-2.5 rounded-full bg-accent-soft" aria-hidden="true" />
+            </Float>
             <motion.div
               className="absolute -right-3 top-8 rounded-sm bg-accent px-4 py-3 text-white shadow-card sm:right-4 lg:right-[-30px]"
               animate={reduceMotion ? undefined : { y: [0, -7, 0] }}

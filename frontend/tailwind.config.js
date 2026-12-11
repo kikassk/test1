@@ -7,20 +7,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: "#F7F1E8",
-        surface: "#FDFAF6",
-        ink: {
-          DEFAULT: "#34271F",
-          700: "#4E3D32",
-          500: "#6A594D",
+        canvas: "#F4EFE7",
+        surface: "#FDFBF7",
+        sand: {
+          DEFAULT: "#D8BD95",
+          light: "#EADBC6",
+          pale: "#F3E9DA",
         },
-        muted: "#8A7B6D",
-        line: "#E8DFD3",
-        "line-strong": "#D3C3AF",
+        ink: {
+          DEFAULT: "#2A2724",
+          700: "#453F39",
+          500: "#6A5F54",
+        },
+        muted: "#7A6E60",
+        line: "#E3D9C9",
+        "line-strong": "#CDBDA3",
         accent: {
           DEFAULT: "#9A6B4E",
           hover: "#785039",
           soft: "#E5CEB7",
+          bronze: "#906541",
         },
       },
       fontFamily: {
@@ -60,6 +66,10 @@ export default {
         "pulse-ring": "pulseRing 2.6s cubic-bezier(.22,.72,.2,1) infinite",
         bob: "bob 5.5s ease-in-out infinite",
         "spin-slower": "spin 28s linear infinite",
+        "glow-soft": "glowSoft 2.4s ease-in-out infinite",
+        "number-pop": "numberPop .6s cubic-bezier(.22,.72,.2,1) both",
+        "photo-reveal": "photoReveal 1.1s cubic-bezier(.22,.72,.2,1) both",
+        "shine-slide": "shineSlide 2.8s ease-in-out infinite",
       },
       keyframes: {
         fadeUp: {
@@ -110,6 +120,22 @@ export default {
         bob: {
           "0%, 100%": { transform: "translateY(0) rotate(-3deg)" },
           "50%": { transform: "translateY(-8px) rotate(3deg)" },
+        },
+        glowSoft: {
+          "0%, 100%": { textShadow: "0 0 0 rgba(216,189,149,0)" },
+          "50%": { textShadow: "0 0 22px rgba(216,189,149,.75)" },
+        },
+        numberPop: {
+          "0%": { opacity: "0", transform: "translateY(18px) scale(.92)" },
+          "100%": { opacity: "1", transform: "none" },
+        },
+        photoReveal: {
+          "0%": { clipPath: "inset(12% 12% 12% 12% round 40px)", opacity: "0", transform: "scale(1.06)" },
+          "100%": { clipPath: "inset(0% 0% 0% 0% round 40px)", opacity: "1", transform: "scale(1)" },
+        },
+        shineSlide: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "55%, 100%": { backgroundPosition: "200% 0" },
         },
       },
     },

@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom"
 import { motion } from "framer-motion"
 import { Sparkles, ListChecks, ArrowUpRight, ScanSearch } from "lucide-react"
-import { Reveal, SplitText } from "../../anim/motion"
+import { Reveal, SplitText, Tilt } from "../../anim/motion"
 
 /**
  * Инструменты: квиз-расчёт, трекер заявки, чек-лист документов.
  */
 export function ToolsSection() {
   return (
-    <section id="quiz" className="relative bg-surface py-20 md:py-28 overflow-hidden scroll-mt-24 border-t border-line">
+    <section id="quiz" className="relative bg-surface py-20 md:py-28 overflow-hidden scroll-mt-24 border-t border-line sec-round-t">
       <div className="relative mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <Reveal className="flex items-center gap-4 mb-10">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -22,13 +22,14 @@ export function ToolsSection() {
             <SplitText text="ПОПРОБУЙТЕ САМИ" stagger={0.018} />
           </h2>
           <p className="mt-5 text-ink-500 max-w-xl leading-relaxed">
-            Расчёт, трекер и чек-лист — бесплатно и без регистрации.
+            Расчёт, трекер и чек-лист — <span className="em">бесплатно и без регистрации</span>.
           </p>
         </Reveal>
 
         <div className="grid lg:grid-cols-12 gap-4">
           {/* Расчёт — большая панель */}
           <Reveal className="lg:col-span-7">
+            <Tilt max={4} className="h-full">
             <Link
               to="/order"
               className="group shine block h-full relative overflow-hidden rounded-2xl bg-milk text-ink border border-line p-8 lg:p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-pop"
@@ -65,11 +66,13 @@ export function ToolsSection() {
                 </span>
               </div>
             </Link>
+            </Tilt>
           </Reveal>
 
           {/* Трекер и чек-лист */}
           <div className="lg:col-span-5 flex flex-col gap-4">
             <Reveal delay={0.08}>
+              <Tilt max={5}>
               <Link
                 to="/track"
                 id="tracker"
@@ -105,9 +108,11 @@ export function ToolsSection() {
                   ))}
                 </div>
               </Link>
+              </Tilt>
             </Reveal>
 
             <Reveal delay={0.16}>
+              <Tilt max={5}>
               <Link
                 to="/checklist"
                 className="group block relative overflow-hidden rounded-2xl bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift lg:translate-x-6"
@@ -123,6 +128,7 @@ export function ToolsSection() {
                   недостающего и сроки.
                 </p>
               </Link>
+              </Tilt>
             </Reveal>
           </div>
         </div>

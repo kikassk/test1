@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { Phone } from "lucide-react"
-import { Reveal, SplitText } from "../../anim/motion"
+import { Reveal, SplitText, Magnetic, Parallax } from "../../anim/motion"
 import { LeadForm } from "../LeadForm"
 
 /**
@@ -28,7 +28,7 @@ export function CtaSplit() {
             <h2 className="font-display font-semibold text-4xl sm:text-5xl lg:text-[56px] leading-[1.02] text-ink">
               <SplitText text="ОБСУДИМ ВАШУ СИТУАЦИЮ" stagger={0.02} />
               <br />
-              <span className="text-accent">И СЛЕДУЮЩИЕ ШАГИ</span>
+              <span className="em">И СЛЕДУЮЩИЕ ШАГИ</span>
             </h2>
 
             <Reveal delay={0.2}>
@@ -38,23 +38,27 @@ export function CtaSplit() {
             </Reveal>
 
             <Reveal delay={0.3} className="mt-8 flex flex-wrap gap-3">
-              <a href="tel:+74950000000" className="btn-outline inline-flex" data-lead="cta-phone">
-                <Phone className="w-4 h-4" aria-hidden="true" />
-                +7 (495) 000-00-00
-              </a>
+              <Magnetic strength={0.22}>
+                <a href="tel:+74950000000" className="btn-outline inline-flex" data-lead="cta-phone">
+                  <Phone className="w-4 h-4" aria-hidden="true" />
+                  +7 (495) 000-00-00
+                </a>
+              </Magnetic>
             </Reveal>
 
             {/* Фото */}
             <Reveal delay={0.35} className="mt-10 relative overflow-hidden rounded-2xl border border-line aspect-[16/9] bg-line/40">
-              <motion.img
-                src="/img/lead.jpg"
-                alt="Уютная гостиная с диваном"
-                width={1600}
-                height={1200}
-                loading="lazy"
-                style={{ y: photoY }}
-                className="absolute inset-0 w-full h-[120%] object-cover photo-warm will-change-transform"
-              />
+              <Parallax speed={0.06} className="absolute inset-0">
+                <motion.img
+                  src="/img/lead.jpg"
+                  alt="Уютная гостиная с диваном"
+                  width={1600}
+                  height={1200}
+                  loading="lazy"
+                  style={{ y: photoY }}
+                  className="absolute inset-0 w-full h-[120%] object-cover photo-warm will-change-transform"
+                />
+              </Parallax>
             </Reveal>
 
             <p className="mt-6 text-[11px] text-muted leading-relaxed max-w-lg">

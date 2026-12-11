@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { ArrowUpRight, Clock } from "lucide-react"
-import { Reveal, SplitText } from "../../anim/motion"
+import { Reveal, SplitText, Tilt } from "../../anim/motion"
 import { getBlog, PostListItem } from "../../services/api"
 
 const fallback: PostListItem[] = [
@@ -61,7 +61,7 @@ export function BlogPreview() {
   const items = posts ?? []
 
   return (
-    <section id="blog" className="relative bg-milk py-20 md:py-28 scroll-mt-24 border-t border-line">
+    <section id="blog" className="relative bg-milk py-20 md:py-28 scroll-mt-24 border-t border-line sec-round-t">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <Reveal className="flex items-center gap-4 mb-10">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -86,6 +86,7 @@ export function BlogPreview() {
         <div className="grid md:grid-cols-3 gap-4">
           {items.map((post, i) => (
             <Reveal key={post.slug} delay={i * 0.1} className="h-full">
+              <Tilt max={5} className="h-full">
               <Link
                 to={`/blog/${post.slug}`}
                 className="group relative flex flex-col h-full glass rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-lift"
@@ -122,6 +123,7 @@ export function BlogPreview() {
                   </div>
                 </div>
               </Link>
+              </Tilt>
             </Reveal>
           ))}
         </div>
