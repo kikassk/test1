@@ -7,16 +7,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: "#F0E7DB",
-        surface: "#FBF7F1",
+        canvas: "#F7F1E8",
+        surface: "#FDFAF6",
         ink: {
           DEFAULT: "#34271F",
           700: "#4E3D32",
           500: "#6A594D",
         },
         muted: "#8A7B6D",
-        line: "#DDD1C3",
-        "line-strong": "#C1AD99",
+        line: "#E8DFD3",
+        "line-strong": "#D3C3AF",
         accent: {
           DEFAULT: "#9A6B4E",
           hover: "#785039",
@@ -38,11 +38,12 @@ export default {
         ease: "cubic-bezier(.22,.72,.2,1)",
       },
       boxShadow: {
-        card: "0 2px 6px rgba(52,39,31,.05), 0 20px 44px -24px rgba(52,39,31,.18)",
-        lift: "0 4px 12px rgba(52,39,31,.06), 0 30px 60px -28px rgba(52,39,31,.20)",
-        pop: "0 12px 28px -12px rgba(52,39,31,.16), 0 48px 80px -36px rgba(52,39,31,.24)",
-        soft: "0 4px 12px rgba(52,39,31,.045), 0 24px 56px -28px rgba(52,39,31,.17)",
+        card: "0 1px 3px rgba(52,39,31,.03), 0 16px 40px -24px rgba(52,39,31,.14)",
+        lift: "0 3px 10px rgba(52,39,31,.04), 0 26px 56px -28px rgba(52,39,31,.16)",
+        pop: "0 10px 26px -14px rgba(52,39,31,.12), 0 40px 76px -38px rgba(52,39,31,.18)",
+        soft: "0 3px 10px rgba(52,39,31,.03), 0 20px 52px -30px rgba(52,39,31,.13)",
         inset: "inset 0 1px 0 rgba(255,255,255,.65)",
+        glass: "0 1px 2px rgba(255,255,255,.6), 0 18px 44px -26px rgba(52,39,31,.16)",
       },
       animation: {
         "fade-up": "fadeUp .7s cubic-bezier(.22,.72,.2,1) both",

@@ -163,7 +163,7 @@ export default function Dogovor() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" aria-hidden="true" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 rounded-md border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
+                  <span className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
                     <FileSignature className="h-4 w-4 text-accent" aria-hidden="true" />
                     Стоимость и условия — до начала работ
                   </span>
@@ -193,7 +193,7 @@ export default function Dogovor() {
           <div className="grid gap-4 sm:grid-cols-2">
             {contractTerms.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.05}>
-                <div className="h-full rounded-lg border border-line bg-canvas p-6">
+                <div className="h-full rounded-2xl border border-line bg-canvas p-6">
                   <span className="font-display text-2xl tabular-nums text-accent/70">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
@@ -201,7 +201,7 @@ export default function Dogovor() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.1} className="mt-6 max-w-3xl rounded-lg border border-accent/25 bg-accent-soft p-5 text-sm leading-relaxed text-ink-500">
+          <Reveal delay={0.1} className="mt-6 max-w-3xl rounded-2xl border border-accent/25 bg-accent-soft p-5 text-sm leading-relaxed text-ink-500">
             Финальная форма документа может зависеть от конкретной ситуации и выбранного варианта оформления. До
             начала работы можно ознакомиться с условиями и задать вопросы.
           </Reveal>
@@ -255,7 +255,7 @@ export default function Dogovor() {
           </Reveal>
           <div className="grid gap-5 md:grid-cols-2">
             <Reveal>
-              <div className="h-full rounded-lg border border-line bg-canvas p-6 sm:p-8">
+              <div className="h-full rounded-2xl border border-line bg-canvas p-6 sm:p-8">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Что делаем мы</span>
                 <ul className="mt-5 space-y-4">
                   {ourObligations.map((item) => (
@@ -270,7 +270,7 @@ export default function Dogovor() {
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <div className="h-full rounded-lg border border-line bg-canvas p-6 sm:p-8">
+              <div className="h-full rounded-2xl border border-line bg-canvas p-6 sm:p-8">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Что необходимо от вас</span>
                 <ul className="mt-5 space-y-4">
                   {clientObligations.map((item) => (
@@ -307,7 +307,7 @@ export default function Dogovor() {
             </div>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
+            <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
               <span className="block text-xs font-medium uppercase tracking-wide text-ink-500">Цена услуги от</span>
               <p className="mt-2 font-display text-5xl font-normal tabular-nums text-ink">100 000 ₽</p>
               <p className="mt-1 text-sm text-ink-500">за одного человека · для семьи (2+ чел.) — скидка 20%</p>
@@ -350,7 +350,7 @@ export default function Dogovor() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {beforeStart.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.06}>
-                <div className="h-full rounded-lg border border-line bg-canvas p-6">
+                <div className="h-full rounded-2xl border border-line bg-canvas p-6">
                   <span className="font-display text-2xl tabular-nums text-accent/70">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-ink">{item.title}</h3>
                 </div>
@@ -413,28 +413,28 @@ export default function Dogovor() {
       </section>
 
       {/* CTA */}
-      <section id="consultation" className="scroll-mt-24 border-t border-white/10 bg-ink py-16 text-canvas md:py-24">
+      <section id="consultation" className="scroll-mt-24 border-t border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto grid max-w-wrap gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12">
           <Reveal className="lg:col-span-6">
-            <span className="eyebrow eyebrow-dark">Консультация</span>
-            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-canvas sm:text-4xl">
+            <span className="eyebrow">Консультация</span>
+            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">
               Остались вопросы о договоре?
             </h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-canvas/65">
+            <p className="mt-4 max-w-xl leading-relaxed text-ink-500">
               Оставьте телефон — объясним условия работы, ответим на вопросы по договору и расскажем, какой вариант
               оформления подходит в вашей ситуации.
             </p>
-            <ul className="mt-6 grid gap-2 text-sm text-canvas/60 sm:grid-cols-3">
+            <ul className="mt-6 grid gap-2 text-sm text-ink-500 sm:grid-cols-3">
               {["Объясним условия", "Назовём стоимость", "Подскажем порядок"].map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <Check className="h-4 w-4 shrink-0 text-accent-soft" aria-hidden="true" />
+                  <Check className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm leading-relaxed text-canvas/50">
+            <p className="mt-5 text-sm leading-relaxed text-muted">
               Отправляя форму, вы соглашаетесь на обработку персональных данных. Перед обращением ознакомьтесь с{" "}
-              <a className="text-accent-soft underline underline-offset-2 hover:text-white" href="/privacy">
+              <a className="text-accent underline underline-offset-2 hover:text-accent-hover" href="/privacy">
                 политикой конфиденциальности
               </a>
               .

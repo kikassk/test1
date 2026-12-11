@@ -86,7 +86,7 @@ export function DocumentTabs() {
               Открыть чек-лист
             </Link>
 
-            <Reveal delay={0.2} className="mt-9 relative overflow-hidden rounded-lg border border-line bg-line/40 aspect-[4/3]">
+            <Reveal delay={0.2} className="mt-9 relative overflow-hidden rounded-2xl border border-line bg-line/40 aspect-[4/3]">
               <img
                 src="/img/included.jpg"
                 alt="Папки с документами"
@@ -103,7 +103,7 @@ export function DocumentTabs() {
               <div
                 role="tablist"
                 aria-label="Список документов по категориям"
-                className="inline-flex items-center gap-1 p-1 bg-canvas border border-line rounded-md mb-6"
+                className="inline-flex items-center gap-1 p-1 bg-canvas border border-line rounded-xl mb-6"
               >
                 {tabs.map((t, i) => (
                   <button
@@ -116,14 +116,14 @@ export function DocumentTabs() {
                     tabIndex={active === i ? 0 : -1}
                     onClick={() => setActive(i)}
                     onKeyDown={(e) => onKeyDown(e, i)}
-                    className={`relative px-5 py-2.5 rounded-[4px] text-sm font-medium transition-colors duration-300 ${
+                    className={`relative px-5 py-2.5 rounded-xl text-sm font-medium transition-colors duration-300 ${
                       active === i ? "text-white" : "text-ink-500 hover:text-ink"
                     }`}
                   >
                     {active === i && (
                       <motion.span
                         layoutId="doc-tab-active"
-                        className="absolute inset-0 rounded-[4px] bg-ink"
+                        className="absolute inset-0 rounded-xl bg-ink"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                         aria-hidden="true"
                       />
@@ -137,7 +137,7 @@ export function DocumentTabs() {
                 role="tabpanel"
                 id={`panel-${tab.id}`}
                 aria-labelledby={`tab-${tab.id}`}
-                className="bg-canvas border border-line rounded-lg p-6 sm:p-8"
+                className="bg-canvas border border-line rounded-2xl p-6 sm:p-8"
               >
                 <ul className="space-y-4">
                   {tab.items.map((item, i) => (

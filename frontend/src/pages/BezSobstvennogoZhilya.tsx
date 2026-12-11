@@ -162,7 +162,7 @@ export default function BezSobstvennogoZhilya() {
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-500">
                   Нет своей квартиры в Москве? Рассмотрим жилой адрес с собственником и объясним, с чего начать оформление. Разберём вашу ситуацию и заранее покажем порядок действий.
                 </p>
-                <div className="mt-8 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg border border-line bg-canvas px-5 py-4">
+                <div className="mt-8 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-2xl border border-line bg-canvas px-5 py-4">
                   <span className="text-xs font-medium uppercase tracking-wide text-muted">Стоимость услуги</span>
                   <span className="font-display text-3xl tabular-nums text-ink">от 100 000 ₽</span>
                   <span className="text-sm text-ink-500">за человека</span>
@@ -197,7 +197,7 @@ export default function BezSobstvennogoZhilya() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" aria-hidden="true" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 rounded-md border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
+                  <span className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
                     <Home className="h-4 w-4 text-accent" aria-hidden="true" />
                     Сначала проверяем условия
                   </span>
@@ -212,25 +212,24 @@ export default function BezSobstvennogoZhilya() {
       </section>
 
       {/* 02 / Этапы */}
-      <section id="process" className="scroll-mt-24 bg-ink py-16 text-canvas md:py-24">
+      <section id="process" className="scroll-mt-24 border-y border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
           <SectionHead
             num="02"
             label="Как решается вопрос"
-            tone="dark"
             title="Как оформить прописку без своего жилья"
             sub="Начните с рассказа о своей ситуации. Объясним, какие варианты можно рассмотреть без собственной квартиры в Москве."
             className="mb-10"
           />
-          <ol className="relative max-w-4xl border-l border-white/15 pl-6 sm:pl-10">
+          <ol className="relative max-w-4xl border-l border-line-strong/70 pl-6 sm:pl-10">
             {steps.map((step, index) => (
-              <li key={step.title} className="relative border-b border-white/10 last:border-b-0">
-                <span className="absolute -left-[31px] top-8 h-2.5 w-2.5 rounded-full border-2 border-accent-soft bg-ink sm:-left-[51px]" aria-hidden="true" />
+              <li key={step.title} className="relative border-b border-line last:border-b-0">
+                <span className="absolute -left-[31px] top-8 h-2.5 w-2.5 rounded-full border-2 border-accent bg-blush sm:-left-[51px]" aria-hidden="true" />
                 <Reveal delay={index * 0.06} className="grid gap-2 py-6 sm:grid-cols-[100px_1fr] sm:gap-8">
-                  <span className="font-display text-2xl tabular-nums text-accent-soft">0{index + 1}</span>
+                  <span className="font-display text-2xl tabular-nums text-accent">0{index + 1}</span>
                   <div>
-                    <h3 className="font-display text-xl font-normal text-canvas">{step.title}</h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-canvas/60">{step.text}</p>
+                    <h3 className="font-display text-xl font-normal text-ink">{step.title}</h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-500">{step.text}</p>
                   </div>
                 </Reveal>
               </li>
@@ -249,7 +248,7 @@ export default function BezSobstvennogoZhilya() {
               title="Как проходит работа с собственником"
               sub="Если своего адреса нет, можно рассмотреть жильё с участием собственника. До выбора варианта объясним условия и дальнейшие шаги."
             />
-            <div className="mt-6 rounded-lg border border-line bg-canvas p-5 text-sm leading-relaxed text-ink-500">
+            <div className="mt-6 rounded-2xl border border-line bg-canvas p-5 text-sm leading-relaxed text-ink-500">
               Вы заранее понимаете, какой вариант выбран и что будет происходить дальше.
             </div>
           </Reveal>
@@ -281,7 +280,7 @@ export default function BezSobstvennogoZhilya() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {addressCards.map((card, index) => (
               <Reveal key={card.title} delay={index * 0.05}>
-                <div className="h-full rounded-lg border border-line bg-surface p-6 shadow-card">
+                <div className="h-full rounded-2xl border border-line bg-surface p-6 shadow-card">
                   <KeyRound className="h-5 w-5 text-accent" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-lg font-semibold text-ink">{card.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-500">{card.text}</p>
@@ -289,13 +288,13 @@ export default function BezSobstvennogoZhilya() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.1} className="mt-10 rounded-lg border border-line bg-ink p-6 text-canvas sm:p-8">
-            <p className="font-display text-lg text-canvas">Что проверяем перед оформлением</p>
-            <p className="mt-2 text-sm text-canvas/60">Сначала разбираемся с вариантом и условиями — потом переходим к оформлению.</p>
+          <Reveal delay={0.1} className="mt-10 rounded-2xl border border-line bg-white/80 p-6 text-ink sm:p-8">
+            <p className="font-display text-lg text-ink">Что проверяем перед оформлением</p>
+            <p className="mt-2 text-sm text-ink-500">Сначала разбираемся с вариантом и условиями — потом переходим к оформлению.</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {checks.map((item, index) => (
-                <div key={item} className="flex items-start gap-3 border-t border-white/15 pt-3 text-sm text-canvas/75">
-                  <span className="font-display tabular-nums text-accent-soft">0{index + 1}</span>
+                <div key={item} className="flex items-start gap-3 border-t border-line pt-3 text-sm text-ink/75">
+                  <span className="font-display tabular-nums text-accent">0{index + 1}</span>
                   {item}
                 </div>
               ))}
@@ -314,7 +313,7 @@ export default function BezSobstvennogoZhilya() {
               title="Документы для оформления"
               sub="Точный список зависит от вашей ситуации. До начала оформления подскажем, что понадобится от вас и со стороны собственника."
             />
-            <Reveal delay={0.08} className="mt-6 overflow-hidden rounded-lg border border-line bg-canvas">
+            <Reveal delay={0.08} className="mt-6 overflow-hidden rounded-2xl border border-line bg-canvas">
               <img
                 src="/img/documents.jpg"
                 alt="Документы и ручка на столе"
@@ -326,7 +325,7 @@ export default function BezSobstvennogoZhilya() {
             </Reveal>
           </div>
           <Reveal delay={0.05} className="lg:col-span-7">
-            <div className="h-full rounded-lg border border-line bg-canvas p-6">
+            <div className="h-full rounded-2xl border border-line bg-canvas p-6">
               <FileCheck2 className="h-5 w-5 text-accent" aria-hidden="true" />
               <h3 className="mt-4 font-display text-xl font-semibold text-ink">Перечень по ситуации</h3>
               <ul className="mt-4 space-y-3">
@@ -337,7 +336,7 @@ export default function BezSobstvennogoZhilya() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 rounded-lg border border-accent/25 bg-accent/5 p-5 text-sm leading-relaxed text-ink-500">
+              <div className="mt-6 rounded-2xl border border-accent/25 bg-accent/5 p-5 text-sm leading-relaxed text-ink-500">
                 Не передавайте оригиналы документов и персональные данные через открытые каналы до согласования безопасного порядка обмена.
               </div>
             </div>
@@ -364,24 +363,24 @@ export default function BezSobstvennogoZhilya() {
             </p>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-lg border border-line bg-ink p-6 text-canvas shadow-pop sm:p-8">
+            <div className="rounded-2xl border border-line bg-white/80 p-6 text-ink shadow-card sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-display text-xl font-normal text-canvas">Москва · адрес с собственником</h3>
-                  <p className="mt-1 text-sm text-canvas/60">Предварительная стоимость для группы</p>
+                  <h3 className="font-display text-xl font-normal text-ink">Москва · адрес с собственником</h3>
+                  <p className="mt-1 text-sm text-ink-500">Предварительная стоимость для группы</p>
                 </div>
-                <div className="rounded-md border border-line bg-surface p-1">
+                <div className="rounded-xl border border-line bg-surface p-1">
                   <PeopleSelector value={people} onChange={setPeople} />
                 </div>
               </div>
-              <div className="mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-white/15 pt-6" aria-live="polite">
+              <div className="mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6" aria-live="polite">
                 <div>
-                  <span className="block text-xs font-medium uppercase tracking-wide text-canvas/55">Ориентировочно от</span>
-                  <span className="mt-1 block font-display text-4xl font-normal tabular-nums text-canvas">
+                  <span className="block text-xs font-medium uppercase tracking-wide text-muted">Ориентировочно от</span>
+                  <span className="mt-1 block font-display text-4xl font-normal tabular-nums text-ink">
                     {quote.final.toLocaleString("ru-RU")} ₽
                   </span>
                   {quote.discount > 0 && (
-                    <span className="mt-1 block text-sm font-medium text-accent-soft">
+                    <span className="mt-1 block text-sm font-medium text-accent">
                       Скидка 20% · до скидки {quote.total.toLocaleString("ru-RU")} ₽
                     </span>
                   )}
@@ -390,7 +389,7 @@ export default function BezSobstvennogoZhilya() {
                   Рассчитать условия <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
-              <p className="mt-5 text-xs leading-relaxed text-canvas/45">
+              <p className="mt-5 text-xs leading-relaxed text-muted">
                 Расчёт предварительный и не является публичной офертой. Условия фиксируются в договоре до начала оказания услуг.
               </p>
             </div>
@@ -415,7 +414,7 @@ export default function BezSobstvennogoZhilya() {
               { title: "Без своей квартиры", text: "Именно для этого сценария и предназначен этот вариант оформления." },
             ].map((card, index) => (
               <Reveal key={card.title} delay={index * 0.05}>
-                <div className="h-full rounded-lg border border-line bg-surface p-6 shadow-card">
+                <div className="h-full rounded-2xl border border-line bg-surface p-6 shadow-card">
                   <Users className="h-5 w-5 text-accent" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-lg font-semibold text-ink">{card.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-500">{card.text}</p>
@@ -423,7 +422,7 @@ export default function BezSobstvennogoZhilya() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.12} className="mt-8 flex flex-wrap items-center gap-6 rounded-lg border border-accent/25 bg-accent/5 p-6">
+          <Reveal delay={0.12} className="mt-8 flex flex-wrap items-center gap-6 rounded-2xl border border-accent/25 bg-accent/5 p-6">
             <div>
               <span className="font-display text-4xl tabular-nums text-accent">20%</span>
               <span className="ml-3 text-sm font-medium text-ink">скидка для семьи от двух человек</span>
@@ -491,19 +490,19 @@ export default function BezSobstvennogoZhilya() {
       </section>
 
       {/* CTA + LeadForm */}
-      <section id="consultation" className="scroll-mt-24 border-t border-white/10 bg-ink py-16 text-canvas md:py-24">
+      <section id="consultation" className="scroll-mt-24 border-t border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto grid max-w-wrap gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12">
           <Reveal className="lg:col-span-6">
-            <span className="eyebrow eyebrow-dark">Бесплатная консультация</span>
-            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-canvas sm:text-4xl">
+            <span className="eyebrow">Бесплатная консультация</span>
+            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">
               Подберём адрес и расскажем, как оформить прописку
             </h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-canvas/65">
+            <p className="mt-4 max-w-xl leading-relaxed text-ink-500">
               Оставьте телефон — уточним вашу ситуацию, количество человек и расскажем, какие варианты можно рассмотреть. Мы не государственное учреждение; решение принимает ГУВМ МВД России.
             </p>
-            <p className="mt-5 text-sm leading-relaxed text-canvas/50">
+            <p className="mt-5 text-sm leading-relaxed text-muted">
               Отправляя форму, вы соглашаетесь на обработку персональных данных. Перед обращением ознакомьтесь с{" "}
-              <a className="text-accent-soft underline underline-offset-2 hover:text-white" href="/privacy">
+              <a className="text-accent underline underline-offset-2 hover:text-accent-hover" href="/privacy">
                 политикой конфиденциальности
               </a>
               .

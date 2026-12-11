@@ -66,7 +66,7 @@ export default function CookiePage() {
       <div className="mx-auto max-w-wrap px-5 pt-12 sm:px-8 lg:px-12">
         <Reveal delay={0.1} className="mb-10 border-l-2 border-accent rounded-r-lg bg-accent/[0.04] p-6 sm:p-8 max-w-4xl">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-accent/30 bg-surface text-accent">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-surface text-accent">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -80,12 +80,12 @@ export default function CookiePage() {
           </div>
         </Reveal>
 
-        <div className="max-w-4xl space-y-px overflow-hidden rounded-lg border border-line bg-line">
+        <div className="max-w-4xl space-y-px overflow-hidden rounded-2xl border border-line bg-line">
           {sections.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.06} className="bg-surface">
               <section className="p-6 sm:p-8">
                 <div className="mb-5 flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-canvas text-accent">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-canvas text-accent">
                     {s.icon}
                   </span>
                   <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">{s.title}</h2>
@@ -115,7 +115,7 @@ export default function CookiePage() {
             <Link
               key={l.to}
               to={l.to}
-              className="group rounded-lg border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+              className="group rounded-2xl border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
             >
               <div className="flex items-center gap-2 font-display font-semibold text-ink transition-colors group-hover:text-accent">
                 {l.label}
@@ -133,20 +133,20 @@ export default function CookiePage() {
       </div>
 
       {/* CTA */}
-      <section id="consultation" className="mt-16 scroll-mt-24 border-t border-white/10 bg-ink py-16 text-canvas md:py-24">
+      <section id="consultation" className="mt-16 scroll-mt-24 border-t border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto grid max-w-wrap gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12">
           <Reveal className="lg:col-span-6">
-            <span className="eyebrow eyebrow-dark">Консультация</span>
-            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-canvas sm:text-4xl">
+            <span className="eyebrow">Консультация</span>
+            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">
               Есть вопрос по оформлению?
             </h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-canvas/65">
+            <p className="mt-4 max-w-xl leading-relaxed text-ink-500">
               Оставьте номер — специалист уточнит вашу ситуацию и расскажет, с чего начать. Цена услуги от 100 000 ₽
               за одного человека, для семьи (2+ чел.) — скидка 20%.
             </p>
-            <p className="mt-5 text-sm leading-relaxed text-canvas/50">
+            <p className="mt-5 text-sm leading-relaxed text-muted">
               Отправляя форму, вы соглашаетесь на обработку персональных данных. Перед обращением ознакомьтесь с{" "}
-              <a className="text-accent-soft underline underline-offset-2 hover:text-white" href="/privacy">
+              <a className="text-accent underline underline-offset-2 hover:text-accent-hover" href="/privacy">
                 политикой конфиденциальности
               </a>
               .

@@ -8,7 +8,7 @@ import { Reveal, SplitText } from "../../anim/motion"
  */
 export function ToolsSection() {
   return (
-    <section id="quiz" className="relative bg-canvas py-20 md:py-28 overflow-hidden scroll-mt-24 border-t border-line">
+    <section id="quiz" className="relative bg-surface py-20 md:py-28 overflow-hidden scroll-mt-24 border-t border-line">
       <div className="relative mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <Reveal className="flex items-center gap-4 mb-10">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -31,35 +31,35 @@ export function ToolsSection() {
           <Reveal className="lg:col-span-7">
             <Link
               to="/order"
-              className="group shine block h-full relative overflow-hidden rounded-lg bg-ink text-white p-8 lg:p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-pop"
+              className="group shine block h-full relative overflow-hidden rounded-2xl bg-milk text-ink border border-line p-8 lg:p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-pop"
             >
               {/* Пульсирующее тёплое свечение в углу */}
               <span
                 className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-70 animate-warm-pulse"
-                style={{ background: "radial-gradient(closest-side, rgba(154,107,78,.55), transparent)" }}
+                style={{ background: "radial-gradient(closest-side, rgba(229,206,183,.75), transparent)" }}
                 aria-hidden="true"
               />
               <span
-                className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full opacity-40 animate-warm-pulse"
-                style={{ background: "radial-gradient(closest-side, rgba(229,206,183,.4), transparent)", animationDelay: "2.5s" }}
+                className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full opacity-50 animate-warm-pulse"
+                style={{ background: "radial-gradient(closest-side, rgba(255,255,255,.9), transparent)", animationDelay: "2.5s" }}
                 aria-hidden="true"
               />
               <div className="relative">
-                <div className="w-12 h-12 rounded-md border border-white/20 flex items-center justify-center mb-6 transition-colors duration-300 group-hover:bg-white group-hover:text-ink">
+                <div className="w-12 h-12 rounded-xl border border-line-strong/60 bg-white/70 text-accent flex items-center justify-center mb-6 transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
                   <Sparkles className="w-6 h-6" aria-hidden="true" />
                 </div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50 mb-3">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted mb-3">
                   Расчёт · 1 минута
                 </div>
                 <h3 className="font-display font-semibold text-3xl lg:text-4xl mb-4">
                   Расчёт стоимости
                   <br />и план действий
                 </h3>
-                <p className="text-white/60 max-w-md leading-relaxed mb-8">
+                <p className="text-ink-500 max-w-md leading-relaxed mb-8">
                   Укажите количество человек и телефон — покажем стоимость
                   с семейной скидкой и перезвоним в рабочее время.
                 </p>
-                <span className="inline-flex items-center gap-2 text-sm font-medium border-b border-white/40 pb-1 group-hover:border-white transition-colors">
+                <span className="inline-flex items-center gap-2 text-sm font-medium border-b border-accent/50 pb-1 text-accent group-hover:border-accent transition-colors">
                   Рассчитать стоимость
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
                 </span>
@@ -73,10 +73,10 @@ export function ToolsSection() {
               <Link
                 to="/track"
                 id="tracker"
-                className="group block relative overflow-hidden rounded-lg bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
+                className="group block relative overflow-hidden rounded-2xl bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
               >
                 <div className="flex items-start justify-between mb-5">
-                  <div className="w-11 h-11 rounded-md bg-canvas border border-line text-ink flex items-center justify-center transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
+                  <div className="w-11 h-11 rounded-xl bg-canvas border border-line text-ink flex items-center justify-center transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
                     <ScanSearch className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
@@ -110,9 +110,9 @@ export function ToolsSection() {
             <Reveal delay={0.16}>
               <Link
                 to="/checklist"
-                className="group block relative overflow-hidden rounded-lg bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift lg:translate-x-6"
+                className="group block relative overflow-hidden rounded-2xl bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift lg:translate-x-6"
               >
-                <div className="w-11 h-11 rounded-md bg-canvas border border-line text-ink flex items-center justify-center mb-5 transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
+                <div className="w-11 h-11 rounded-xl bg-canvas border border-line text-ink flex items-center justify-center mb-5 transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
                   <ListChecks className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <h3 className="font-display font-semibold text-xl text-ink mb-2">

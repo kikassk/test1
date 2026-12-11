@@ -91,7 +91,7 @@ export function Pricing() {
     "form-input"
 
   return (
-    <section id="pricing" className="relative bg-canvas py-20 md:py-28 scroll-mt-24 border-t border-line">
+    <section id="pricing" className="relative bg-milk py-20 md:py-28 scroll-mt-24 border-t border-line">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <Reveal className="flex items-center gap-4 mb-10">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -134,7 +134,7 @@ export function Pricing() {
               пошлина. Решение о регистрации принимает ГУВМ МВД России.
             </Reveal>
 
-            <Reveal delay={0.3} className="mt-8 relative overflow-hidden rounded-lg border border-line bg-line/40 aspect-[16/10]">
+            <Reveal delay={0.3} className="mt-8 relative overflow-hidden rounded-2xl border border-line bg-line/40 aspect-[16/10]">
               <img
                 src="/img/benefits.jpg"
                 alt="Договор и ручка на столе"

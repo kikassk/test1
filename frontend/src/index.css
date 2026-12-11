@@ -33,8 +33,9 @@
 @layer components {
   .btn-primary {
     @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden
-      bg-ink text-white px-6 py-3.5 rounded-md font-semibold text-sm
+      bg-ink text-white px-7 py-3.5 rounded-full font-semibold text-sm
       transition-colors duration-300 active:scale-[0.98];
+    box-shadow: 0 6px 18px -8px rgba(52,39,31,.45);
   }
   .btn-primary::before {
     content: "";
@@ -72,9 +73,9 @@
 
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2.5
-      border border-line-strong text-ink px-6 py-3.5 rounded-md font-semibold text-sm
+      border border-line-strong text-ink px-7 py-3.5 rounded-full font-semibold text-sm
       bg-transparent transition-all duration-300
-      hover:border-ink hover:bg-surface hover:shadow-card;
+      hover:border-ink hover:bg-white/70 hover:shadow-card;
   }
 
   .btn-ghost {
@@ -94,23 +95,23 @@
 
   /* Поле ввода в новой форме */
   .field {
-    @apply w-full rounded-md border border-line bg-canvas px-4 py-3.5 text-sm text-ink
-      outline-none transition-colors placeholder:text-muted
-      focus:border-accent focus:ring-1 focus:ring-accent;
+    @apply w-full rounded-xl border border-line bg-white/80 px-4 py-3.5 text-sm text-ink
+      outline-none transition-all duration-300 placeholder:text-muted
+      focus:border-accent/60 focus:bg-white focus:ring-4 focus:ring-accent/10;
   }
 
   .form-panel {
-    @apply relative overflow-hidden rounded-xl border border-line/90 bg-surface shadow-card;
+    @apply relative overflow-hidden rounded-2xl border border-white/70 bg-white/60 shadow-glass backdrop-blur-xl;
     background-image:
-      radial-gradient(ellipse at 100% 0%, rgba(229, 206, 183, 0.58), transparent 40%),
-      linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(251, 247, 241, 0.92));
+      radial-gradient(ellipse at 100% 0%, rgba(229, 206, 183, 0.5), transparent 45%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(253, 250, 246, 0.9));
   }
 
   .form-input {
-    @apply w-full rounded-lg border border-line-strong/70 bg-white/55 px-4 py-3.5 text-sm text-ink
+    @apply w-full rounded-xl border border-line-strong/60 bg-white/70 px-4 py-3.5 text-sm text-ink
       outline-none transition-all duration-300 placeholder:text-muted/80
-      focus:border-accent focus:bg-white/85 focus:ring-4 focus:ring-accent/10;
-    box-shadow: inset 0 1px 2px rgba(52, 39, 31, 0.035);
+      focus:border-accent/60 focus:bg-white focus:ring-4 focus:ring-accent/10;
+    box-shadow: inset 0 1px 2px rgba(52, 39, 31, 0.03);
   }
 
   .form-label {
@@ -124,6 +125,30 @@
   /* Мягкая карточка */
   .card-soft {
     @apply rounded-4xl border border-line/80 bg-surface;
+  }
+
+  /* Молочная градиентная подложка: тёплое свечение сверху-справа */
+  .bg-milk {
+    background:
+      radial-gradient(ellipse 70% 55% at 85% 0%, rgba(229, 206, 183, 0.55), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 5% 90%, rgba(251, 240, 227, 0.9), transparent 65%),
+      #F7F1E8;
+  }
+
+  /* Персиковая подложка — для CTA-блоков */
+  .bg-blush {
+    background:
+      radial-gradient(ellipse 65% 60% at 15% 10%, rgba(229, 206, 183, 0.7), transparent 62%),
+      radial-gradient(ellipse 60% 55% at 95% 90%, rgba(245, 232, 218, 0.95), transparent 65%),
+      #FBF7F1;
+  }
+
+  /* Стеклянная карточка поверх градиентных подложек */
+  .glass {
+    @apply border border-white/70 bg-white/55 backdrop-blur-xl;
+    box-shadow:
+      0 1px 2px rgba(255, 255, 255, 0.6),
+      0 18px 44px -26px rgba(52, 39, 31, 0.16);
   }
 
   .section-dark {
@@ -168,6 +193,16 @@
   /* Тёплый градиентный текст с медленной «панорамой» — для акцентных слов */
   .text-gradient {
     background: linear-gradient(100deg, #E5CEB7 0%, #F7EFE4 30%, #E5CEB7 60%, #C1AD99 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientPan 7s ease infinite;
+  }
+
+  /* Тот же эффект, но для тёмного текста на светлом фоне */
+  .text-gradient-ink {
+    background: linear-gradient(100deg, #9A6B4E 0%, #C1AD99 35%, #785039 70%, #9A6B4E 100%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;

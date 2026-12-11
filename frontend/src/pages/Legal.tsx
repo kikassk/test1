@@ -79,7 +79,7 @@ export default function Legal() {
         {/* Главный дисклаймер */}
         <Reveal delay={0.1} className="mb-12 border-l-2 border-accent bg-accent/[0.04] rounded-r-lg p-6 sm:p-8 max-w-4xl">
           <div className="flex items-start gap-4">
-            <div className="w-11 h-11 shrink-0 rounded-md bg-surface border border-accent/30 text-accent flex items-center justify-center">
+            <div className="w-11 h-11 shrink-0 rounded-xl bg-surface border border-accent/30 text-accent flex items-center justify-center">
               <AlertTriangle className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
@@ -98,12 +98,12 @@ export default function Legal() {
         </Reveal>
 
         {/* Секции */}
-        <div className="space-y-px bg-line border border-line rounded-lg overflow-hidden max-w-4xl">
+        <div className="space-y-px bg-line border border-line rounded-2xl overflow-hidden max-w-4xl">
           {sections.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.06} className="bg-surface">
               <section className="p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-5">
-                  <span className="w-10 h-10 rounded-md bg-canvas border border-line text-accent flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-canvas border border-line text-accent flex items-center justify-center shrink-0">
                     {s.icon}
                   </span>
                   <h2 className="font-display font-semibold text-xl sm:text-2xl text-ink">
@@ -136,7 +136,7 @@ export default function Legal() {
             <Link
               key={l.to}
               to={l.to}
-              className="group rounded-lg border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+              className="group rounded-2xl border border-line bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
             >
               <div className="font-display font-semibold text-ink group-hover:text-accent transition-colors flex items-center gap-2">
                 {l.label}

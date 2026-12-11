@@ -93,7 +93,7 @@ export function Integrations({ token }: { token: string }) {
   }
 
   const inputCls =
-    "w-full px-4 py-3 bg-canvas border border-line rounded-md text-ink placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm"
+    "w-full px-4 py-3 bg-canvas border border-line rounded-xl text-ink placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm"
 
   return (
     <motion.form
@@ -104,7 +104,7 @@ export function Integrations({ token }: { token: string }) {
       className="max-w-2xl space-y-6"
     >
       {/* Telegram */}
-      <section className="bg-surface border border-line rounded-lg p-6">
+      <section className="bg-surface border border-line rounded-2xl p-6">
         <div className="flex items-center justify-between gap-3 mb-1">
           <h2 className="font-display font-semibold text-xl text-ink">Telegram</h2>
           <span
@@ -149,7 +149,7 @@ export function Integrations({ token }: { token: string }) {
       </section>
 
       {/* WhatsApp */}
-      <section className="bg-surface border border-line rounded-lg p-6">
+      <section className="bg-surface border border-line rounded-2xl p-6">
         <div className="flex items-center justify-between gap-3 mb-1">
           <h2 className="font-display font-semibold text-xl text-ink flex items-center gap-2">
             <MessageCircle className="w-5 h-5 text-accent" aria-hidden="true" />
@@ -184,7 +184,7 @@ export function Integrations({ token }: { token: string }) {
       {message && (
         <div
           role="alert"
-          className={`p-4 border rounded-md text-sm flex items-start gap-2 ${
+          className={`p-4 border rounded-xl text-sm flex items-start gap-2 ${
             message.kind === "ok"
               ? "bg-accent/10 border-accent/30 text-accent"
               : "bg-red-50 border-red-200 text-red-700"

@@ -119,7 +119,7 @@ export default function Pay() {
               initial={{ opacity: 0, scale: 0.94, y: 24 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 130, damping: 16 }}
-              className="relative max-w-lg mx-auto text-center bg-surface border border-line rounded-lg p-8 sm:p-10 shadow-pop overflow-hidden"
+              className="relative max-w-lg mx-auto text-center bg-surface border border-line rounded-2xl p-8 sm:p-10 shadow-pop overflow-hidden"
             >
               <motion.div
                 className="absolute inset-0 bg-accent/10 blur-2xl"
@@ -194,7 +194,7 @@ export default function Pay() {
                       onClick={() => setMethod(m.key)}
                       aria-pressed={method === m.key}
                       whileHover={{ y: -2 }}
-                      className={`relative flex items-center gap-3 rounded-md border p-4 text-left transition-all duration-300 ${
+                      className={`relative flex items-center gap-3 rounded-xl border p-4 text-left transition-all duration-300 ${
                         method === m.key
                           ? "border-accent bg-accent/[0.04] text-ink"
                           : "border-line bg-canvas text-ink-500 hover:border-line-strong"
@@ -269,10 +269,10 @@ export default function Pay() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -14 }}
                       transition={{ duration: 0.25 }}
-                      className="rounded-md border border-dashed border-accent/40 bg-accent/[0.03] p-6 text-center"
+                      className="rounded-xl border border-dashed border-accent/40 bg-accent/[0.03] p-6 text-center"
                     >
                       <div
-                        className="w-36 h-36 mx-auto rounded-md mb-4 border border-line"
+                        className="w-36 h-36 mx-auto rounded-xl mb-4 border border-line"
                         style={{
                           backgroundImage:
                             "repeating-linear-gradient(0deg, #34271F 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, #34271F 0 6px, #9A6B4E 6px 12px)",
@@ -293,7 +293,7 @@ export default function Pay() {
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     role="alert"
-                    className="mt-4 p-4 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm"
+                    className="mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm"
                   >
                     {error}
                   </motion.div>
@@ -323,7 +323,7 @@ export default function Pay() {
 
               {/* Сводка заказа */}
               <div className="lg:col-span-5">
-                <div className="bg-surface border border-line rounded-lg p-6 sm:p-7 lg:sticky lg:top-28 shadow-card">
+                <div className="bg-surface border border-line rounded-2xl p-6 sm:p-7 lg:sticky lg:top-28 shadow-card">
                   <h2 className="font-display font-semibold text-lg text-ink mb-5">
                     Ваш заказ
                   </h2>

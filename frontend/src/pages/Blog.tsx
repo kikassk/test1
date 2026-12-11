@@ -65,7 +65,7 @@ export default function Blog() {
             <div
               role="tablist"
               aria-label="Категории статей"
-              className="flex flex-wrap items-center gap-1 p-1 bg-surface border border-line rounded-md w-fit"
+              className="flex flex-wrap items-center gap-1 p-1 bg-surface border border-line rounded-xl w-fit"
             >
               {tags.map((t) => (
                 <button
@@ -73,7 +73,7 @@ export default function Blog() {
                   role="tab"
                   aria-selected={tag === t}
                   onClick={() => setTag(t)}
-                  className={`px-4 py-2 rounded-[4px] text-sm font-medium transition-all duration-300 ${
+                  className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
                     tag === t
                       ? "bg-ink text-white"
                       : "text-ink-500 hover:text-ink hover:bg-canvas"
@@ -93,7 +93,7 @@ export default function Blog() {
         )}
 
         {posts && visible.length === 0 && (
-          <div className="border border-dashed border-line-strong rounded-lg p-10 text-center text-ink-500">
+          <div className="border border-dashed border-line-strong rounded-2xl p-10 text-center text-ink-500">
             В категории «{tag}» пока нет статей.
           </div>
         )}
@@ -104,7 +104,7 @@ export default function Blog() {
               <Reveal key={post.slug} delay={(i % 3) * 0.08} className="h-full">
                 <Link
                   to={`/blog/${post.slug}`}
-                  className={`group flex flex-col h-full bg-surface border border-line rounded-lg overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-lift ${
+                  className={`group flex flex-col h-full bg-surface border border-line rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-lift ${
                     i === 0 ? "xl:col-span-2" : ""
                   }`}
                 >

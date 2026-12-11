@@ -171,7 +171,7 @@ export default function Oformlenie() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" aria-hidden="true" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 rounded-md border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
+                  <span className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
                     <FileCheck2 className="h-4 w-4 text-accent" aria-hidden="true" />
                     Условия до начала работ
                   </span>
@@ -186,36 +186,36 @@ export default function Oformlenie() {
       </section>
 
       {/* 02 — Основные этапы */}
-      <section id="steps" className="scroll-mt-24 bg-ink py-16 text-canvas md:py-24">
+      <section id="steps" className="scroll-mt-24 border-y border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
           <Reveal className="mb-10 flex items-center gap-4">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-soft">02 / Основные этапы</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">02 / Основные этапы</span>
             <span className="h-px flex-1 bg-white/15" aria-hidden="true" />
           </Reveal>
           <Reveal className="mb-10 max-w-2xl">
-            <h2 className="font-display text-3xl font-normal tracking-tight text-canvas sm:text-4xl">
+            <h2 className="font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">
               Пять шагов оформления
             </h2>
-            <p className="mt-4 leading-relaxed text-canvas/65">
+            <p className="mt-4 leading-relaxed text-ink-500">
               Процесс состоит из нескольких понятных шагов. Мы сопровождаем вас на каждом этапе и заранее объясняем,
               что будет происходить дальше.
             </p>
           </Reveal>
-          <ol className="relative max-w-4xl border-l border-white/15 pl-6 sm:pl-10">
+          <ol className="relative max-w-4xl border-l border-line-strong/70 pl-6 sm:pl-10">
             {steps.map((step, index) => (
-              <li key={step.title} className="relative border-b border-white/10 last:border-b-0">
-                <span className="absolute -left-[31px] top-8 h-2.5 w-2.5 rounded-full border-2 border-accent-soft bg-ink sm:-left-[51px]" aria-hidden="true" />
+              <li key={step.title} className="relative border-b border-line last:border-b-0">
+                <span className="absolute -left-[31px] top-8 h-2.5 w-2.5 rounded-full border-2 border-accent bg-blush sm:-left-[51px]" aria-hidden="true" />
                 <Reveal delay={index * 0.06} className="grid gap-2 py-6 sm:grid-cols-[100px_1fr] sm:gap-8">
-                  <span className="font-display text-2xl tabular-nums text-accent-soft">0{index + 1}</span>
+                  <span className="font-display text-2xl tabular-nums text-accent">0{index + 1}</span>
                   <div>
-                    <h3 className="font-display text-xl font-normal text-canvas">{step.title}</h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-canvas/60">{step.text}</p>
+                    <h3 className="font-display text-xl font-normal text-ink">{step.title}</h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-500">{step.text}</p>
                   </div>
                 </Reveal>
               </li>
             ))}
           </ol>
-          <Reveal delay={0.1} className="mt-8 max-w-4xl rounded-lg border border-white/15 bg-white/5 p-5 text-sm leading-relaxed text-canvas/70">
+          <Reveal delay={0.1} className="mt-8 max-w-4xl rounded-2xl border border-line bg-white/5 p-5 text-sm leading-relaxed text-ink/70">
             Стоимость и порядок оплаты согласуем заранее и фиксируем в договоре. Мы не государственное учреждение,
             решение принимает ГУВМ МВД России.
           </Reveal>
@@ -241,7 +241,7 @@ export default function Oformlenie() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {afterApplication.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.06}>
-                <div className="h-full rounded-lg border border-line bg-canvas p-6">
+                <div className="h-full rounded-2xl border border-line bg-canvas p-6">
                   <span className="font-display text-2xl tabular-nums text-accent/70">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
@@ -316,7 +316,7 @@ export default function Oformlenie() {
           </Reveal>
           <div className="grid gap-5 md:grid-cols-2">
             <Reveal>
-              <article className="h-full rounded-lg border border-line bg-canvas p-6 sm:p-8">
+              <article className="h-full rounded-2xl border border-line bg-canvas p-6 sm:p-8">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Если есть своё жильё</span>
                 <p className="mt-4 text-sm leading-relaxed text-ink-500">
                   Разберём документы по адресу и подскажем дальнейший порядок оформления.
@@ -327,7 +327,7 @@ export default function Oformlenie() {
               </article>
             </Reveal>
             <Reveal delay={0.08}>
-              <article className="h-full rounded-lg border border-line bg-canvas p-6 sm:p-8">
+              <article className="h-full rounded-2xl border border-line bg-canvas p-6 sm:p-8">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Если своего жилья нет</span>
                 <p className="mt-4 text-sm leading-relaxed text-ink-500">
                   Подберём подходящий вариант с собственником, проверим условия и согласуем порядок оформления.
@@ -394,7 +394,7 @@ export default function Oformlenie() {
           <div className="grid gap-4 sm:grid-cols-3">
             {timingFactors.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.06}>
-                <div className="h-full rounded-lg border border-line bg-canvas p-6">
+                <div className="h-full rounded-2xl border border-line bg-canvas p-6">
                   <span className="font-display text-2xl tabular-nums text-accent/70">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
@@ -422,7 +422,7 @@ export default function Oformlenie() {
             </p>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-6">
-            <div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
+            <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
               <ul className="space-y-4">
                 {resultItems.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink-500">
@@ -491,28 +491,28 @@ export default function Oformlenie() {
       </section>
 
       {/* CTA */}
-      <section id="consultation" className="scroll-mt-24 border-t border-white/10 bg-ink py-16 text-canvas md:py-24">
+      <section id="consultation" className="scroll-mt-24 border-t border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto grid max-w-wrap gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12">
           <Reveal className="lg:col-span-6">
-            <span className="eyebrow eyebrow-dark">Консультация</span>
-            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-canvas sm:text-4xl">
+            <span className="eyebrow">Консультация</span>
+            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">
               Остались вопросы по оформлению?
             </h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-canvas/65">
+            <p className="mt-4 max-w-xl leading-relaxed text-ink-500">
               Оставьте телефон — расскажем, как будет проходить оформление именно в вашей ситуации и что понадобится
               подготовить.
             </p>
-            <ul className="mt-6 grid gap-2 text-sm text-canvas/60 sm:grid-cols-3">
+            <ul className="mt-6 grid gap-2 text-sm text-ink-500 sm:grid-cols-3">
               {["Ответим на вопросы", "Объясним порядок действий", "Рассчитаем стоимость"].map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <Users className="h-4 w-4 shrink-0 text-accent-soft" aria-hidden="true" />
+                  <Users className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm leading-relaxed text-canvas/50">
+            <p className="mt-5 text-sm leading-relaxed text-muted">
               Отправляя форму, вы соглашаетесь на обработку персональных данных. Перед обращением ознакомьтесь с{" "}
-              <a className="text-accent-soft underline underline-offset-2 hover:text-white" href="/privacy">
+              <a className="text-accent underline underline-offset-2 hover:text-accent-hover" href="/privacy">
                 политикой конфиденциальности
               </a>
               .

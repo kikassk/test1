@@ -61,7 +61,7 @@ export function BlogPreview() {
   const items = posts ?? []
 
   return (
-    <section id="blog" className="relative bg-surface py-20 md:py-28 scroll-mt-24 border-t border-line">
+    <section id="blog" className="relative bg-milk py-20 md:py-28 scroll-mt-24 border-t border-line">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <Reveal className="flex items-center gap-4 mb-10">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
@@ -88,7 +88,7 @@ export function BlogPreview() {
             <Reveal key={post.slug} delay={i * 0.1} className="h-full">
               <Link
                 to={`/blog/${post.slug}`}
-                className="group relative flex flex-col h-full bg-canvas border border-line rounded-lg overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-lift"
+                className="group relative flex flex-col h-full glass rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-lift"
               >
                 <div className="relative h-44 overflow-hidden bg-line/40">
                   <img

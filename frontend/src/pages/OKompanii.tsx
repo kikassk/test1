@@ -174,7 +174,7 @@ export default function OKompanii() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" aria-hidden="true" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 rounded-md border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
+                  <span className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
                     <Handshake className="h-4 w-4 text-accent" aria-hidden="true" />
                     Условия фиксируем заранее
                   </span>
@@ -204,7 +204,7 @@ export default function OKompanii() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.05}>
-                <div className="h-full rounded-lg border border-line bg-canvas p-6">
+                <div className="h-full rounded-2xl border border-line bg-canvas p-6">
                   <span className="font-display text-2xl tabular-nums text-accent/70">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
@@ -236,7 +236,7 @@ export default function OKompanii() {
               <Reveal key={item.title} delay={index * 0.05}>
                 <Link
                   to={item.to}
-                  className="group flex h-full flex-col rounded-lg border border-line bg-canvas p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                  className="group flex h-full flex-col rounded-2xl border border-line bg-canvas p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
                 >
                   <span className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-accent">
                     {item.title}
@@ -271,7 +271,7 @@ export default function OKompanii() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {workflow.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.05}>
-                <div className="h-full rounded-lg border border-line bg-canvas p-6">
+                <div className="h-full rounded-2xl border border-line bg-canvas p-6">
                   <span className="font-display text-2xl tabular-nums text-accent/70">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
@@ -305,7 +305,7 @@ export default function OKompanii() {
             </Link>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
+            <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
               <ul className="space-y-4">
                 {["Состав услуги фиксируется до начала работ", "Стоимость согласуется заранее", "Порядок оплаты описан в договоре", "Обязанности сторон прописаны понятным языком"].map(
                   (item) => (
@@ -336,7 +336,7 @@ export default function OKompanii() {
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
               {whyUs.map((item, index) => (
                 <Reveal key={item.title} delay={index * 0.04}>
-                  <div className="h-full rounded-lg border border-line bg-canvas p-5">
+                  <div className="h-full rounded-2xl border border-line bg-canvas p-5">
                     <h3 className="font-display text-base font-semibold text-ink">{item.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
                   </div>
@@ -344,30 +344,30 @@ export default function OKompanii() {
               ))}
             </div>
             <Reveal delay={0.1} className="lg:col-span-4">
-              <div className="h-full rounded-lg border border-line bg-ink p-6 text-canvas">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-soft">
+              <div className="h-full rounded-2xl border border-line bg-white/80 p-6 text-ink">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
                   Сведения о компании
                 </span>
                 <dl className="mt-5 space-y-4 text-sm">
                   <div>
-                    <dt className="text-canvas/50">Организация</dt>
-                    <dd className="mt-1 font-display text-lg text-canvas">ООО «РегистрацияПРО»</dd>
+                    <dt className="text-ink/50">Организация</dt>
+                    <dd className="mt-1 font-display text-lg text-ink">ООО «РегистрацияПРО»</dd>
                   </div>
                   <div>
-                    <dt className="text-canvas/50">ИНН</dt>
-                    <dd className="mt-1 font-display text-lg tabular-nums text-canvas">7700000000</dd>
+                    <dt className="text-ink/50">ИНН</dt>
+                    <dd className="mt-1 font-display text-lg tabular-nums text-ink">7700000000</dd>
                   </div>
                   <div>
-                    <dt className="text-canvas/50">Телефон</dt>
-                    <dd className="mt-1 font-display text-lg tabular-nums text-canvas">
-                      <a href="tel:+74950000000" className="hover:text-accent-soft">
+                    <dt className="text-ink/50">Телефон</dt>
+                    <dd className="mt-1 font-display text-lg tabular-nums text-ink">
+                      <a href="tel:+74950000000" className="hover:text-accent">
                         +7 (495) 000-00-00
                       </a>
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-canvas/50">Город</dt>
-                    <dd className="mt-1 font-display text-lg text-canvas">Москва</dd>
+                    <dt className="text-ink/50">Город</dt>
+                    <dd className="mt-1 font-display text-lg text-ink">Москва</dd>
                   </div>
                 </dl>
                 <a href="tel:+74950000000" className="btn-primary mt-6 inline-flex !bg-accent">
@@ -432,28 +432,28 @@ export default function OKompanii() {
       </section>
 
       {/* CTA */}
-      <section id="consultation" className="scroll-mt-24 border-t border-white/10 bg-ink py-16 text-canvas md:py-24">
+      <section id="consultation" className="scroll-mt-24 border-t border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto grid max-w-wrap gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12">
           <Reveal className="lg:col-span-6">
-            <span className="eyebrow eyebrow-dark">Консультация</span>
-            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-canvas sm:text-4xl">
+            <span className="eyebrow">Консультация</span>
+            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">
               Обсудим вашу ситуацию
             </h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-canvas/65">
+            <p className="mt-4 max-w-xl leading-relaxed text-ink-500">
               Оставьте телефон — расскажем, какие варианты можно рассмотреть именно в вашем случае и как будет проходить
               оформление.
             </p>
-            <ul className="mt-6 grid gap-2 text-sm text-canvas/60 sm:grid-cols-3">
+            <ul className="mt-6 grid gap-2 text-sm text-ink-500 sm:grid-cols-3">
               {["Ответим на вопросы", "Подберём подходящий вариант", "Объясним порядок"].map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <Users className="h-4 w-4 shrink-0 text-accent-soft" aria-hidden="true" />
+                  <Users className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm leading-relaxed text-canvas/50">
+            <p className="mt-5 text-sm leading-relaxed text-muted">
               Отправляя форму, вы соглашаетесь на обработку персональных данных. Перед обращением ознакомьтесь с{" "}
-              <a className="text-accent-soft underline underline-offset-2 hover:text-white" href="/privacy">
+              <a className="text-accent underline underline-offset-2 hover:text-accent-hover" href="/privacy">
                 политикой конфиденциальности
               </a>
               .

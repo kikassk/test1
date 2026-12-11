@@ -42,7 +42,7 @@ export function Hero() {
       ref={sectionRef}
       id="hero"
       onPointerMove={onPointerMove}
-      className="relative overflow-hidden bg-ink pb-20 pt-32 text-canvas md:pb-28 md:pt-40 lg:pb-40"
+      className="relative overflow-hidden bg-milk pb-20 pt-32 text-ink md:pb-28 md:pt-40 lg:pb-40"
     >
       {/* Световое пятно за курсором */}
       {!reduceMotion && (
@@ -55,12 +55,12 @@ export function Hero() {
             translateX: "-50%",
             translateY: "-50%",
             background:
-              "radial-gradient(closest-side, rgba(229,206,183,0.16), rgba(229,206,183,0.05) 55%, transparent 75%)",
+              "radial-gradient(closest-side, rgba(255,255,255,0.85), rgba(255,255,255,0.35) 55%, transparent 75%)",
           }}
         />
       )}
       <div
-        className="pointer-events-none absolute -right-52 -top-72 h-[760px] w-[760px] rounded-full border border-white/[0.08]"
+        className="pointer-events-none absolute -right-52 -top-72 h-[760px] w-[760px] rounded-full border border-ink/[0.07]"
         aria-hidden="true"
       >
         <motion.div
@@ -68,10 +68,10 @@ export function Hero() {
           animate={reduceMotion ? undefined : { rotate: 360 }}
           transition={reduceMotion ? undefined : { duration: 72, repeat: Infinity, ease: "linear" }}
         />
-        <div className="absolute inset-28 rounded-full border border-white/[0.06]" />
+        <div className="absolute inset-28 rounded-full border border-ink/[0.05]" />
       </div>
       <div className="pointer-events-none absolute -right-16 top-16 h-72 w-72 rounded-full halo opacity-70 animate-warm-pulse" aria-hidden="true" />
-      <div className="pointer-events-none absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-line to-transparent" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
         <motion.div
@@ -80,22 +80,22 @@ export function Hero() {
           transition={{ duration: 0.65, ease: [0.22, 0.72, 0.2, 1] }}
           className="mb-10 flex items-center gap-4 md:mb-14"
         >
-          <span className="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-canvas/65">
+          <span className="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-500">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inset-0 rounded-full bg-accent animate-pulse-ring" />
               <span className="relative h-2 w-2 rounded-full bg-accent" />
             </span>
             Регистрация в Москве
           </span>
-          <span className="h-px flex-1 bg-white/15" aria-hidden="true" />
-          <span className="hidden text-[10px] uppercase tracking-[0.18em] text-canvas/40 sm:inline">
+          <span className="h-px flex-1 bg-line" aria-hidden="true" />
+          <span className="hidden text-[10px] uppercase tracking-[0.18em] text-muted sm:inline">
             Порядок. Документы. Сопровождение.
           </span>
         </motion.div>
 
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="relative z-10 lg:col-span-7">
-            <h1 className="max-w-[850px] font-display text-[11vw] leading-[0.92] tracking-[-0.035em] text-canvas sm:text-[8vw] lg:text-[5.4vw] xl:text-[72px]">
+            <h1 className="max-w-[850px] font-display text-[11vw] leading-[0.92] tracking-[-0.035em] text-ink sm:text-[8vw] lg:text-[5.4vw] xl:text-[72px]">
               <motion.span
                 initial={{ opacity: 0, y: 30, clipPath: "inset(0 0 30% 0)" }}
                 animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
@@ -108,7 +108,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 30, clipPath: "inset(0 0 30% 0)" }}
                 animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
                 transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 0.72, 0.2, 1] }}
-                className="block text-gradient"
+                className="block text-gradient-ink"
               >
                 без лишней
               </motion.span>
@@ -123,7 +123,7 @@ export function Hero() {
             </h1>
 
             <Reveal delay={0.38}>
-              <p className="mt-7 max-w-[610px] text-base leading-relaxed text-canvas/70 sm:text-lg">
+              <p className="mt-7 max-w-[610px] text-base leading-relaxed text-ink-500 sm:text-lg">
                 Разберём требования, подготовим понятный план и поможем пройти каждый этап. Состав услуги, сроки и стоимость согласуем до начала работы.
               </p>
             </Reveal>
@@ -139,7 +139,7 @@ export function Hero() {
               </Link>
               <Link
                 to="/dlya-semi"
-                className="inline-flex items-center gap-2 rounded-md border border-white/20 px-5 py-3.5 text-sm font-semibold text-canvas transition-colors hover:border-accent-soft/70 hover:text-accent-soft"
+                className="inline-flex items-center gap-2 rounded-xl border border-line-strong px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 Оформление для семьи
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -148,8 +148,8 @@ export function Hero() {
 
             <Reveal delay={0.58} className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
               {assurances.map((item) => (
-                <span key={item} className="inline-flex items-center gap-2 text-xs text-canvas/65">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full border border-accent-soft/35 text-accent-soft">
+                <span key={item} className="inline-flex items-center gap-2 text-xs text-ink-500">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full border border-accent/40 text-accent">
                     <Check className="h-3 w-3" aria-hidden="true" />
                   </span>
                   {item}
@@ -163,7 +163,7 @@ export function Hero() {
               initial={{ opacity: 0, scale: 0.96, clipPath: "inset(8% 0 0 0 round 48% 48% 14px 14px)" }}
               animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0 0 0 round 48% 48% 14px 14px)" }}
               transition={{ duration: 1, delay: 0.16, ease: [0.22, 0.72, 0.2, 1] }}
-              className="hero-arch relative aspect-[4/3] overflow-hidden border border-white/15 bg-ink-700 shadow-pop sm:aspect-[16/11] lg:aspect-[4/5]"
+              className="hero-arch relative aspect-[4/3] overflow-hidden border border-white bg-line/40 shadow-pop sm:aspect-[16/11] lg:aspect-[4/5]"
             >
               <motion.img
                 src="/img/hero.jpg"
@@ -205,8 +205,8 @@ export function Hero() {
           </div>
         </div>
 
-        <Reveal delay={0.7} className="mt-16 border-t border-white/15 pt-6 lg:mt-24">
-          <div className="flex flex-col gap-4 text-xs leading-relaxed text-canvas/55 sm:flex-row sm:items-end sm:justify-between">
+        <Reveal delay={0.7} className="mt-16 border-t border-line pt-6 lg:mt-24">
+          <div className="flex flex-col gap-4 text-xs leading-relaxed text-muted sm:flex-row sm:items-end sm:justify-between">
             <p>Москва и Московская область · условия фиксируются до начала работы</p>
             <p className="max-w-lg">
               Мы не государственное учреждение. Решение о регистрации принимает

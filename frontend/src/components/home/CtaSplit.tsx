@@ -13,7 +13,7 @@ export function CtaSplit() {
   const photoY = useTransform(scrollYProgress, [0, 1], [-40, 40])
 
   return (
-    <section ref={ref} className="relative bg-surface overflow-hidden border-t border-line">
+    <section ref={ref} className="relative bg-milk overflow-hidden border-t border-line">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12 py-20 md:py-28">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           {/* Левая часть — заголовок и контакты */}
@@ -45,7 +45,7 @@ export function CtaSplit() {
             </Reveal>
 
             {/* Фото */}
-            <Reveal delay={0.35} className="mt-10 relative overflow-hidden rounded-lg border border-line aspect-[16/9] bg-line/40">
+            <Reveal delay={0.35} className="mt-10 relative overflow-hidden rounded-2xl border border-line aspect-[16/9] bg-line/40">
               <motion.img
                 src="/img/lead.jpg"
                 alt="Уютная гостиная с диваном"

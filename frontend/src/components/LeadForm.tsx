@@ -120,7 +120,7 @@ export function LeadForm({
           Свяжемся с вами в рабочее время по указанному номеру.
         </p>
         {applicationId !== null && applicationId > 0 && trackingToken && (
-          <div className="mt-4 rounded-md border border-line bg-canvas p-4">
+          <div className="mt-4 rounded-xl border border-line bg-canvas p-4">
             <p className="text-sm font-medium text-ink">Номер заявки: № {applicationId}</p>
             <a
               href={`/track#${encodeURIComponent(trackingToken)}`}
@@ -171,7 +171,7 @@ export function LeadForm({
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-4 rounded-lg border border-red-200 bg-red-50/80 p-3.5 text-sm text-red-700"
+            className="mb-4 rounded-2xl border border-red-200 bg-red-50/80 p-3.5 text-sm text-red-700"
             role="alert"
           >
             {error}{" "}
@@ -237,7 +237,7 @@ export function LeadForm({
             name="website"
           />
 
-          <motion.div variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }} className="flex items-start gap-3 rounded-lg border border-line/70 bg-white/30 p-3.5">
+          <motion.div variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }} className="flex items-start gap-3 rounded-2xl border border-line/70 bg-white/30 p-3.5">
             <input
               id={`${uid}-consent`}
               type="checkbox"

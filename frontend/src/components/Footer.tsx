@@ -79,7 +79,7 @@ export function Footer() {
         <Reveal className="grid md:grid-cols-12 gap-8 md:gap-10 mb-14">
           <div className="md:col-span-4">
             <div className="flex items-center gap-2.5 mb-5">
-              <div className="w-9 h-9 rounded-md bg-ink flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-ink flex items-center justify-center">
                 <span className="text-white font-display font-bold text-sm">Р</span>
               </div>
               <span className="font-display font-semibold text-lg text-ink">
@@ -150,7 +150,7 @@ export function Footer() {
           </div>
         </Reveal>
 
-        <Reveal className="border border-line bg-canvas rounded-lg p-5 md:p-6 mb-10">
+        <Reveal className="border border-line bg-canvas rounded-2xl p-5 md:p-6 mb-10">
           <p className="text-sm text-ink-500 leading-relaxed">
             <strong className="text-ink">Важно:</strong> мы не являемся
             государственным учреждением и не наделены полномочиями по принятию

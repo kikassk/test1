@@ -112,7 +112,7 @@ export default function Services() {
         </Reveal>
 
         {/* Фото-полоса */}
-        <Reveal delay={0.15} className="mb-10 relative overflow-hidden rounded-lg border border-line bg-line/40 aspect-[21/9]">
+        <Reveal delay={0.15} className="mb-10 relative overflow-hidden rounded-2xl border border-line bg-line/40 aspect-[21/9]">
           <img
             src="/img/included.jpg"
             alt="Папки с документами"
@@ -132,7 +132,7 @@ export default function Services() {
             const price = item.priceFrom
             return (
               <Reveal key={item.key} delay={(i % 3) * 0.07} className="h-full">
-                <article className="group h-full flex flex-col bg-surface border border-line rounded-lg p-6 sm:p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
+                <article className="group h-full flex flex-col bg-surface border border-line rounded-2xl p-6 sm:p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
                       {String(i + 1).padStart(2, "0")}
@@ -177,7 +177,7 @@ export default function Services() {
 
         {/* Дисклаймер + CTA */}
         <Reveal delay={0.2} className="mt-14 grid lg:grid-cols-2 gap-4">
-          <div className="border border-accent/30 bg-accent/[0.04] rounded-lg p-7">
+          <div className="border border-accent/30 bg-accent/[0.04] rounded-2xl p-7">
             <h3 className="font-display font-semibold text-xl text-ink mb-3">
               Мы не государственное учреждение
             </h3>
@@ -189,24 +189,24 @@ export default function Services() {
             </p>
           </div>
 
-          <div className="bg-ink text-white rounded-lg p-7 flex flex-col justify-between gap-6">
+          <div className="bg-blush text-ink rounded-2xl p-7 flex flex-col justify-between gap-6 border border-line">
             <div>
               <h3 className="font-display font-semibold text-xl mb-3">
                 Не знаете, что выбрать?
               </h3>
-              <p className="text-sm text-white/60 leading-relaxed">
+              <p className="text-sm text-ink-500 leading-relaxed">
                 Оставьте телефон — получите ориентировочный расчёт и
                 персональный чек-лист документов под вашу ситуацию.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link to="/order" className="btn-primary bg-white text-ink hover:bg-accent hover:text-white px-6 py-3 text-sm inline-flex items-center gap-2">
+              <Link to="/order" className="btn-primary !bg-accent px-6 py-3 text-sm inline-flex items-center gap-2">
                 Рассчитать <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <Link to="/contacts" className="btn-outline border-white/30 text-white hover:border-white px-6 py-3 text-sm">
+              <Link to="/contacts" className="btn-outline px-6 py-3 text-sm">
                 Связаться
               </Link>
-              <Link to="/dlya-semi" className="btn-outline border-white/30 text-white hover:border-white px-6 py-3 text-sm">
+              <Link to="/dlya-semi" className="btn-outline px-6 py-3 text-sm">
                 Для семьи
               </Link>
             </div>

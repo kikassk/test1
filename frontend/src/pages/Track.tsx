@@ -141,7 +141,7 @@ export default function Track() {
               </form>
             </Reveal>
 
-            <Reveal delay={0.25} className="mt-8 relative overflow-hidden rounded-lg border border-line bg-line/40 aspect-[16/10]">
+            <Reveal delay={0.25} className="mt-8 relative overflow-hidden rounded-2xl border border-line bg-line/40 aspect-[16/10]">
               <img
                 src="/img/documents.jpg"
                 alt="Подача документов"
@@ -160,7 +160,7 @@ export default function Track() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, ease: [0.22, 0.72, 0.2, 1] }}
-                  className="bg-surface border border-line rounded-lg p-6 sm:p-8 shadow-card"
+                  className="bg-surface border border-line rounded-2xl p-6 sm:p-8 shadow-card"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-line">
                     <div>
@@ -231,7 +231,7 @@ export default function Track() {
                   </div>
                 </motion.div>
               ) : (
-                <div className="bg-surface border border-dashed border-line-strong rounded-lg p-8 sm:p-12 text-center min-h-[320px] flex flex-col items-center justify-center">
+                <div className="bg-surface border border-dashed border-line-strong rounded-2xl p-8 sm:p-12 text-center min-h-[320px] flex flex-col items-center justify-center">
                   <PackageCheck className="w-10 h-10 text-line-strong mb-5" aria-hidden="true" />
                   <div className="font-display font-semibold text-xl text-ink mb-2">
                     Откройте ссылку отслеживания

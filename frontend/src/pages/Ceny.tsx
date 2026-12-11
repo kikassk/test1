@@ -213,7 +213,7 @@ export default function Ceny() {
                     </span>
                     <span className="mt-1 block text-sm text-ink-500">за одного человека</span>
                   </div>
-                  <span className="inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent-soft px-4 py-3 text-sm font-semibold text-ink">
+                  <span className="inline-flex items-center gap-2 rounded-2xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm font-semibold text-ink">
                     <Users className="h-4 w-4 text-accent" aria-hidden="true" />
                     Для семьи (2+ чел.) — скидка 20%
                   </span>
@@ -226,7 +226,7 @@ export default function Ceny() {
                     Что входит в стоимость <ArrowDown className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
-                <div className="mt-8 flex max-w-2xl items-start gap-3 rounded-lg border border-line bg-surface p-4 text-sm leading-relaxed text-ink-500">
+                <div className="mt-8 flex max-w-2xl items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-sm leading-relaxed text-ink-500">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                   <span>
                     100 000 ₽ — стоимость нашей услуги по организации оформления. Это не государственная пошлина.
@@ -247,7 +247,7 @@ export default function Ceny() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" aria-hidden="true" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 rounded-md border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
+                  <span className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
                     <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
                     Стоимость фиксируем в договоре
                   </span>
@@ -279,7 +279,7 @@ export default function Ceny() {
           </Reveal>
           <div className="grid gap-5 md:grid-cols-2">
             <Reveal>
-              <article className="h-full rounded-lg border border-line bg-canvas p-6 sm:p-8">
+              <article className="h-full rounded-2xl border border-line bg-canvas p-6 sm:p-8">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">01 / Для одного человека</span>
                 <p className="mt-5 font-display text-4xl font-normal tabular-nums text-ink">от 100 000 ₽</p>
                 <p className="mt-4 text-sm leading-relaxed text-ink-500">
@@ -292,7 +292,7 @@ export default function Ceny() {
               </article>
             </Reveal>
             <Reveal delay={0.08}>
-              <article className="h-full rounded-lg border border-accent/30 bg-accent-soft p-6 sm:p-8">
+              <article className="h-full rounded-2xl border border-accent/30 bg-accent-soft p-6 sm:p-8">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">02 / Для семьи</span>
                 <p className="mt-5 flex items-baseline gap-3">
                   <span className="font-display text-4xl font-normal text-ink">Скидка 20%</span>
@@ -365,7 +365,7 @@ export default function Ceny() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {includes.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.05}>
-                <div className="h-full rounded-lg border border-line bg-canvas p-6">
+                <div className="h-full rounded-2xl border border-line bg-canvas p-6">
                   <span className="font-display text-2xl tabular-nums text-accent/70">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
@@ -393,7 +393,7 @@ export default function Ceny() {
             </p>
           </Reveal>
           <Reveal>
-            <div className="overflow-hidden rounded-lg border border-line">
+            <div className="overflow-hidden rounded-2xl border border-line">
               <div className="grid grid-cols-1 border-b border-line bg-surface sm:grid-cols-[160px_1fr_1fr]">
                 <div className="hidden sm:block" aria-hidden="true" />
                 <div className="border-line p-5 sm:border-r">
@@ -466,7 +466,7 @@ export default function Ceny() {
             </div>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-lg border border-line bg-canvas p-6 sm:p-8">
+            <div className="rounded-2xl border border-line bg-canvas p-6 sm:p-8">
               <div className="flex items-baseline justify-between gap-4 border-b border-line pb-5">
                 <span className="text-sm text-ink-500">Один человек</span>
                 <span className="font-display text-2xl font-semibold tabular-nums text-ink">от 100 000 ₽</span>
@@ -500,7 +500,7 @@ export default function Ceny() {
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {paymentSteps.map((step, index) => (
               <li key={step.title}>
-                <Reveal delay={index * 0.06} className="h-full rounded-lg border border-line bg-surface p-6">
+                <Reveal delay={index * 0.06} className="h-full rounded-2xl border border-line bg-surface p-6">
                   <span className="font-display text-2xl tabular-nums text-accent/70">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-ink">{step.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">{step.text}</p>
@@ -550,30 +550,30 @@ export default function Ceny() {
       </div>
 
       {/* CTA */}
-      <section id="consultation" className="scroll-mt-24 border-t border-white/10 bg-ink py-16 text-canvas md:py-24">
+      <section id="consultation" className="scroll-mt-24 border-t border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto grid max-w-wrap gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12">
           <Reveal className="lg:col-span-6">
-            <span className="eyebrow eyebrow-dark">Консультация</span>
-            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-canvas sm:text-4xl">
+            <span className="eyebrow">Консультация</span>
+            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">
               Уточним стоимость для вашей ситуации
             </h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-canvas/65">
+            <p className="mt-4 max-w-xl leading-relaxed text-ink-500">
               Оставьте телефон — специалист уточнит количество человек, ситуацию с жильём и расскажет, из чего
               складывается стоимость. от 100 000 ₽ за одного человека, для семьи (2+ чел.) — скидка 20%.
             </p>
-            <ul className="mt-6 grid gap-2 text-sm text-canvas/60 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-2 text-sm text-ink-500 sm:grid-cols-2">
               {["Стоимость до начала работ", "Условия в договоре", "Без скрытых платежей", "Без обещаний результата"].map(
                 (item) => (
                   <li key={item} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 shrink-0 text-accent-soft" aria-hidden="true" />
+                    <Check className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                     {item}
                   </li>
                 )
               )}
             </ul>
-            <p className="mt-5 text-sm leading-relaxed text-canvas/50">
+            <p className="mt-5 text-sm leading-relaxed text-muted">
               Отправляя форму, вы соглашаетесь на обработку персональных данных. Перед обращением ознакомьтесь с{" "}
-              <a className="text-accent-soft underline underline-offset-2 hover:text-white" href="/privacy">
+              <a className="text-accent underline underline-offset-2 hover:text-accent-hover" href="/privacy">
                 политикой конфиденциальности
               </a>
               .

@@ -198,7 +198,7 @@ export default function Dokumenty() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" aria-hidden="true" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 rounded-md border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
+                  <span className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
                     <FileCheck2 className="h-4 w-4 text-accent" aria-hidden="true" />
                     Базовый список под вашу ситуацию
                   </span>
@@ -224,7 +224,7 @@ export default function Dokumenty() {
               <p className="mt-4 leading-relaxed text-ink-500">
                 Базовый набор зависит от вашей ситуации. Выберите вариант слева — покажем подходящий список.
               </p>
-              <div className="mt-6 rounded-lg border border-accent/25 bg-accent-soft p-5 text-sm leading-relaxed text-ink-500">
+              <div className="mt-6 rounded-2xl border border-accent/25 bg-accent-soft p-5 text-sm leading-relaxed text-ink-500">
                 Точный список уточним после короткого разговора и проверки вашей ситуации.
               </div>
               <Link to="/checklist" className="btn-outline mt-6 inline-flex">
@@ -237,7 +237,7 @@ export default function Dokumenty() {
                 <div
                   role="tablist"
                   aria-label="Список документов по категориям"
-                  className="mb-6 inline-flex flex-wrap items-center gap-1 rounded-md border border-line bg-canvas p-1"
+                  className="mb-6 inline-flex flex-wrap items-center gap-1 rounded-xl border border-line bg-canvas p-1"
                 >
                   {tabs.map((t, i) => (
                     <button
@@ -252,7 +252,7 @@ export default function Dokumenty() {
                       tabIndex={active === i ? 0 : -1}
                       onClick={() => setActive(i)}
                       onKeyDown={(e) => onKeyDown(e, i)}
-                      className={`rounded-[4px] px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
+                      className={`rounded-xl px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
                         active === i ? "bg-ink text-white" : "text-ink-500 hover:bg-surface hover:text-ink"
                       }`}
                     >
@@ -265,7 +265,7 @@ export default function Dokumenty() {
                   role="tabpanel"
                   id={`doc-panel-${tab.id}`}
                   aria-labelledby={`doc-tab-${tab.id}`}
-                  className="rounded-lg border border-line bg-canvas p-6 sm:p-8"
+                  className="rounded-2xl border border-line bg-canvas p-6 sm:p-8"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
                     <h3 className="font-display text-xl font-semibold text-ink">{tab.label}</h3>
@@ -311,7 +311,7 @@ export default function Dokumenty() {
               <p className="mt-4 leading-relaxed text-ink-500">
                 Если оформление проходит по квартире собственника, понадобятся данные и документы с его стороны.
               </p>
-              <div className="mt-6 rounded-lg border border-line bg-surface p-5 text-sm leading-relaxed text-ink-500">
+              <div className="mt-6 rounded-2xl border border-line bg-surface p-5 text-sm leading-relaxed text-ink-500">
                 <span className="block font-semibold text-ink">Нет своей квартиры в Москве?</span>
                 <span className="mt-2 block">
                   Собственное жильё для обращения к нам не обязательно. Подберём подходящий вариант с собственником,
@@ -356,7 +356,7 @@ export default function Dokumenty() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {prepareSteps.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.06}>
-                <div className="h-full rounded-lg border border-line bg-canvas p-6">
+                <div className="h-full rounded-2xl border border-line bg-canvas p-6">
                   <span className="font-display text-2xl tabular-nums text-accent/70">0{index + 1}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
@@ -385,7 +385,7 @@ export default function Dokumenty() {
           <div className="grid gap-4 sm:grid-cols-2">
             {mistakes.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.05}>
-                <div className="h-full rounded-lg border border-line bg-surface p-6">
+                <div className="h-full rounded-2xl border border-line bg-surface p-6">
                   <TriangleAlert className="h-5 w-5 text-accent" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
@@ -456,29 +456,29 @@ export default function Dokumenty() {
       </section>
 
       {/* CTA */}
-      <section id="consultation" className="scroll-mt-24 border-t border-white/10 bg-ink py-16 text-canvas md:py-24">
+      <section id="consultation" className="scroll-mt-24 border-t border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto grid max-w-wrap gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12">
           <Reveal className="lg:col-span-6">
-            <span className="eyebrow eyebrow-dark">Консультация</span>
-            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-canvas sm:text-4xl">
+            <span className="eyebrow">Консультация</span>
+            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">
               Поможем собрать документы для вашей ситуации
             </h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-canvas/65">
+            <p className="mt-4 max-w-xl leading-relaxed text-ink-500">
               Оставьте телефон — уточним вашу ситуацию и подскажем, какие документы нужно подготовить именно вам.
             </p>
-            <ul className="mt-6 grid gap-2 text-sm text-canvas/60 sm:grid-cols-3">
+            <ul className="mt-6 grid gap-2 text-sm text-ink-500 sm:grid-cols-3">
               {["Проверим комплект", "Подскажем, чего не хватает", "Объясним порядок"].map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <Check className="h-4 w-4 shrink-0 text-accent-soft" aria-hidden="true" />
+                  <Check className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                   {item}
                 </li>
               ))}
             </ul>
-            <div className="mt-5 flex flex-wrap gap-3 text-sm text-canvas/50">
-              <Link className="text-accent-soft underline underline-offset-2 hover:text-white" to="/ceny">
+            <div className="mt-5 flex flex-wrap gap-3 text-sm text-muted">
+              <Link className="text-accent underline underline-offset-2 hover:text-accent-hover" to="/ceny">
                 Стоимость оформления
               </Link>
-              <Link className="text-accent-soft underline underline-offset-2 hover:text-white" to="/oformlenie">
+              <Link className="text-accent underline underline-offset-2 hover:text-accent-hover" to="/oformlenie">
                 Как проходит оформление
               </Link>
             </div>

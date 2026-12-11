@@ -126,7 +126,7 @@ export default function BlogPost() {
         )}
 
         {error && !loading && (
-          <Reveal className="max-w-xl border border-dashed border-line-strong rounded-lg p-10 text-center">
+          <Reveal className="max-w-xl border border-dashed border-line-strong rounded-2xl p-10 text-center">
             <div className="font-display font-semibold text-xl text-ink mb-2">Статья не найдена</div>
             <p className="text-sm text-ink-500 mb-6">
               Возможно, она была перемещена или удалена.
@@ -206,7 +206,7 @@ export default function BlogPost() {
                 <Reveal key={p.slug} delay={i * 0.08} className="h-full">
                   <Link
                     to={`/blog/${p.slug}`}
-                    className="group flex flex-col h-full bg-surface border border-line rounded-lg p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
+                    className="group flex flex-col h-full bg-surface border border-line rounded-2xl p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
                   >
                     <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted mb-3">
                       {p.tag}

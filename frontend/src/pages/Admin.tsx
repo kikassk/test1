@@ -154,9 +154,9 @@ export default function Admin() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 0.72, 0.2, 1] }}
-          className="w-full max-w-sm bg-surface border border-line rounded-lg p-8 shadow-card"
+          className="w-full max-w-sm bg-surface border border-line rounded-2xl p-8 shadow-card"
         >
-          <div className="w-12 h-12 bg-canvas border border-line rounded-md flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 bg-canvas border border-line rounded-xl flex items-center justify-center mx-auto mb-4">
             <Lock className="w-6 h-6 text-accent" aria-hidden="true" />
           </div>
           <h1 className="font-display font-semibold text-2xl text-ink text-center mb-2">
@@ -170,7 +170,7 @@ export default function Admin() {
             value={inputToken}
             onChange={(e) => setInputToken(e.target.value)}
             placeholder="Токен доступа"
-            className="w-full px-4 py-3 bg-canvas border border-line rounded-md text-ink placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent outline-none mb-4 text-sm"
+            className="w-full px-4 py-3 bg-canvas border border-line rounded-xl text-ink placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent outline-none mb-4 text-sm"
             autoFocus
           />
           {error && <p className="text-red-700 text-sm mb-4" role="alert">{error}</p>}
@@ -205,7 +205,7 @@ export default function Admin() {
             {tab === "leads" && (
               <button
                 onClick={load}
-                className="flex items-center gap-2 px-4 py-2.5 bg-surface border border-line rounded-md text-ink-500 hover:border-line-strong hover:text-ink transition-colors text-sm"
+                className="flex items-center gap-2 px-4 py-2.5 bg-surface border border-line rounded-xl text-ink-500 hover:border-line-strong hover:text-ink transition-colors text-sm"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
                 Обновить
@@ -213,7 +213,7 @@ export default function Admin() {
             )}
             <button
               onClick={logout}
-              className="flex items-center gap-2 px-4 py-2.5 bg-surface border border-line rounded-md text-ink-500 hover:border-red-300 hover:text-red-700 transition-colors text-sm"
+              className="flex items-center gap-2 px-4 py-2.5 bg-surface border border-line rounded-xl text-ink-500 hover:border-red-300 hover:text-red-700 transition-colors text-sm"
             >
               <LogOut className="w-4 h-4" aria-hidden="true" />
               Выйти
@@ -221,7 +221,7 @@ export default function Admin() {
           </div>
         </div>
 
-        <div className="flex gap-1 mb-6 p-1 bg-surface border border-line rounded-md w-fit">
+        <div className="flex gap-1 mb-6 p-1 bg-surface border border-line rounded-xl w-fit">
           {([
             { key: "leads", label: "Заявки" },
             { key: "integrations", label: "Интеграции" },
@@ -252,7 +252,7 @@ export default function Admin() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Поиск по ФИО, телефону, email"
               aria-label="Поиск по заявкам"
-              className="w-full pl-10 pr-4 py-2.5 bg-surface border border-line rounded-md text-ink placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm"
+              className="w-full pl-10 pr-4 py-2.5 bg-surface border border-line rounded-xl text-ink placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent outline-none text-sm"
             />
           </div>
           <select
@@ -262,7 +262,7 @@ export default function Admin() {
               setPage(1)
             }}
             aria-label="Фильтр по статусу"
-            className="px-4 py-2.5 bg-surface border border-line rounded-md text-ink focus:border-accent outline-none text-sm"
+            className="px-4 py-2.5 bg-surface border border-line rounded-xl text-ink focus:border-accent outline-none text-sm"
           >
             <option value="">Все статусы</option>
             <option value="new">Новые</option>
@@ -272,7 +272,7 @@ export default function Admin() {
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-md text-red-700 text-sm" role="alert">
+          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm" role="alert">
             {error}
           </div>
         )}
@@ -280,7 +280,7 @@ export default function Admin() {
         {loading && items.length === 0 ? (
           <div className="text-center py-16 text-muted" role="status">Загрузка...</div>
         ) : items.length === 0 ? (
-          <div className="text-center py-16 text-muted bg-surface border border-dashed border-line-strong rounded-lg">
+          <div className="text-center py-16 text-muted bg-surface border border-dashed border-line-strong rounded-2xl">
             Заявок не найдено
           </div>
         ) : (
@@ -291,7 +291,7 @@ export default function Admin() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: [0.22, 0.72, 0.2, 1] }}
-                className="bg-surface border border-line rounded-lg p-5"
+                className="bg-surface border border-line rounded-2xl p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
@@ -365,7 +365,7 @@ export default function Admin() {
                       changeStatus(app.id, e.target.value as Application["status"])
                     }
                     aria-label={`Статус заявки ${app.id}`}
-                    className="px-3 py-2 bg-canvas border border-line rounded-md text-sm text-ink focus:border-accent outline-none shrink-0"
+                    className="px-3 py-2 bg-canvas border border-line rounded-xl text-sm text-ink focus:border-accent outline-none shrink-0"
                   >
                     <option value="new">Новая</option>
                     <option value="in_progress">В работе</option>
@@ -382,7 +382,7 @@ export default function Admin() {
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="px-4 py-2 bg-surface border border-line rounded-md text-ink-500 disabled:opacity-40 text-sm hover:border-line-strong transition-colors"
+              className="px-4 py-2 bg-surface border border-line rounded-xl text-ink-500 disabled:opacity-40 text-sm hover:border-line-strong transition-colors"
             >
               ← Назад
             </button>
@@ -392,7 +392,7 @@ export default function Admin() {
             <button
               onClick={() => setPage((p) => Math.min(pages, p + 1))}
               disabled={page >= pages}
-              className="px-4 py-2 bg-surface border border-line rounded-md text-ink-500 disabled:opacity-40 text-sm hover:border-line-strong transition-colors"
+              className="px-4 py-2 bg-surface border border-line rounded-xl text-ink-500 disabled:opacity-40 text-sm hover:border-line-strong transition-colors"
             >
               Вперёд →
             </button>

@@ -201,7 +201,7 @@ export default function Family() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" aria-hidden="true" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 rounded-md border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
+                  <span className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-canvas/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur">
                     <Home className="h-4 w-4 text-accent" aria-hidden="true" />
                     Сначала проверяем условия
                   </span>
@@ -215,28 +215,28 @@ export default function Family() {
         </div>
       </section>
 
-      <section id="process" className="scroll-mt-24 bg-ink py-16 text-canvas md:py-24">
+      <section id="process" className="scroll-mt-24 border-y border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
           <Reveal className="mb-10 max-w-2xl">
-            <span className="eyebrow eyebrow-dark">Порядок работы</span>
-            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-canvas sm:text-4xl">
+            <span className="eyebrow">Порядок работы</span>
+            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">
               Пять последовательных шагов
             </h2>
-            <p className="mt-4 leading-relaxed text-canvas/65">
+            <p className="mt-4 leading-relaxed text-ink-500">
               Сначала выясняем, подходит ли выбранный путь вашей семье, и только после этого обсуждаем документы и дальнейшие действия.
             </p>
           </Reveal>
-          <ol className="relative max-w-4xl border-l border-white/15 pl-6 sm:pl-10">
+          <ol className="relative max-w-4xl border-l border-line-strong/70 pl-6 sm:pl-10">
             {steps.map((step, index) => (
-              <li key={step.title} className="relative border-b border-white/10 last:border-b-0">
-                <span className="absolute -left-[31px] top-8 h-2.5 w-2.5 rounded-full border-2 border-accent-soft bg-ink sm:-left-[51px]" aria-hidden="true" />
+              <li key={step.title} className="relative border-b border-line last:border-b-0">
+                <span className="absolute -left-[31px] top-8 h-2.5 w-2.5 rounded-full border-2 border-accent bg-blush sm:-left-[51px]" aria-hidden="true" />
                 <Reveal delay={index * 0.06} className="grid gap-2 py-6 sm:grid-cols-[100px_1fr] sm:gap-8">
-                  <span className="font-display text-2xl tabular-nums text-accent-soft">
+                  <span className="font-display text-2xl tabular-nums text-accent">
                     0{index + 1}
                   </span>
                   <div>
-                    <h3 className="font-display text-xl font-normal text-canvas">{step.title}</h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-canvas/60">{step.text}</p>
+                    <h3 className="font-display text-xl font-normal text-ink">{step.title}</h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-500">{step.text}</p>
                   </div>
                 </Reveal>
               </li>
@@ -260,36 +260,36 @@ export default function Family() {
             </p>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-lg border border-white/10 bg-ink p-6 text-canvas shadow-pop sm:p-8">
+            <div className="rounded-2xl border border-line bg-white/80 p-6 text-ink shadow-card sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-display text-xl font-normal text-canvas">Москва · постоянная регистрация</h3>
-                  <p className="mt-1 text-sm text-canvas/60">Предварительная стоимость для группы</p>
+                  <h3 className="font-display text-xl font-normal text-ink">Москва · постоянная регистрация</h3>
+                  <p className="mt-1 text-sm text-ink-500">Предварительная стоимость для группы</p>
                 </div>
-                <div className="rounded-md border border-line bg-surface p-1">
+                <div className="rounded-xl border border-line bg-surface p-1">
                   <PeopleSelector value={people} onChange={setPeople} />
                 </div>
               </div>
-              <div className="mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-white/15 pt-6" aria-live="polite">
+              <div className="mt-7 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6" aria-live="polite">
                 <div>
                   {quoteLoading ? (
-                    <p className="text-sm text-canvas/55" role="status">Обновляем расчёт…</p>
+                    <p className="text-sm text-muted" role="status">Обновляем расчёт…</p>
                   ) : quote ? (
                     <>
-                      <span className="block text-xs font-medium uppercase tracking-wide text-canvas/55">
+                      <span className="block text-xs font-medium uppercase tracking-wide text-muted">
                         Ориентировочно от
                       </span>
-                      <span className="mt-1 block font-display text-4xl font-normal tabular-nums text-canvas">
+                      <span className="mt-1 block font-display text-4xl font-normal tabular-nums text-ink">
                         {quote.total_price.toLocaleString("ru-RU")} ₽
                       </span>
                       {quote.discount_percent > 0 && (
-                        <span className="mt-1 block text-sm font-medium text-accent-soft">
+                        <span className="mt-1 block text-sm font-medium text-accent">
                           Скидка {quote.discount_percent}% · до скидки {(quote.price * quote.people_count).toLocaleString("ru-RU")} ₽
                         </span>
                       )}
                     </>
                   ) : (
-                    <p className="max-w-md text-sm text-canvas/55" role="status">
+                    <p className="max-w-md text-sm text-muted" role="status">
                       {quoteError ?? "Стоимость можно уточнить у специалиста."}
                     </p>
                   )}
@@ -298,7 +298,7 @@ export default function Family() {
                   Уточнить условия <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
-              <p className="mt-5 text-xs leading-relaxed text-canvas/45">
+              <p className="mt-5 text-xs leading-relaxed text-muted">
                 Расчёт предварительный и не является публичной офертой. Условия фиксируются в договоре до начала оказания услуг.
               </p>
             </div>
@@ -373,7 +373,7 @@ export default function Family() {
                 Перечень зависит от вида регистрации, возраста участников и основания проживания. Ниже — ориентир для первичного разговора, а не исчерпывающий список.
               </p>
             </Reveal>
-            <Reveal delay={0.08} className="mt-6 overflow-hidden rounded-lg border border-line bg-canvas">
+            <Reveal delay={0.08} className="mt-6 overflow-hidden rounded-2xl border border-line bg-canvas">
               <img
                 src="/img/documents.jpg"
                 alt="Документы и ручка на столе"
@@ -390,7 +390,7 @@ export default function Family() {
               { title: "Детям", items: childDocuments },
             ].map((group, index) => (
               <Reveal key={group.title} delay={index * 0.07}>
-                <div className="h-full rounded-lg border border-line bg-canvas p-6">
+                <div className="h-full rounded-2xl border border-line bg-canvas p-6">
                   <FileCheck2 className="h-5 w-5 text-accent" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-xl font-semibold text-ink">{group.title}</h3>
                   <ul className="mt-4 space-y-3">
@@ -405,7 +405,7 @@ export default function Family() {
               </Reveal>
             ))}
             <Reveal delay={0.12} className="sm:col-span-2">
-              <div className="rounded-lg border border-accent/25 bg-accent/5 p-5 text-sm leading-relaxed text-ink-500">
+              <div className="rounded-2xl border border-accent/25 bg-accent/5 p-5 text-sm leading-relaxed text-ink-500">
                 Не передавайте оригиналы документов и персональные данные через открытые каналы до согласования безопасного порядка обмена.
               </div>
             </Reveal>
@@ -422,7 +422,7 @@ export default function Family() {
             </h2>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
+            <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
               <p className="leading-relaxed text-ink-500">
                 Возможность регистрации связана с законным основанием проживания и требованиями к конкретному помещению. Если требуется согласие собственника, его участие и порядок оформления обсуждаются заранее. Мы не обещаем адрес или результат без предварительной проверки условий.
               </p>
@@ -452,7 +452,7 @@ export default function Family() {
               </p>
             </div>
             <div className="lg:col-span-5">
-              <div className="rounded-lg border border-line bg-canvas p-6">
+              <div className="rounded-2xl border border-line bg-canvas p-6">
                 <p className="text-sm font-semibold text-ink">До начала работ согласуем:</p>
                 <ul className="mt-4 space-y-3 text-sm text-ink-500">
                   {["объём сопровождения", "перечень документов", "стоимость и порядок оплаты"].map((item) => (
@@ -512,19 +512,19 @@ export default function Family() {
         </div>
       </section>
 
-      <section id="consultation" className="scroll-mt-24 border-t border-white/10 bg-ink py-16 text-canvas md:py-24">
+      <section id="consultation" className="scroll-mt-24 border-t border-line bg-blush py-16 text-ink md:py-24">
         <div className="mx-auto grid max-w-wrap gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12">
           <Reveal className="lg:col-span-6">
-            <span className="eyebrow eyebrow-dark">Первичная консультация</span>
-            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-canvas sm:text-4xl">
+            <span className="eyebrow">Первичная консультация</span>
+            <h2 className="mt-5 font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">
               Обсудим, что подойдёт вашей семье
             </h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-canvas/65">
+            <p className="mt-4 max-w-xl leading-relaxed text-ink-500">
               Оставьте телефон и выберите группу участников выше. Специалист уточнит ситуацию и расскажет, какие документы нужно подготовить.
             </p>
-            <p className="mt-5 text-sm leading-relaxed text-canvas/50">
+            <p className="mt-5 text-sm leading-relaxed text-muted">
               Отправляя форму, вы соглашаетесь на обработку персональных данных. Перед обращением ознакомьтесь с{" "}
-              <a className="text-accent-soft underline underline-offset-2 hover:text-white" href="/privacy">политикой конфиденциальности</a>.
+              <a className="text-accent underline underline-offset-2 hover:text-accent-hover" href="/privacy">политикой конфиденциальности</a>.
             </p>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-6">

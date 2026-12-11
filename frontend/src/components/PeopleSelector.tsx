@@ -29,7 +29,7 @@ export function PeopleSelector({ value, onChange, className = "" }: Props) {
     <div
       role="group"
       aria-label="Сколько человек оформляете"
-      className={`inline-flex items-center gap-1 p-1 bg-canvas border border-line rounded-md ${className}`}
+      className={`inline-flex items-center gap-1 p-1 bg-canvas border border-line rounded-xl ${className}`}
     >
       {peopleGroupOptions.map((o) => {
         const active = value === o.value
@@ -44,7 +44,7 @@ export function PeopleSelector({ value, onChange, className = "" }: Props) {
             onMouseEnter={() => setHover(o.value)}
             onMouseLeave={() => setHover(null)}
             onClick={() => onChange(o.value)}
-            className={`px-4 py-2 rounded-[4px] text-sm font-medium transition-all duration-300 ${
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
               active
                 ? "bg-ink text-white"
                 : "text-ink-500 hover:text-ink hover:bg-surface"

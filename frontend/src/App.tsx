@@ -90,7 +90,7 @@ function Layout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-canvas">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-xl focus:text-sm"
       >
         Перейти к содержимому
       </a>

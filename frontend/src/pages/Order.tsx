@@ -137,7 +137,7 @@ export default function Order() {
           initial={{ opacity: 0, scale: 0.96, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 120, damping: 16 }}
-          className="relative z-10 w-full max-w-lg bg-surface border border-line rounded-lg p-8 sm:p-10 text-center shadow-card"
+          className="relative z-10 w-full max-w-lg bg-surface border border-line rounded-2xl p-8 sm:p-10 text-center shadow-card"
         >
           <motion.div
             initial={{ scale: 0 }}
@@ -219,7 +219,7 @@ export default function Order() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="flex flex-wrap items-center justify-between gap-3 bg-surface border border-line rounded-lg px-5 py-4"
+              className="flex flex-wrap items-center justify-between gap-3 bg-surface border border-line rounded-2xl px-5 py-4"
               aria-live="polite"
             >
               <span className="text-sm text-ink-500">
@@ -253,7 +253,7 @@ export default function Order() {
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-lg border border-red-200 bg-red-50/80 p-4 text-sm text-red-700"
+                className="rounded-2xl border border-red-200 bg-red-50/80 p-4 text-sm text-red-700"
                 role="alert"
               >
                 {error}
@@ -318,7 +318,7 @@ export default function Order() {
               </div>
             </div>
 
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line/80 bg-white/35 p-4 transition-colors hover:bg-white/60">
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line/80 bg-white/35 p-4 transition-colors hover:bg-white/60">
               <input
                 type="checkbox"
                 checked={consent}

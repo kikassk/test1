@@ -28,7 +28,7 @@ export default function HealthCheck() {
 
         {status === "ok" && (
           <>
-            <div className="w-20 h-20 bg-accent/10 border border-accent/30 rounded-md flex items-center justify-center mx-auto mb-6">
+            <div className="w-20 h-20 bg-accent/10 border border-accent/30 rounded-xl flex items-center justify-center mx-auto mb-6">
               <span className="text-4xl text-accent" aria-hidden="true">✓</span>
             </div>
             <h2 className="font-display font-semibold text-3xl text-ink mb-3">
@@ -43,7 +43,7 @@ export default function HealthCheck() {
 
         {status === "error" && (
           <>
-            <div className="w-20 h-20 bg-red-50 border border-red-200 rounded-md flex items-center justify-center mx-auto mb-6">
+            <div className="w-20 h-20 bg-red-50 border border-red-200 rounded-xl flex items-center justify-center mx-auto mb-6">
               <span className="text-4xl text-red-600" aria-hidden="true">✕</span>
             </div>
             <h2 className="font-display font-semibold text-3xl text-ink mb-3">

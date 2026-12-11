@@ -90,7 +90,7 @@ export function Navbar() {
         <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-8 xl:px-12">
           <div className="flex items-center justify-between gap-4 py-3">
             <Link to="/" className="flex shrink-0 items-center gap-2.5 group" aria-label="Регистрация PRO — на главную">
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-accent transition-colors duration-300 group-hover:bg-accent-hover">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent transition-colors duration-300 group-hover:bg-accent-hover">
                 <span className="text-white font-display font-bold text-sm">Р</span>
               </div>
               <span className="font-display text-lg tracking-tight text-canvas">
@@ -133,7 +133,7 @@ export function Navbar() {
                       transition={{ duration: 0.25, ease: [0.22, 0.72, 0.2, 1] }}
                       className="absolute left-0 top-full pt-4 w-[300px]"
                     >
-                      <div className="overflow-hidden rounded-lg border border-line bg-surface shadow-pop">
+                      <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-pop">
                         {articleLinks.map((a) => (
                           <Link
                             key={a.to}

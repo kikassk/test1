@@ -80,7 +80,7 @@ export default function Checklist() {
         </Reveal>
 
         {/* Фото-полоса */}
-        <Reveal delay={0.12} className="mb-10 relative overflow-hidden rounded-lg border border-line bg-line/40 aspect-[21/9]">
+        <Reveal delay={0.12} className="mb-10 relative overflow-hidden rounded-2xl border border-line bg-line/40 aspect-[21/9]">
           <img
             src="/img/scenarios.jpg"
             alt="Паспорт и документы на столе"
@@ -97,14 +97,14 @@ export default function Checklist() {
 
         {/* Переключатель типа */}
         <Reveal delay={0.1} className="mb-10">
-          <div role="tablist" aria-label="Тип регистрации" className="flex flex-wrap gap-1 p-1 bg-surface border border-line rounded-md w-fit">
+          <div role="tablist" aria-label="Тип регистрации" className="flex flex-wrap gap-1 p-1 bg-surface border border-line rounded-xl w-fit">
             {Object.keys(docSets).map((key) => (
               <button
                 key={key}
                 role="tab"
                 aria-selected={setType === key}
                 onClick={() => switchSet(key)}
-                className={`px-5 py-2.5 rounded-[4px] text-sm font-medium transition-all duration-300 ${
+                className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${
                   setType === key
                     ? "bg-ink text-white"
                     : "text-ink-500 hover:text-ink hover:bg-canvas"
@@ -133,7 +133,7 @@ export default function Checklist() {
                       transition={{ delay: i * 0.05, duration: 0.35, ease: [0.22, 0.72, 0.2, 1] }}
                       onClick={() => toggle(doc.id)}
                       aria-pressed={isChecked}
-                      className={`w-full text-left flex items-start gap-4 rounded-lg border p-5 transition-all duration-300 ${
+                      className={`w-full text-left flex items-start gap-4 rounded-2xl border p-5 transition-all duration-300 ${
                         isChecked
                           ? "border-accent/40 bg-accent/[0.04]"
                           : "border-line bg-surface hover:border-line-strong"
@@ -141,7 +141,7 @@ export default function Checklist() {
                     >
                       {/* Галочка с path-анимацией */}
                       <span
-                        className={`mt-0.5 w-6 h-6 shrink-0 rounded-md border-2 flex items-center justify-center transition-colors duration-300 ${
+                        className={`mt-0.5 w-6 h-6 shrink-0 rounded-xl border-2 flex items-center justify-center transition-colors duration-300 ${
                           isChecked ? "border-accent bg-accent" : "border-line-strong"
                         }`}
                       >
@@ -195,19 +195,19 @@ export default function Checklist() {
           {/* Правая колонка — результат */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <motion.div layout className="bg-ink text-white rounded-lg p-7">
-                <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50 mb-4">
+              <motion.div layout className="glass rounded-2xl p-7 text-ink">
+                <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted mb-4">
                   <Sparkles className="w-4 h-4" aria-hidden="true" /> Ваш персональный список
                 </div>
 
                 <div className="font-display font-semibold text-6xl leading-none mb-1 tabular-nums">
                   <CountUp to={progress} suffix="%" />
                 </div>
-                <div className="text-sm text-white/50 mb-6">
+                <div className="text-sm text-ink-500 mb-6">
                   документов готово ({have} из {docs.length})
                 </div>
 
-                <div className="h-1 rounded-full bg-white/15 overflow-hidden mb-6" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+                <div className="h-1 rounded-full bg-line overflow-hidden mb-6" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
                   <motion.div
                     className="h-full bg-accent origin-left"
                     initial={false}
@@ -217,7 +217,7 @@ export default function Checklist() {
                   />
                 </div>
 
-                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/40 mb-3">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted mb-3">
                   Недостаёт
                 </div>
 
@@ -228,7 +228,7 @@ export default function Checklist() {
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
-                      className="rounded-md bg-accent/15 border border-accent/40 p-4 text-sm text-white"
+                      className="rounded-xl bg-accent/10 border border-accent/30 p-4 text-sm text-ink"
                     >
                       Все документы отмечены. Отлично — осталось свериться со
                       специалистом перед подачей.
@@ -242,7 +242,7 @@ export default function Checklist() {
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: 10 }}
-                          className="flex items-start gap-2.5 text-sm text-white/70"
+                          className="flex items-start gap-2.5 text-sm text-ink-500"
                         >
                           <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
                           {m.title}
@@ -252,23 +252,23 @@ export default function Checklist() {
                   )}
                 </AnimatePresence>
 
-                <div className="mt-8 pt-6 border-t border-white/15">
+                <div className="mt-8 pt-6 border-t border-line">
                   <Link
                     to="/order"
-                    className="btn-primary w-full bg-white text-ink hover:bg-accent hover:text-white py-3.5 text-sm"
+                    className="btn-primary w-full !bg-accent py-3.5 text-sm"
                     data-lead="checklist-quiz"
                   >
                     <span>Отправить как заявку</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
-                  <p className="text-[11px] text-white/40 mt-4 leading-relaxed">
+                  <p className="text-[11px] text-muted mt-4 leading-relaxed">
                     Список носит справочный характер и не заменяет консультацию.
                     Требования зависят от ситуации; решение принимает ГУВМ МВД России.
                   </p>
                 </div>
               </motion.div>
 
-              <div className="mt-4 flex items-start gap-3 text-xs text-ink-500 border border-line rounded-lg p-4 bg-surface">
+              <div className="mt-4 flex items-start gap-3 text-xs text-ink-500 border border-line rounded-2xl p-4 bg-surface">
                 <FileText className="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
                 Мы проверяем комплектность документов до подачи — это снижает риск
                 возврата заявления.

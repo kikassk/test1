@@ -65,7 +65,7 @@ export default function Contacts() {
         </Reveal>
 
         {/* Фото-полоса */}
-        <Reveal delay={0.15} className="mb-10 relative overflow-hidden rounded-lg border border-line bg-line/40 aspect-[21/9]">
+        <Reveal delay={0.15} className="mb-10 relative overflow-hidden rounded-2xl border border-line bg-line/40 aspect-[21/9]">
           <img
             src="/img/services.jpg"
             alt="Москва: Москва-река и город"
@@ -85,8 +85,8 @@ export default function Contacts() {
           <div className="lg:col-span-5 space-y-3">
             {cards.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.07}>
-                <div className="group flex items-start gap-4 bg-surface border border-line rounded-lg p-5 transition-all duration-300 hover:border-line-strong hover:shadow-lift">
-                  <div className="w-10 h-10 bg-canvas border border-line rounded-md flex items-center justify-center shrink-0 text-accent transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
+                <div className="group flex items-start gap-4 bg-surface border border-line rounded-2xl p-5 transition-all duration-300 hover:border-line-strong hover:shadow-lift">
+                  <div className="w-10 h-10 bg-canvas border border-line rounded-xl flex items-center justify-center shrink-0 text-accent transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
                     {c.icon}
                   </div>
                   <div>
@@ -114,7 +114,7 @@ export default function Contacts() {
             <Building2 className="w-6 h-6 text-accent" aria-hidden="true" />
             Реквизиты для оплаты
           </h2>
-          <div className="grid sm:grid-cols-2 gap-x-12 gap-y-3 text-sm text-ink-500 bg-surface border border-line rounded-lg p-6">
+          <div className="grid sm:grid-cols-2 gap-x-12 gap-y-3 text-sm text-ink-500 bg-surface border border-line rounded-2xl p-6">
             <p><strong className="text-ink">Наименование:</strong> ООО «РегистрацияPRO»</p>
             <p><strong className="text-ink">ИНН:</strong> 7700000000</p>
             <p><strong className="text-ink">КПП:</strong> 770001001</p>
