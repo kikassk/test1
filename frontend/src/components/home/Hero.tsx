@@ -42,7 +42,7 @@ export function Hero() {
       ref={sectionRef}
       id="hero"
       onPointerMove={onPointerMove}
-      className="relative overflow-hidden pb-20 pt-32 text-ink md:pb-28 md:pt-40 lg:pb-40"
+      className="relative overflow-hidden pb-20 pt-24 text-ink md:pb-28 md:pt-28 lg:pb-40 lg:pt-32"
       style={{
         background:
           "radial-gradient(circle at 84% 18%, rgba(216,189,149,.42), transparent 34%), linear-gradient(132deg, #FBF8F2 0%, #F2E8D9 58%, #EADBC6 100%)",
@@ -82,7 +82,7 @@ export function Hero() {
           initial={{ opacity: 0, x: -18 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 0.72, 0.2, 1] }}
-          className="mb-10 flex items-center gap-4 md:mb-14"
+          className="mb-7 flex items-center gap-4 md:mb-9"
         >
           <span className="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-500">
             <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -195,7 +195,7 @@ export function Hero() {
                 height={1195}
                 loading="eager"
                 style={{ y: reduceMotion ? 0 : photoY }}
-                className="absolute inset-0 h-[115%] w-full object-cover photo-warm will-change-transform"
+                className="absolute inset-0 h-[115%] w-full object-cover photo-warm will-change-transform animate-kenburns"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/10" aria-hidden="true" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">

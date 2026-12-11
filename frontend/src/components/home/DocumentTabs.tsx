@@ -121,7 +121,7 @@ export function DocumentTabs() {
                     onClick={() => setActive(i)}
                     onKeyDown={(e) => onKeyDown(e, i)}
                     className={`relative px-5 py-2.5 rounded-xl text-sm font-medium transition-colors duration-300 ${
-                      active === i ? "text-white" : "text-ink-500 hover:text-ink"
+                      active === i ? "text-white" : "text-ink-500 hover:bg-surface hover:text-ink"
                     }`}
                   >
                     {active === i && (
@@ -143,15 +143,29 @@ export function DocumentTabs() {
                 aria-labelledby={`tab-${tab.id}`}
                 className="bg-canvas border border-line rounded-2xl p-6 sm:p-8"
               >
+                <div className="mb-5 flex items-center justify-between gap-3 border-b border-line pb-4">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                    Базовый перечень
+                  </span>
+                  <motion.span
+                    key={`${tab.id}-count`}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ type: "spring", stiffness: 380, damping: 24 }}
+                    className="tabular-nums rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-semibold text-ink-700"
+                  >
+                    {tab.items.length} пунктов
+                  </motion.span>
+                </div>
                 <ul className="space-y-4">
                   {tab.items.map((item, i) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-ink-500 leading-relaxed animate-fade-up"
+                      className="group flex items-start gap-3 rounded-lg -mx-2 px-2 py-1 leading-relaxed text-ink-500 transition-all duration-300 hover:translate-x-1 hover:bg-surface hover:text-ink animate-fade-up"
                       style={{ animationDelay: `${i * 60}ms` }}
                     >
-                      <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-surface border border-line flex items-center justify-center">
-                        <Check className="w-3 h-3 text-accent" aria-hidden="true" />
+                      <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-surface border border-line flex items-center justify-center transition-all duration-300 group-hover:border-accent group-hover:bg-accent">
+                        <Check className="w-3 h-3 text-accent transition-colors duration-300 group-hover:text-white" aria-hidden="true" />
                       </span>
                       {item}
                     </li>

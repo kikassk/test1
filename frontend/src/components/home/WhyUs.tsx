@@ -81,6 +81,10 @@ export function WhyUs() {
                       }}
                       aria-hidden="true"
                     />
+                    <span
+                      className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-0 bg-accent transition-all duration-700 ease-out group-hover:w-full"
+                      aria-hidden="true"
+                    />
                     <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface text-ink transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:border-ink group-hover:bg-ink group-hover:text-white">
                       <r.icon className="h-5 w-5" aria-hidden="true" />
                     </span>

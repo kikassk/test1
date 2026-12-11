@@ -76,17 +76,17 @@ export function ToolsSection() {
               <Link
                 to="/track"
                 id="tracker"
-                className="group block relative overflow-hidden rounded-2xl bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
+                className="group block relative overflow-hidden rounded-2xl bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lift"
               >
                 <div className="flex items-start justify-between mb-5">
-                  <div className="w-11 h-11 rounded-xl bg-canvas border border-line text-ink flex items-center justify-center transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
+                  <div className="w-11 h-11 rounded-xl bg-canvas border border-line text-ink flex items-center justify-center transition-all duration-500 group-hover:rotate-6 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
                     <ScanSearch className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted transition-colors duration-300 group-hover:text-accent">
                     по ссылке-доступу
                   </span>
                 </div>
-                <h3 className="font-display font-semibold text-xl text-ink mb-2">
+                <h3 className="font-display font-semibold text-xl text-ink mb-2 transition-colors duration-300 group-hover:text-accent">
                   Трекер заявки
                 </h3>
                 <p className="text-sm text-ink-500 leading-relaxed">
@@ -115,15 +115,28 @@ export function ToolsSection() {
               <Tilt max={5}>
               <Link
                 to="/checklist"
-                className="group block relative overflow-hidden rounded-2xl bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift lg:translate-x-6"
+                className="group block relative overflow-hidden rounded-2xl bg-surface border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lift"
               >
-                <div className="w-11 h-11 rounded-xl bg-canvas border border-line text-ink flex items-center justify-center mb-5 transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
-                  <ListChecks className="w-5 h-5" aria-hidden="true" />
+                {/* Акцентная подложка проявляется при наведении */}
+                <span
+                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/10 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+                <div className="relative flex items-start justify-between">
+                  <div className="w-11 h-11 rounded-xl bg-canvas border border-line text-ink flex items-center justify-center transition-all duration-500 group-hover:rotate-6 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
+                    <ListChecks className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <span
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted opacity-0 transition-all duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:opacity-100"
+                    aria-hidden="true"
+                  >
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
                 </div>
-                <h3 className="font-display font-semibold text-xl text-ink mb-2">
+                <h3 className="relative mt-5 font-display font-semibold text-xl text-ink transition-colors duration-300 group-hover:text-accent">
                   Чек-лист документов
                 </h3>
-                <p className="text-sm text-ink-500 leading-relaxed">
+                <p className="relative mt-2 text-sm text-ink-500 leading-relaxed">
                   Отметьте, что уже есть на руках — получите персональный список
                   недостающего и сроки.
                 </p>

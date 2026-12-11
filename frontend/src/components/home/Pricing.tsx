@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
+import { motion } from "framer-motion"
 import { ArrowUpRight, Loader2 } from "lucide-react"
 import { Reveal, SplitText, CountUp, Tilt, Magnetic, BlurIn } from "../../anim/motion"
 import { calculatePrice, getServices, Service } from "../../services/api"
@@ -119,9 +120,16 @@ export function Pricing() {
               {serviceTypes.map((s) => {
                 const svc = services.find((x) => x.type === s.value)
                 return (
-                  <div key={s.value} className="flex items-baseline justify-between gap-4">
-                    <span className="text-sm text-ink-500">{s.label}</span>
-                    <span className="font-display font-semibold text-lg text-ink tabular-nums whitespace-nowrap">
+                  <div
+                    key={s.value}
+                    className="group flex items-baseline gap-3 rounded-lg -mx-3 px-3 py-1.5 transition-colors duration-300 hover:bg-surface/70"
+                  >
+                    <span className="text-sm text-ink-500 transition-colors duration-300 group-hover:text-ink">{s.label}</span>
+                    <span
+                      className="min-w-8 flex-1 translate-y-[-4px] border-b border-dotted border-line-strong/70 transition-colors duration-300 group-hover:border-accent/50"
+                      aria-hidden="true"
+                    />
+                    <span className="font-display font-semibold text-lg text-ink tabular-nums whitespace-nowrap transition-transform duration-300 group-hover:-translate-y-0.5">
                       {svc ? `от ${svc.price_from.toLocaleString("ru-RU")} ₽` : "по запросу"}
                     </span>
                   </div>
@@ -204,7 +212,7 @@ export function Pricing() {
                   step={30}
                   value={days}
                   onChange={(e) => setDays(Number(e.target.value))}
-                  className="w-full accent-accent"
+                  className="w-full accent-accent range-warm"
                 />
                 <div className="flex justify-between text-[11px] text-muted mt-1">
                   <span>30 дней</span>
@@ -218,9 +226,14 @@ export function Pricing() {
                 </span>
                 <PeopleSelector value={people} onChange={setPeople} />
                 {discountPercent > 0 && (
-                  <span className="ml-3 text-xs font-medium text-accent">
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.7 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ type: "spring", stiffness: 380, damping: 20 }}
+                    className="ml-3 inline-flex items-center gap-1 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-semibold text-accent"
+                  >
                     скидка {discountPercent}%
-                  </span>
+                  </motion.span>
                 )}
                 {people === "5+" && (
                   <p className="mt-2 text-xs text-muted">
@@ -236,7 +249,13 @@ export function Pricing() {
                       ? "Ориентировочно от"
                       : "Ориентировочная стоимость"}
                   </span>
-                  <span className="font-display font-semibold text-4xl sm:text-5xl text-ink tabular-nums">
+                  <motion.span
+                    key={`${totalPrice}-${loading}-${error}`}
+                    initial={{ opacity: 0, y: 10, filter: "blur(5px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    transition={{ duration: 0.38, ease: [0.22, 0.72, 0.2, 1] }}
+                    className="block font-display font-semibold text-4xl sm:text-5xl text-ink tabular-nums"
+                  >
                     {error ? (
                       "—"
                     ) : totalPrice !== null && !loading ? (
@@ -249,7 +268,7 @@ export function Pricing() {
                     ) : (
                       <Loader2 className="w-7 h-7 animate-spin text-muted" aria-label="Считаем" />
                     )}
-                  </span>
+                  </motion.span>
                   {discountPercent > 0 && totalPrice !== null && (
                     <span className="block text-xs text-muted line-through tabular-nums mt-1">
                       {(price !== null ? price * peopleGroupMinimumCount(people) : 0).toLocaleString("ru-RU")} ₽

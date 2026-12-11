@@ -40,6 +40,10 @@ export function CtaSplit() {
             <Reveal delay={0.3} className="mt-8 flex flex-wrap gap-3">
               <Magnetic strength={0.22}>
                 <a href="tel:+74950000000" className="btn-outline inline-flex" data-lead="cta-phone">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                  </span>
                   <Phone className="w-4 h-4" aria-hidden="true" />
                   +7 (495) 000-00-00
                 </a>

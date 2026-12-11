@@ -74,7 +74,7 @@
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2.5
       border border-line-strong text-ink px-7 py-3.5 rounded-full font-semibold text-sm
-      bg-transparent transition-all duration-300
+      bg-transparent transition-all duration-300 active:scale-[0.98]
       hover:border-ink hover:bg-white/70 hover:shadow-card;
   }
 
@@ -345,6 +345,75 @@
     background-image: radial-gradient(circle, rgba(154, 107, 78, 0.36) 1px, transparent 1px);
     background-size: 8px 8px;
     mask-image: radial-gradient(circle, black 0 44%, transparent 70%);
+  }
+
+  /* Медленный «живой» наезд на фотографию (Ken Burns) */
+  .animate-kenburns {
+    animation: kenburns 26s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  /* То же для арочных фото в шапках внутренних страниц и карточек radius-photo */
+  .hero-arch > img,
+  .radius-photo img {
+    animation: kenburns 30s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  /* Тёплый ползунок срока в калькуляторе */
+  .range-warm {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 20px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range-warm::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #d8bd95, #eadbc6);
+  }
+  .range-warm::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -7px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #9a6b4e;
+    border: 3px solid #fbf7f1;
+    box-shadow: 0 2px 8px rgba(42, 39, 36, 0.28);
+    transition: transform 0.25s cubic-bezier(0.22, 0.72, 0.2, 1), background 0.25s ease;
+  }
+  .range-warm:hover::-webkit-slider-thumb {
+    transform: scale(1.18);
+    background: #785039;
+  }
+  .range-warm:active::-webkit-slider-thumb {
+    transform: scale(1.04);
+  }
+  .range-warm::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #d8bd95, #eadbc6);
+  }
+  .range-warm::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #9a6b4e;
+    border: 3px solid #fbf7f1;
+    box-shadow: 0 2px 8px rgba(42, 39, 36, 0.28);
+    cursor: grab;
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
   }
 }
 

@@ -68,7 +68,7 @@ export function HowItWorks() {
           {steps.map((step, index) => {
             const Icon = step.icon
             return (
-              <li key={step.title} className="relative border-b border-line last:border-b-0">
+              <li key={step.title} className="group relative border-b border-line last:border-b-0">
                 <motion.span
                   className="absolute -left-[31px] top-8 h-2.5 w-2.5 rounded-full border-2 border-accent bg-blush sm:-left-[51px]"
                   initial={{ scale: 0.6, opacity: 0.4 }}
@@ -77,12 +77,15 @@ export function HowItWorks() {
                   transition={{ type: "spring", stiffness: 260, damping: 18 }}
                   aria-hidden="true"
                 />
-                <Reveal delay={index * 0.09} className="grid gap-3 py-6 sm:grid-cols-[100px_1fr] sm:gap-8">
-                  <span className="font-display text-3xl tabular-nums text-accent transition-all duration-300 hover:animate-glow-soft hover:text-accent-hover">
+                <Reveal
+                  delay={index * 0.09}
+                  className="grid gap-3 rounded-2xl py-6 transition-colors duration-300 group-hover:bg-white/60 sm:grid-cols-[100px_1fr] sm:gap-8"
+                >
+                  <span className="font-display text-3xl tabular-nums text-accent transition-all duration-300 hover:animate-glow-soft hover:text-accent-hover group-hover:-translate-y-0.5">
                     0{index + 1}
                   </span>
                   <div className="flex items-start gap-4">
-                    <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong/60 bg-white/70 text-accent">
+                    <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-strong/60 bg-white/70 text-accent transition-all duration-500 group-hover:rotate-6 group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-card">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">

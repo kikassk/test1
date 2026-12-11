@@ -111,9 +111,10 @@ export function LeadForm({
           initial={reduceMotion ? false : { scale: 0.6, rotate: -18 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 220, damping: 14 }}
-          className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-accent/30 bg-accent/10"
+          className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-accent/30 bg-accent/10"
         >
-          <Check className="w-5 h-5 text-accent" aria-hidden="true" />
+          <span className="absolute inset-0 rounded-full border border-accent/40 animate-ping" aria-hidden="true" />
+          <Check className="relative w-5 h-5 text-accent" aria-hidden="true" />
         </motion.div>
         <h3 className="mb-2 font-display text-2xl font-semibold text-ink">Заявка отправлена</h3>
         <p className="text-sm text-ink-500 leading-relaxed">

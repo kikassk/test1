@@ -87,7 +87,7 @@ export function ServicesIslands() {
                   {item.icon}
                 </span>
                 <div className="relative min-w-0 flex-1">
-                  <h3 className="font-display text-xl font-normal text-ink transition-transform duration-500 group-hover:translate-x-1">{item.title}</h3>
+                  <h3 className="relative inline-block font-display text-xl font-normal text-ink transition-transform duration-500 group-hover:translate-x-1 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-500 group-hover:after:w-full">{item.title}</h3>
                   <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-500 transition-transform duration-500 group-hover:translate-x-1">{item.desc}</p>
                 </div>
                 <span className="relative hidden font-display text-sm tabular-nums text-muted transition-colors duration-300 group-hover:text-accent sm:block">

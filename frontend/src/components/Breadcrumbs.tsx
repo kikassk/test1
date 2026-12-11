@@ -33,7 +33,7 @@ export function Breadcrumbs({ items, className = "" }: { items: Crumb[]; classNa
               {c.to && !last ? (
                 <Link
                   to={c.to}
-                  className="inline-flex items-center gap-1 hover:text-accent transition-colors"
+                  className="relative inline-flex items-center gap-1 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:text-accent hover:after:w-full"
                 >
                   {i === 0 && <Home className="w-3 h-3" aria-hidden="true" />}
                   {c.label}

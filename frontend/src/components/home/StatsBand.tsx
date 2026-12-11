@@ -47,13 +47,13 @@ export function StatsBand() {
           {stats.map((s, i) => (
             <StaggerItem
               key={s.label}
-              className={`lg:px-8 ${
+              className={`group lg:px-8 ${
                 i % 2 === 1 ? "sm:border-l sm:border-line" : ""
               } ${i >= 2 ? "sm:border-t sm:border-line lg:border-t-0" : ""} ${
                 i > 0 ? "lg:border-l lg:border-line" : "lg:pl-0"
               }`}
             >
-              <span className="block font-display text-4xl font-semibold tabular-nums text-ink sm:text-5xl">
+              <span className="block font-display text-4xl font-semibold tabular-nums text-ink transition-colors duration-300 group-hover:text-accent sm:text-5xl">
                 <CountUp to={s.to} duration={1.4} suffix={s.suffix ?? ""} prefix={s.prefix ?? ""} />
               </span>
               <span className="mt-3 block max-w-[220px] text-sm leading-snug text-ink-500">

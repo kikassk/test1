@@ -18,15 +18,17 @@ export function PhotoBand() {
       className="relative overflow-hidden border-t border-line bg-ink"
     >
       <div className="absolute inset-0 bg-line/40" aria-hidden="true" />
-      <motion.img
-        src="/img/services.jpg"
-        alt="Москва: вид на Москву-реку и город"
-        width={2400}
-        height={1200}
-        loading="lazy"
-        style={{ y }}
-        className="absolute inset-0 w-full h-[125%] object-cover photo-warm will-change-transform"
-      />
+      <div className="absolute inset-0 animate-kenburns" aria-hidden="true">
+        <motion.img
+          src="/img/services.jpg"
+          alt="Москва: вид на Москву-реку и город"
+          width={2400}
+          height={1200}
+          loading="lazy"
+          style={{ y }}
+          className="absolute inset-0 w-full h-[125%] object-cover photo-warm will-change-transform"
+        />
+      </div>
       <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/55 to-ink/20" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-wrap px-5 sm:px-8 lg:px-12 py-20 md:py-28">
