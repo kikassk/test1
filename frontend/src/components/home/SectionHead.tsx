@@ -1,4 +1,5 @@
 import { ReactNode } from "react"
+import { motion, useReducedMotion } from "framer-motion"
 import { Reveal } from "../../anim/motion"
 
 type Props = {
@@ -17,15 +18,23 @@ type Props = {
  */
 export function SectionHead({ num, label, title, sub, className = "", tone = "light", align = "left" }: Props) {
   const dark = tone === "dark"
+  const reduceMotion = useReducedMotion()
   return (
     <Reveal className={className}>
       <div className={`flex items-center gap-4 ${align === "center" ? "justify-center" : ""}`}>
         <span className={`eyebrow ${dark ? "eyebrow-dark" : ""}`}>
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" aria-hidden="true" />
           {num} / {label}
         </span>
         {align !== "center" && (
-          <span className={`h-px flex-1 ${dark ? "bg-white/15" : "bg-line"}`} aria-hidden="true" />
+          <motion.span
+            className={`h-px flex-1 origin-left ${dark ? "bg-white/15" : "bg-line"}`}
+            initial={reduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 0.72, 0.2, 1] }}
+            aria-hidden="true"
+          />
         )}
       </div>
       <h2

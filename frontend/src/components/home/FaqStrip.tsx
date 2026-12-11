@@ -55,10 +55,23 @@ export function FaqStrip() {
             const panelId = `faq-panel-${i}`
             return (
               <Reveal key={item.q} delay={i * 0.04} direction="none">
-                <div className="group border-b border-line transition-colors duration-300">
+                <div
+                  className={`group relative overflow-hidden border-b border-line transition-colors duration-300 ${
+                    isOpen ? "bg-surface" : "hover:bg-surface/60"
+                  }`}
+                >
+                  {/* Акцентная полоска слева у открытого вопроса */}
+                  <motion.span
+                    className="absolute inset-y-0 left-0 w-0.5 bg-accent"
+                    initial={false}
+                    animate={{ scaleY: isOpen ? 1 : 0 }}
+                    style={{ originY: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 0.72, 0.2, 1] }}
+                    aria-hidden="true"
+                  />
                   <button
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="w-full flex items-center gap-5 sm:gap-8 py-6 text-left"
+                    className="relative w-full flex items-center gap-5 px-4 sm:px-5 py-6 text-left"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                   >
@@ -78,9 +91,14 @@ export function FaqStrip() {
                       {item.q}
                     </span>
                     <motion.span
-                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      animate={{ rotate: isOpen ? 45 : 0, scale: isOpen ? 1.08 : 1 }}
+                      whileHover={{ scale: 1.15 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                      className="w-8 h-8 shrink-0 rounded-full border border-line-strong flex items-center justify-center text-ink-500"
+                      className={`w-8 h-8 shrink-0 rounded-full border flex items-center justify-center transition-colors duration-300 ${
+                        isOpen
+                          ? "border-accent bg-accent text-white"
+                          : "border-line-strong text-ink-500 group-hover:border-accent group-hover:text-accent"
+                      }`}
                       aria-hidden="true"
                     >
                       +
@@ -97,7 +115,7 @@ export function FaqStrip() {
                         transition={{ duration: 0.4, ease: [0.22, 0.72, 0.2, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-7 sm:pl-[calc(3rem+2ch)] max-w-3xl text-sm sm:text-base text-ink-500 leading-relaxed">
+                        <p className="pb-7 px-4 sm:px-5 sm:pl-[calc(3rem+2ch)] max-w-3xl text-sm sm:text-base text-ink-500 leading-relaxed">
                           {item.a}
                         </p>
                       </motion.div>

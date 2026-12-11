@@ -53,6 +53,12 @@ export default {
         "arrow-nudge": "arrowNudge .4s cubic-bezier(.22,.72,.2,1)",
         "float-soft": "floatSoft 7s ease-in-out infinite",
         "warm-pulse": "warmPulse 5s ease-in-out infinite",
+        marquee: "marquee 38s linear infinite",
+        "marquee-reverse": "marqueeReverse 38s linear infinite",
+        "gradient-pan": "gradientPan 6s ease infinite",
+        "pulse-ring": "pulseRing 2.6s cubic-bezier(.22,.72,.2,1) infinite",
+        bob: "bob 5.5s ease-in-out infinite",
+        "spin-slower": "spin 28s linear infinite",
       },
       keyframes: {
         fadeUp: {
@@ -83,6 +89,26 @@ export default {
         warmPulse: {
           "0%, 100%": { opacity: "0.5", transform: "scale(0.96)" },
           "50%": { opacity: "0.9", transform: "scale(1.04)" },
+        },
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        marqueeReverse: {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0)" },
+        },
+        gradientPan: {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+        },
+        pulseRing: {
+          "0%": { transform: "scale(0.85)", opacity: "0.8" },
+          "100%": { transform: "scale(2)", opacity: "0" },
+        },
+        bob: {
+          "0%, 100%": { transform: "translateY(0) rotate(-3deg)" },
+          "50%": { transform: "translateY(-8px) rotate(3deg)" },
         },
       },
     },

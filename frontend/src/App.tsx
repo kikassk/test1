@@ -24,6 +24,7 @@ import { ScrollProgress } from "./components/ScrollProgress"
 import { PageWipe } from "./components/PageWipe"
 import { LeadModal } from "./components/LeadModal"
 import { MobileSticky } from "./components/MobileSticky"
+import { BackToTop } from "./components/BackToTop"
 
 const Family = lazy(() => import("./pages/Family"))
 const PropiskaRebenka = lazy(() => import("./pages/PropiskaRebenka"))
@@ -101,6 +102,7 @@ function Layout({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <MobileSticky />
+      <BackToTop />
       <LeadModal />
     </div>
   )

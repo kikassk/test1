@@ -31,8 +31,19 @@ export function ToolsSection() {
           <Reveal className="lg:col-span-7">
             <Link
               to="/order"
-              className="group block h-full relative overflow-hidden rounded-lg bg-ink text-white p-8 lg:p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-pop"
+              className="group shine block h-full relative overflow-hidden rounded-lg bg-ink text-white p-8 lg:p-10 transition-all duration-500 hover:-translate-y-1 hover:shadow-pop"
             >
+              {/* Пульсирующее тёплое свечение в углу */}
+              <span
+                className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-70 animate-warm-pulse"
+                style={{ background: "radial-gradient(closest-side, rgba(154,107,78,.55), transparent)" }}
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full opacity-40 animate-warm-pulse"
+                style={{ background: "radial-gradient(closest-side, rgba(229,206,183,.4), transparent)", animationDelay: "2.5s" }}
+                aria-hidden="true"
+              />
               <div className="relative">
                 <div className="w-12 h-12 rounded-md border border-white/20 flex items-center justify-center mb-6 transition-colors duration-300 group-hover:bg-white group-hover:text-ink">
                   <Sparkles className="w-6 h-6" aria-hidden="true" />

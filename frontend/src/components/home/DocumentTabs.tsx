@@ -1,5 +1,6 @@
 import { useState, KeyboardEvent, useRef } from "react"
 import { Link } from "react-router-dom"
+import { motion } from "framer-motion"
 import { Reveal, SplitText } from "../../anim/motion"
 import { Check } from "lucide-react"
 
@@ -115,13 +116,19 @@ export function DocumentTabs() {
                     tabIndex={active === i ? 0 : -1}
                     onClick={() => setActive(i)}
                     onKeyDown={(e) => onKeyDown(e, i)}
-                    className={`px-5 py-2.5 rounded-[4px] text-sm font-medium transition-all duration-300 ${
-                      active === i
-                        ? "bg-ink text-white"
-                        : "text-ink-500 hover:text-ink hover:bg-surface"
+                    className={`relative px-5 py-2.5 rounded-[4px] text-sm font-medium transition-colors duration-300 ${
+                      active === i ? "text-white" : "text-ink-500 hover:text-ink"
                     }`}
                   >
-                    {t.label}
+                    {active === i && (
+                      <motion.span
+                        layoutId="doc-tab-active"
+                        className="absolute inset-0 rounded-[4px] bg-ink"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative">{t.label}</span>
                   </button>
                 ))}
               </div>

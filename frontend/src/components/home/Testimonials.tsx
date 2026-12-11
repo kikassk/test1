@@ -43,12 +43,16 @@ export function WorkStandards() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {standards.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.06}>
-              <article className="h-full rounded-lg border border-line bg-surface p-6 transition-colors duration-300 hover:border-line-strong">
-                <span className="flex h-9 w-9 items-center justify-center rounded-md border border-accent/25 bg-accent/10 text-accent">
+              <article className="group relative h-full overflow-hidden rounded-lg border border-line bg-surface p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-lift">
+                <span
+                  className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-accent/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+                <span className="relative flex h-9 w-9 items-center justify-center rounded-md border border-accent/25 bg-accent/10 text-accent transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-white">
                   <Check className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 font-display text-lg font-semibold text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
+                <h3 className="relative mt-5 font-display text-lg font-semibold text-ink transition-colors duration-300 group-hover:text-accent">{item.title}</h3>
+                <p className="relative mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
               </article>
             </Reveal>
           ))}

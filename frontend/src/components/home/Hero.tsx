@@ -1,6 +1,13 @@
 import { useRef } from "react"
 import { Link } from "react-router-dom"
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion"
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react"
 import { Reveal } from "../../anim/motion"
 import { LeadForm } from "../LeadForm"
@@ -16,12 +23,42 @@ export function Hero() {
   })
   const photoY = useTransform(scrollYProgress, [0, 1], [0, 56])
 
+  // Мягкое световое пятно, следующее за курсором (только десктоп, без reduce-motion)
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const glowX = useSpring(pointerX, { stiffness: 60, damping: 20, mass: 0.6 })
+  const glowY = useSpring(pointerY, { stiffness: 60, damping: 20, mass: 0.6 })
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (reduceMotion || e.pointerType !== "mouse") return
+    const rect = sectionRef.current?.getBoundingClientRect()
+    if (!rect) return
+    pointerX.set(e.clientX - rect.left)
+    pointerY.set(e.clientY - rect.top)
+  }
+
   return (
     <section
       ref={sectionRef}
       id="hero"
+      onPointerMove={onPointerMove}
       className="relative overflow-hidden bg-ink pb-20 pt-32 text-canvas md:pb-28 md:pt-40 lg:pb-40"
     >
+      {/* Световое пятно за курсором */}
+      {!reduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute h-[520px] w-[520px] rounded-full opacity-60"
+          style={{
+            x: glowX,
+            y: glowY,
+            translateX: "-50%",
+            translateY: "-50%",
+            background:
+              "radial-gradient(closest-side, rgba(229,206,183,0.16), rgba(229,206,183,0.05) 55%, transparent 75%)",
+          }}
+        />
+      )}
       <div
         className="pointer-events-none absolute -right-52 -top-72 h-[760px] w-[760px] rounded-full border border-white/[0.08]"
         aria-hidden="true"
@@ -44,7 +81,10 @@ export function Hero() {
           className="mb-10 flex items-center gap-4 md:mb-14"
         >
           <span className="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-canvas/65">
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inset-0 rounded-full bg-accent animate-pulse-ring" />
+              <span className="relative h-2 w-2 rounded-full bg-accent" />
+            </span>
             Регистрация в Москве
           </span>
           <span className="h-px flex-1 bg-white/15" aria-hidden="true" />
@@ -68,7 +108,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 30, clipPath: "inset(0 0 30% 0)" }}
                 animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
                 transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 0.72, 0.2, 1] }}
-                className="block text-accent-soft"
+                className="block text-gradient"
               >
                 без лишней
               </motion.span>
@@ -139,7 +179,7 @@ export function Hero() {
                 <span className="max-w-[190px] text-xs leading-relaxed text-white/85">
                   Персональный разбор вашей ситуации
                 </span>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/50">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/50 animate-bob">
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>

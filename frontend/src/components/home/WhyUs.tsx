@@ -68,14 +68,22 @@ export function WhyUs() {
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-1">
               {reasons.map((r, i) => (
                 <Reveal key={r.title} delay={i * 0.08} className={i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}>
-                  <div className="group flex h-full items-start gap-5 rounded-4xl border border-line/80 bg-canvas/70 p-6 transition-all duration-500 hover:-translate-y-0.5 hover:bg-canvas hover:shadow-card sm:p-7">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-white group-hover:border-ink">
+                  <div className="group relative flex h-full items-start gap-5 overflow-hidden rounded-4xl border border-line/80 bg-canvas/70 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-canvas hover:shadow-lift sm:p-7">
+                    <span
+                      className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                      style={{
+                        background:
+                          "radial-gradient(420px circle at 85% 0%, rgba(229,206,183,.45), transparent 65%)",
+                      }}
+                      aria-hidden="true"
+                    />
+                    <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-surface text-ink transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:border-ink group-hover:bg-ink group-hover:text-white">
                       <r.icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <div className="min-w-0">
+                    <div className="relative min-w-0">
                       <div className="flex items-baseline gap-3">
-                        <h3 className="font-display text-lg font-semibold text-ink">{r.title}</h3>
-                        <span className="ml-auto font-display text-xs font-semibold tabular-nums text-line-strong">
+                        <h3 className="font-display text-lg font-semibold text-ink transition-colors duration-300 group-hover:text-accent">{r.title}</h3>
+                        <span className="ml-auto font-display text-xs font-semibold tabular-nums text-line-strong transition-colors duration-300 group-hover:text-accent">
                           {r.num}
                         </span>
                       </div>

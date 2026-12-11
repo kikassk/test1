@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
-import { Menu, X, Phone, ChevronDown, ArrowUpRight } from "lucide-react"
+import { Menu, X, Phone, Mail, ChevronDown, ArrowUpRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { openLeadModal } from "./LeadModal"
 
@@ -54,13 +54,42 @@ export function Navbar() {
         initial={{ y: -64, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 0.72, 0.2, 1] }}
-        className={`fixed top-0 z-50 w-full border-b border-white/10 bg-ink/95 py-3 backdrop-blur-xl transition-all duration-500 ${
+        className={`fixed top-0 z-50 w-full border-b border-white/10 bg-ink/95 backdrop-blur-xl transition-all duration-500 ${
           scrolled ? "shadow-card" : ""
         }`}
       >
-        <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
-          <div className="flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-2.5 group" aria-label="Регистрация PRO — на главную">
+        {/* Верхняя тонкая строка: контакты и режим работы (только десктоп) */}
+        <div className="hidden border-b border-white/10 lg:block">
+          <div className="mx-auto flex max-w-wrap items-center justify-between gap-6 px-8 py-1.5 text-[11px] xl:px-12">
+            <div className="flex items-center gap-5">
+              <a
+                href="tel:+74950000000"
+                className="flex items-center gap-1.5 whitespace-nowrap text-canvas/70 transition-colors hover:text-white"
+              >
+                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                +7 (495) 000-00-00
+              </a>
+              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+              <a
+                href="mailto:info@registrationpro.ru"
+                className="hidden items-center gap-1.5 whitespace-nowrap text-canvas/60 transition-colors hover:text-white xl:flex"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                info@registrationpro.ru
+              </a>
+            </div>
+            <div className="flex items-center gap-5 whitespace-nowrap text-canvas/50">
+              <span>Пн–Пт 9:00–19:00 · Сб 10:00–16:00</span>
+              <span className="hidden h-3 w-px bg-white/15 xl:block" aria-hidden="true" />
+              <span className="hidden xl:inline">Москва и Московская область</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Основной ряд: логотип, навигация, CTA */}
+        <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-8 xl:px-12">
+          <div className="flex items-center justify-between gap-4 py-3">
+            <Link to="/" className="flex shrink-0 items-center gap-2.5 group" aria-label="Регистрация PRO — на главную">
               <div className="flex h-9 w-9 items-center justify-center rounded-md bg-accent transition-colors duration-300 group-hover:bg-accent-hover">
                 <span className="text-white font-display font-bold text-sm">Р</span>
               </div>
@@ -69,12 +98,12 @@ export function Navbar() {
               </span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-7" aria-label="Основная навигация">
+            <nav className="hidden lg:flex min-w-0 items-center gap-4 xl:gap-6" aria-label="Основная навигация">
               {navLinks.slice(0, 3).map((l) => (
                 <button
                   key={l.label}
                   onClick={() => (l.to.startsWith("/#") ? goSection(l.to.slice(1)) : navigate(l.to))}
-                  className="group relative text-sm font-medium text-canvas/70 transition-colors duration-300 hover:text-white"
+                  className="group relative whitespace-nowrap text-sm font-medium text-canvas/70 transition-colors duration-300 hover:text-white"
                 >
                   {l.label}
                   <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-accent-soft transition-all duration-300 group-hover:w-full" />
@@ -90,7 +119,7 @@ export function Navbar() {
                   onClick={() => setArticlesOpen((v) => !v)}
                   aria-expanded={articlesOpen}
                   aria-haspopup="true"
-                  className="flex items-center gap-1 text-sm font-medium text-canvas/70 transition-colors duration-300 hover:text-white"
+                  className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-canvas/70 transition-colors duration-300 hover:text-white"
                 >
                   Статьи
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${articlesOpen ? "rotate-180" : ""}`} />
@@ -125,7 +154,7 @@ export function Navbar() {
                 <button
                   key={l.label}
                   onClick={() => (l.to.startsWith("/#") ? goSection(l.to.slice(1)) : navigate(l.to))}
-                  className="group relative text-sm font-medium text-canvas/70 transition-colors duration-300 hover:text-white"
+                  className="group relative whitespace-nowrap text-sm font-medium text-canvas/70 transition-colors duration-300 hover:text-white"
                 >
                   {l.label}
                   <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-accent-soft transition-all duration-300 group-hover:w-full" />
@@ -133,16 +162,14 @@ export function Navbar() {
               ))}
             </nav>
 
-            <div className="hidden lg:flex items-center gap-4">
-              <a
-                href="tel:+74950000000"
-                className="flex items-center gap-2 text-sm text-canvas/70 transition-colors hover:text-white"
+            <div className="hidden shrink-0 items-center gap-3 lg:flex">
+              <button
+                onClick={() => openLeadModal("header")}
+                className="btn-primary !bg-accent shrink-0 whitespace-nowrap"
+                data-lead="header"
               >
-                <Phone className="w-4 h-4" aria-hidden="true" />
-                +7 (495) 000-00-00
-              </a>
-              <button onClick={() => openLeadModal("header")} className="btn-primary !bg-accent" data-lead="header">
-                <span>Рассчитать стоимость</span>
+                <span className="hidden xl:inline">Рассчитать стоимость</span>
+                <span className="xl:hidden">Расчёт</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>

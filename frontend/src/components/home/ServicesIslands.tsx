@@ -76,19 +76,26 @@ export function ServicesIslands() {
             <Reveal key={item.num} delay={i * 0.04}>
               <Link
                 to={item.to}
-                className="group flex items-center gap-4 py-5 transition-colors duration-300 hover:bg-surface/50 sm:gap-6 sm:py-6"
+                className="group relative flex items-center gap-4 overflow-hidden py-5 transition-colors duration-300 hover:bg-surface/60 sm:gap-6 sm:py-6"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+                {/* Заливка строки слева направо при наведении */}
+                <span
+                  className="pointer-events-none absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-accent/12 via-accent/5 to-transparent transition-all duration-700 ease-out group-hover:w-full"
+                  aria-hidden="true"
+                />
+                <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-all duration-500 group-hover:rotate-12 group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-card">
                   {item.icon}
                 </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-display text-xl font-normal text-ink">{item.title}</h3>
-                  <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-500">{item.desc}</p>
+                <div className="relative min-w-0 flex-1">
+                  <h3 className="font-display text-xl font-normal text-ink transition-transform duration-500 group-hover:translate-x-1">{item.title}</h3>
+                  <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-500 transition-transform duration-500 group-hover:translate-x-1">{item.desc}</p>
                 </div>
-                <span className="hidden font-display text-sm tabular-nums text-muted sm:block">
+                <span className="relative hidden font-display text-sm tabular-nums text-muted transition-colors duration-300 group-hover:text-accent sm:block">
                   {item.num}
                 </span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-transparent text-accent transition-all duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-white" aria-hidden="true">
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </Link>
             </Reveal>
           ))}

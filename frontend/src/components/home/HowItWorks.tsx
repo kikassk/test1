@@ -1,5 +1,7 @@
+import { useRef } from "react"
 import { MessageSquareText, FolderCheck, Send, Handshake, ArrowUpRight } from "lucide-react"
 import { Link } from "react-router-dom"
+import { motion, useScroll, useSpring } from "framer-motion"
 import { Reveal, SplitText } from "../../anim/motion"
 
 const steps = [
@@ -30,6 +32,13 @@ const steps = [
 ]
 
 export function HowItWorks() {
+  const listRef = useRef<HTMLOListElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 75%", "end 55%"],
+  })
+  const lineProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 26, restDelta: 0.001 })
+
   return (
     <section id="how" className="scroll-mt-24 border-y border-white/10 bg-ink py-16 text-canvas md:py-24">
       <div className="mx-auto max-w-wrap px-5 sm:px-8 lg:px-12">
@@ -49,12 +58,25 @@ export function HowItWorks() {
           </p>
         </Reveal>
 
-        <ol className="relative max-w-5xl border-l border-white/15 pl-6 sm:pl-10">
+        <ol ref={listRef} className="relative max-w-5xl border-l border-white/15 pl-6 sm:pl-10">
+          {/* Прогресс-линия: заполняется по мере прохождения шагов */}
+          <motion.span
+            className="absolute -left-px top-0 h-full w-0.5 origin-top bg-gradient-to-b from-accent-soft via-accent to-accent-soft"
+            style={{ scaleY: lineProgress }}
+            aria-hidden="true"
+          />
           {steps.map((step, index) => {
             const Icon = step.icon
             return (
               <li key={step.title} className="relative border-b border-white/10 last:border-b-0">
-                <span className="absolute -left-[31px] top-8 h-2.5 w-2.5 rounded-full border-2 border-accent-soft bg-ink sm:-left-[51px]" aria-hidden="true" />
+                <motion.span
+                  className="absolute -left-[31px] top-8 h-2.5 w-2.5 rounded-full border-2 border-accent-soft bg-ink sm:-left-[51px]"
+                  initial={{ scale: 0.6, opacity: 0.4 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ type: "spring", stiffness: 260, damping: 18 }}
+                  aria-hidden="true"
+                />
                 <Reveal delay={index * 0.06} className="grid gap-3 py-6 sm:grid-cols-[100px_1fr] sm:gap-8">
                   <span className="font-display text-2xl tabular-nums text-accent-soft">0{index + 1}</span>
                   <div className="flex items-start gap-4">

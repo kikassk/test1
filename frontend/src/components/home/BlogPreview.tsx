@@ -88,7 +88,7 @@ export function BlogPreview() {
             <Reveal key={post.slug} delay={i * 0.1} className="h-full">
               <Link
                 to={`/blog/${post.slug}`}
-                className="group flex flex-col h-full bg-canvas border border-line rounded-lg overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
+                className="group relative flex flex-col h-full bg-canvas border border-line rounded-lg overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-lift"
               >
                 <div className="relative h-44 overflow-hidden bg-line/40">
                   <img
@@ -97,16 +97,16 @@ export function BlogPreview() {
                     width={800}
                     height={480}
                     loading="lazy"
-                    className="w-full h-full object-cover photo-warm transition-transform duration-700 group-hover:scale-[1.04]"
+                    className="w-full h-full object-cover photo-warm transition-transform duration-700 group-hover:scale-[1.07]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/20 to-transparent" aria-hidden="true" />
-                  <span className="absolute top-3 left-3 text-[10px] font-semibold uppercase tracking-[0.16em] bg-surface/95 text-ink px-2.5 py-1 rounded">
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent transition-opacity duration-500 group-hover:from-ink/45" aria-hidden="true" />
+                  <span className="absolute top-3 left-3 text-[10px] font-semibold uppercase tracking-[0.16em] bg-surface/95 text-ink px-2.5 py-1 rounded transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
                     {post.tag}
                   </span>
                 </div>
 
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="font-display font-semibold text-lg text-ink mb-3 leading-snug group-hover:text-accent transition-colors">
+                  <h3 className="font-display font-semibold text-lg text-ink mb-3 leading-snug transition-colors duration-300 group-hover:text-accent">
                     {post.title}
                   </h3>
                   <p className="text-sm text-ink-500 leading-relaxed mb-5 line-clamp-3 flex-1">
@@ -116,10 +116,9 @@ export function BlogPreview() {
                     <span className="inline-flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5" aria-hidden="true" /> {post.reading_time} мин чтения
                     </span>
-                    <ArrowUpRight
-                      className="w-4 h-4 text-muted group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"
-                      aria-hidden="true"
-                    />
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-muted transition-all duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-white" aria-hidden="true">
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
                   </div>
                 </div>
               </Link>
