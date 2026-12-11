@@ -155,7 +155,7 @@ export function Hero() {
             >
               <span className="block font-display text-4xl leading-none">20%</span>
               <span className="mt-1 block max-w-[120px] text-[9px] font-semibold uppercase tracking-[0.12em]">
-                скидка для семьи от 5 человек
+                скидка для семьи от двух человек
               </span>
             </motion.div>
 
