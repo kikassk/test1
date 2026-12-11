@@ -109,7 +109,7 @@ export function Pricing() {
               </h2>
               <p className="mt-6 text-ink-500 leading-relaxed max-w-md">
                 Указаны ориентировочные цены на содействие в оформлении.
-                Итоговая стоимость зависит от ситуации и <span className="em">фиксируется в договоре</span>
+                Итоговая стоимость зависит от ситуации и <span className="em">фиксируется в договоре</span>{" "}
                 после консультации.
               </p>
             </Reveal>
@@ -122,7 +122,7 @@ export function Pricing() {
                   <div key={s.value} className="flex items-baseline justify-between gap-4">
                     <span className="text-sm text-ink-500">{s.label}</span>
                     <span className="font-display font-semibold text-lg text-ink tabular-nums whitespace-nowrap">
-                      {svc ? `от ${svc.price_from.toLocaleString("ru-RU")} ₽` : "—"}
+                      {svc ? `от ${svc.price_from.toLocaleString("ru-RU")} ₽` : "по запросу"}
                     </span>
                   </div>
                 )

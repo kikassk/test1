@@ -77,7 +77,7 @@ export function Footer() {
     <footer className="relative bg-surface text-ink border-t border-line overflow-hidden">
       <div className="relative mx-auto max-w-wrap px-5 sm:px-8 lg:px-12 pt-16 md:pt-20 pb-10">
         <Stagger className="grid md:grid-cols-12 gap-8 md:gap-10 mb-14" gap={0.07}>
-          <StaggerItem className="md:col-span-4">
+          <StaggerItem className="md:col-span-3">
             <div className="flex items-center gap-2.5 mb-5">
               <div className="w-9 h-9 rounded-xl bg-ink flex items-center justify-center">
                 <span className="text-white font-display font-bold text-sm">Р</span>
@@ -107,7 +107,7 @@ export function Footer() {
             </div>
           </StaggerItem>
 
-          <StaggerItem className="md:col-span-2">
+          <StaggerItem className="md:col-span-3">
             <FooterColumn title="Услуги" id="services" open={openCol} onToggle={toggle}>
               <ul className="space-y-1">
                 {services.map((s) => (

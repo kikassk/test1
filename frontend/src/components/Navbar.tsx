@@ -84,7 +84,7 @@ export function Navbar() {
         className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-3.5"
       >
         <div
-          className={`mx-auto max-w-wrap rounded-[22px] border border-line bg-[#FAF7F1]/92 backdrop-blur-xl transition-all duration-500 ${
+          className={`mx-auto max-w-wrap rounded-[22px] border border-line bg-[#FAF7F1]/97 backdrop-blur-xl transition-all duration-500 ${
             scrolled ? "shadow-lift" : "shadow-card"
           }`}
         >
@@ -192,13 +192,6 @@ export function Navbar() {
             </nav>
 
             <div className="hidden shrink-0 items-center gap-4 lg:flex">
-              <a
-                href="tel:+74950000000"
-                className="hidden whitespace-nowrap text-[13px] font-semibold text-ink-700 transition-colors hover:text-accent xl:flex xl:items-center xl:gap-1.5"
-              >
-                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                +7 (495) 000-00-00
-              </a>
               <motion.button
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}

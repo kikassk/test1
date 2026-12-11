@@ -132,13 +132,13 @@ export function Hero() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.42} className="mt-9 flex items-center gap-6 border-t border-line-strong/50 pt-6">
-              <div>
-                <span className="block font-display text-5xl font-semibold leading-none tracking-tight text-ink sm:text-6xl">
+            <Reveal delay={0.42} className="mt-9 flex items-center gap-5 border-t border-line-strong/50 pt-6">
+              <div className="min-w-0">
+                <span className="block whitespace-nowrap font-display text-[2.6rem] font-semibold leading-none tracking-tight text-ink sm:text-5xl lg:text-6xl">
                   <CountUp to={100000} prefix="от " suffix=" ₽" />
                 </span>
               </div>
-              <span className="max-w-[150px] text-[11px] leading-relaxed text-muted">
+              <span className="max-w-[160px] text-[11px] leading-relaxed text-muted">
                 за одного человека<br />для семей — скидка 20%
               </span>
             </Reveal>
@@ -223,7 +223,7 @@ export function Hero() {
               </span>
             </motion.div>
 
-            <Reveal delay={0.54} className="relative z-10 mt-5 sm:mx-auto sm:max-w-[480px] lg:absolute lg:-bottom-14 lg:left-[-5.5rem] lg:mt-0 lg:w-[340px]">
+            <Reveal delay={0.54} className="relative z-10 mt-6 w-full max-w-[420px] lg:max-w-none">
               <LeadForm source="hero" compact title={null} className="shadow-pop" />
             </Reveal>
           </div>

@@ -72,7 +72,12 @@ export function SplitText({
   return (
     <MotionTag ref={ref as never} className={className} aria-label={text}>
       {words.map((word, index) => (
-        <span key={index} className="inline-block overflow-hidden align-bottom">
+        // padding + отрицательный margin: маска шире строки, чтобы
+        // overflow-hidden не срезал верхушки/низ выносных элементов
+        <span
+          key={index}
+          className="inline-block overflow-hidden align-bottom pt-[0.16em] pb-[0.18em] -mt-[0.16em] -mb-[0.18em]"
+        >
           <motion.span
             className="inline-block"
             aria-hidden="true"

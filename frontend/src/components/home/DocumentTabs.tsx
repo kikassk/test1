@@ -75,7 +75,7 @@ export function DocumentTabs() {
 
         <div className="grid lg:grid-cols-12 gap-10">
           <Reveal className="lg:col-span-4">
-            <h2 className="font-display font-semibold text-4xl sm:text-5xl leading-[1.02] text-ink">
+            <h2 className="font-display font-semibold text-[2rem] leading-[1.04] text-ink break-words sm:text-4xl lg:text-[2.5rem]">
               <SplitText text="ЧТО ПОТРЕБУЕТСЯ" stagger={0.018} />
             </h2>
             <p className="mt-5 text-ink-500 leading-relaxed max-w-sm">
