@@ -36,8 +36,9 @@ docker compose up --build
 - **API** (через nginx): http://localhost:3000/api
 - **Админка**: http://localhost:3000/admin
 
-Порт frontend привязан только к `127.0.0.1`; порты PostgreSQL и backend наружу
-не пробрасываются — API доступен через nginx frontend внутри Compose.
+Порт frontend привязан только к loopback (`127.0.0.1` и `::1`); порты
+PostgreSQL и backend наружу не пробрасываются — API доступен через nginx
+frontend внутри Compose.
 
 Перед запуском задайте в `.env` уникальный `ADMIN_TOKEN` длиной не менее 32
 байт, например сгенерированный командой `openssl rand -hex 32`. Backend

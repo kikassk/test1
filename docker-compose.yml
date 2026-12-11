@@ -53,7 +53,10 @@
       backend:
         condition: service_healthy
     ports:
+      # IPv4 и IPv6 loopback: localhost на Windows сначала резолвится в ::1,
+      # поэтому нужна явная привязка и к нему. На внешние интерфейсы не публикуется.
       - "127.0.0.1:3000:80"
+      - "[::1]:3000:80"
 
 volumes:
   postgres_data:
