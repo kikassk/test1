@@ -1,0 +1,13 @@
+[build]
+  base = "frontend"
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA: все пути отдаёт index.html, маршрутизацию делает React Router
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
