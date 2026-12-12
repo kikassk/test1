@@ -114,7 +114,7 @@ export function Hero() {
                 transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 0.72, 0.2, 1] }}
                 className="block"
               >
-                <span className="em">без лишней</span>
+                <span className="em">Прописка в Москве</span>
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 30, clipPath: "inset(0 0 30% 0)" }}
@@ -122,7 +122,7 @@ export function Hero() {
                 transition={{ duration: 0.8, delay: 0.24, ease: [0.22, 0.72, 0.2, 1] }}
                 className="block"
               >
-                неопределённости
+                на законных основаниях!
               </motion.span>
             </h1>
 
