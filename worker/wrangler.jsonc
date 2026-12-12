@@ -1,0 +1,16 @@
+{
+  "name": "registration-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-12",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "registration-pro",
+      "database_id": "995bcb92-c298-44b6-86fc-9d7d9d78f737",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "CORS_ORIGINS": "https://test1-f0c.pages.dev,http://localhost:4173,http://localhost:4174,http://127.0.0.1:4173,http://127.0.0.1:4174,http://localhost:5173,http://127.0.0.1:5173"
+  }
+}
