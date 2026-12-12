@@ -1,6 +1,7 @@
 import { Hero } from "../components/home/Hero"
 import { WhyUs } from "../components/home/WhyUs"
 import { ServicesIslands } from "../components/home/ServicesIslands"
+import { PremiumGallery } from "../components/home/PremiumGallery"
 import { Pricing } from "../components/home/Pricing"
 import { ToolsSection } from "../components/home/ToolsSection"
 import { HowItWorks } from "../components/home/HowItWorks"
@@ -30,6 +31,7 @@ export default function Home() {
       <WhyUs />
       <StatsBand />
       <ServicesIslands />
+      <PremiumGallery />
       <Pricing />
       <ToolsSection />
       <HowItWorks />
