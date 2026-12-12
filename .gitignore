@@ -2,6 +2,9 @@
 .env
 .env.local
 
+# Резервные копии БД на NAS (deploy/nas-backup.sh)
+deploy/backups/
+
 # Go
 backend/tmp/
 backend/server
