@@ -188,10 +188,10 @@ export default function BezSobstvennogoZhilya() {
             <Reveal delay={0.12} className="lg:col-span-5">
               <div className="hero-arch relative aspect-[4/3] overflow-hidden border border-line bg-canvas shadow-card">
                 <img
-                  src="/img/hero.jpg"
-                  alt="Светлая гостиная в жилом доме"
+                  src="/img/luxury-penthouse.jpg"
+                  alt="Панорамная гостиная пентхауса"
                   width={1600}
-                  height={1195}
+                  height={1200}
                   loading="eager"
                   className="absolute inset-0 h-full w-full object-cover photo-warm"
                 />

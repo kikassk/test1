@@ -190,9 +190,9 @@ export function Hero() {
             >
               <motion.img
                 src="/img/hero.jpg"
-                alt="Светлая гостиная в тёплых природных оттенках"
+                alt="Люксовая гостиная с люстрой в тёплых оттенках"
                 width={1600}
-                height={1195}
+                height={1068}
                 loading="eager"
                 style={{ y: reduceMotion ? 0 : photoY }}
                 className="absolute inset-0 h-[115%] w-full object-cover photo-warm will-change-transform animate-kenburns"

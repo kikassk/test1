@@ -165,10 +165,10 @@ export default function OKompanii() {
             <Reveal delay={0.12} className="lg:col-span-5">
               <div className="hero-arch relative aspect-[4/3] overflow-hidden border border-line bg-canvas shadow-soft">
                 <img
-                  src="/img/benefits.jpg"
-                  alt="Договор и ручка на столе"
+                  src="/img/luxury-dining.jpg"
+                  alt="Премиум-столовая с панорамными окнами и видом на город"
                   width={1600}
-                  height={1200}
+                  height={1068}
                   loading="eager"
                   className="absolute inset-0 h-full w-full object-cover photo-warm"
                 />
