@@ -58,6 +58,27 @@ export function HowItWorks() {
           </p>
         </Reveal>
 
+        {/* Фото-полоса: вечерний город над списком шагов */}
+        <Reveal className="mb-10">
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-line/40 aspect-[21/9]">
+            <img
+              src="/img/premium-skyline.jpg"
+              alt="Вечерний город: подсвеченные высотки"
+              width={1600}
+              height={1067}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover photo-warm"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/20 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">Москва</span>
+              <p className="mt-1 font-display text-lg font-semibold text-white sm:text-xl">
+                От первого вопроса до подачи — без сюрпризов
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
         <ol ref={listRef} className="relative max-w-5xl border-l border-line-strong/70 pl-6 sm:pl-10">
           {/* Прогресс-линия: заполняется по мере прохождения шагов */}
           <motion.span

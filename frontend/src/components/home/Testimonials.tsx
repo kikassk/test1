@@ -31,13 +31,31 @@ export function WorkStandards() {
           <span className="h-px flex-1 bg-line" aria-hidden="true" />
         </Reveal>
 
-        <Reveal className="mb-10 max-w-3xl">
-          <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            <SplitText text="ПОНЯТНЫЕ УСЛОВИЯ БЕЗ НЕОБОСНОВАННЫХ ОБЕЩАНИЙ" stagger={0.012} />
-          </h2>
-          <p className="mt-5 max-w-2xl leading-relaxed text-ink-500">
-            Помогаем с подготовкой и сопровождением, а полномочия по принятию решения <span className="em">остаются у государственного органа</span>.
-          </p>
+        <Reveal className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
+              <SplitText text="ПОНЯТНЫЕ УСЛОВИЯ БЕЗ НЕОБОСНОВАННЫХ ОБЕЩАНИЙ" stagger={0.012} />
+            </h2>
+            <p className="mt-5 max-w-2xl leading-relaxed text-ink-500">
+              Помогаем с подготовкой и сопровождением, а полномочия по принятию решения <span className="em">остаются у государственного органа</span>.
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="relative overflow-hidden rounded-3xl border border-line bg-line/40 aspect-[16/10]">
+              <img
+                src="/img/documents.jpg"
+                alt="Документы и ручка на столе"
+                width={1600}
+                height={1067}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover photo-warm"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" aria-hidden="true" />
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <p className="font-display text-base font-semibold text-white">Условия фиксируем до начала работ</p>
+              </div>
+            </div>
+          </div>
         </Reveal>
 
         <Stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" gap={0.09}>

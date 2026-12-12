@@ -43,10 +43,28 @@ export function FaqStrip() {
           <span className="h-px flex-1 bg-line" aria-hidden="true" />
         </Reveal>
 
-        <Reveal className="mb-10 max-w-3xl">
-          <h2 className="font-display font-semibold text-4xl sm:text-5xl lg:text-[56px] leading-[1.02] text-ink">
-            <SplitText text="ОТВЕТЫ НА ВАЖНЫЕ ВОПРОСЫ" stagger={0.018} />
-          </h2>
+        <Reveal className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <h2 className="max-w-3xl font-display font-semibold text-4xl sm:text-5xl lg:text-[56px] leading-[1.02] text-ink">
+              <SplitText text="ОТВЕТЫ НА ВАЖНЫЕ ВОПРОСЫ" stagger={0.018} />
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="relative overflow-hidden rounded-3xl border border-line bg-line/40 aspect-[16/9]">
+              <img
+                src="/img/premium-city-view.jpg"
+                alt="Вид из квартиры на вечерний город"
+                width={1600}
+                height={2133}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover photo-warm object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" aria-hidden="true" />
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <p className="font-display text-base font-semibold text-white">Отвечаем честно, без обещаний</p>
+              </div>
+            </div>
+          </div>
         </Reveal>
 
         <Stagger className="border-t border-line" gap={0.05} amount={0.1}>

@@ -103,9 +103,21 @@ export function ServicesIslands() {
 
         <Reveal delay={0.15} className="mt-6">
           <div className="flex flex-col items-start justify-between gap-5 rounded-4xl border border-dashed border-line-strong bg-surface/40 px-6 py-6 sm:flex-row sm:items-center sm:px-8 radius-br-lg">
-            <div>
-              <p className="font-display text-lg font-semibold text-ink">Не нашли свой вариант?</p>
-              <p className="mt-1 text-sm text-ink-500">Опишите задачу — поможем понять, какие вопросы нужно проверить.</p>
+            <div className="flex items-center gap-4">
+              <div className="hidden h-20 w-28 shrink-0 overflow-hidden rounded-2xl border border-line sm:block">
+                <img
+                  src="/img/moscow-premium.jpg"
+                  alt="Современный жилой комплекс"
+                  width={1600}
+                  height={1068}
+                  loading="lazy"
+                  className="h-full w-full object-cover photo-warm"
+                />
+              </div>
+              <div>
+                <p className="font-display text-lg font-semibold text-ink">Не нашли свой вариант?</p>
+                <p className="mt-1 text-sm text-ink-500">Опишите задачу — поможем понять, какие вопросы нужно проверить.</p>
+              </div>
             </div>
             <Magnetic strength={0.25}>
               <Link to="/order" className="btn-primary shrink-0" data-lead="situations">
