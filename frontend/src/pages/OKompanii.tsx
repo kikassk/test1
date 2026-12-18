@@ -351,17 +351,13 @@ export default function OKompanii() {
                 <dl className="mt-5 space-y-4 text-sm">
                   <div>
                     <dt className="text-ink/50">Организация</dt>
-                    <dd className="mt-1 font-display text-lg text-ink">ООО «РегистрацияПРО»</dd>
-                  </div>
-                  <div>
-                    <dt className="text-ink/50">ИНН</dt>
-                    <dd className="mt-1 font-display text-lg tabular-nums text-ink">7700000000</dd>
+                    <dd className="mt-1 font-display text-lg text-ink">Регистрация PRO</dd>
                   </div>
                   <div>
                     <dt className="text-ink/50">Телефон</dt>
                     <dd className="mt-1 font-display text-lg tabular-nums text-ink">
-                      <a href="tel:+74950000000" className="hover:text-accent">
-                        +7 (495) 000-00-00
+                      <a href="tel:+79605827246" className="hover:text-accent">
+                        +7 (960) 582-72-46
                       </a>
                     </dd>
                   </div>
@@ -370,7 +366,7 @@ export default function OKompanii() {
                     <dd className="mt-1 font-display text-lg text-ink">Москва</dd>
                   </div>
                 </dl>
-                <a href="tel:+74950000000" className="btn-primary mt-6 inline-flex !bg-accent">
+                <a href="tel:+79605827246" className="btn-primary mt-6 inline-flex !bg-accent">
                   <Phone className="h-4 w-4" aria-hidden="true" /> Позвонить
                 </a>
               </div>
@@ -470,7 +466,7 @@ export default function OKompanii() {
         <div className="mx-auto flex max-w-wrap items-start gap-3 px-5 text-xs leading-relaxed text-muted sm:px-8 lg:px-12">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
           <p>
-            ООО «РегистрацияПРО», ИНН 7700000000, Москва, +7 (495) 000-00-00. Мы не государственное учреждение,
+            Регистрация PRO, Москва, +7 (960) 582-72-46. Мы не государственное учреждение,
             решение принимает ГУВМ МВД России. 100 000 ₽ — стоимость услуги по организации оформления, это не
             государственная пошлина; для семьи (2+ чел.) — скидка 20%. Цены указаны как ориентировочные («от») и не
             являются публичной офертой. Мы не обещаем результат, точные сроки и не даём гарантий. Услуги по фиктивной

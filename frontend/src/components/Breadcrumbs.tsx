@@ -17,7 +17,7 @@ export function Breadcrumbs({ items, className = "" }: { items: Crumb[]; classNa
       "@type": "ListItem",
       position: i + 1,
       name: c.label,
-      ...(c.to ? { item: `https://registrationpro.ru${c.to}` } : {}),
+      ...(c.to ? { item: `https://registraciya-pro.ru${c.to}` } : {}),
     })),
   }
 

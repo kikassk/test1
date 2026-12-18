@@ -7,7 +7,7 @@ const sections = [
     title: "1. Общие положения",
     text: [
       "Настоящее согласие даётся мной, субъектом персональных данных, в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» на обработку моих персональных данных.",
-      "Согласие предоставляется оператору персональных данных — ООО «РегистрацияPRO» (далее — Оператор).",
+      "Согласие предоставляется оператору персональных данных — Регистрация PRO (далее — Оператор).",
     ],
   },
   {
@@ -32,7 +32,7 @@ const sections = [
   {
     title: "5. Срок действия",
     text: [
-      "Согласие действует до достижения целей обработки либо до отзыва согласия. Отозвать согласие можно направив письмо на info@registrationpro.ru.",
+      "Согласие действует до достижения целей обработки либо до отзыва согласия. Отозвать согласие можно направив письмо на info@registraciya-pro.ru.",
     ],
   },
   {
@@ -87,8 +87,8 @@ export default function Consent() {
           <Reveal className="border-t border-line pt-6">
             <p className="text-sm text-muted leading-relaxed">
               Вопросы по обработке персональных данных:{" "}
-              <a href="mailto:info@registrationpro.ru" className="text-accent underline underline-offset-2">
-                info@registrationpro.ru
+              <a href="mailto:info@registraciya-pro.ru" className="text-accent underline underline-offset-2">
+                info@registraciya-pro.ru
               </a>
               .
             </p>

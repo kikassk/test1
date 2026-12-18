@@ -176,8 +176,8 @@ export function LeadForm({
             role="alert"
           >
             {error}{" "}
-            <a href="tel:+74950000000" className="inline-flex items-center gap-1 font-medium underline">
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" /> +7 (495) 000-00-00
+            <a href="tel:+79605827246" className="inline-flex items-center gap-1 font-medium underline">
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" /> +7 (960) 582-72-46
             </a>
           </motion.div>
         )}
@@ -296,7 +296,7 @@ export function LeadForm({
 
       <noscript>
         <p className="text-xs text-muted mt-3">
-          Позвоните нам: <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+          Позвоните нам: <a href="tel:+79605827246">+7 (960) 582-72-46</a>
         </p>
       </noscript>
     </form>

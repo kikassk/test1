@@ -31,24 +31,26 @@ export default function Privacy() {
 
         <div className="prose prose-zinc prose-lg max-w-none prose-headings:font-display prose-headings:font-semibold prose-headings:text-ink prose-p:text-ink-500 prose-li:text-ink-500 prose-strong:text-ink prose-a:text-accent">
           <p>
-            ООО «РегистрацияPRO» (далее — «Оператор»), в соответствии с
+            Регистрация PRO (далее — «Оператор»), в соответствии с
             Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных»,
             устанавливает порядок обработки персональных данных и меры по
             обеспечению их безопасности.
           </p>
           <p>
             Настоящая политика применяется ко всей информации, которую Оператор
-            может получить о посетителях сайта registrationpro.ru (далее —
+            может получить о посетителях сайта registraciya-pro.ru (далее —
             «Сайт»).
           </p>
 
           <h2>1. Сведения об операторе</h2>
           <p>
-            ООО «РегистрацияPRO» · ИНН: 7700000000 · ОГРН: 1000000000000
+            Наименование: Регистрация PRO · город Москва
             <br />
-            Юр. адрес: 123456, г. Москва, ул. Примерная, д. 1, стр. 1
+            Работаем дистанционно по всей России и очно в Москве
             <br />
-            Email для обращений: info@registrationpro.ru
+            Телефон: +7 (960) 582-72-46
+            <br />
+            Email для обращений: info@registraciya-pro.ru
           </p>
 
           <h2>2. Какие персональные данные обрабатываются</h2>
@@ -91,7 +93,7 @@ export default function Privacy() {
             этом обрабатываются номер телефона и содержание переписки. Отправка
             сообщения в мессенджер осуществляется на основании вашего согласия,
             которое может быть отозвано в любой момент — для этого направьте
-            обращение на info@registrationpro.ru.
+            обращение на info@registraciya-pro.ru.
           </p>
 
           <h2>6. Меры по защите данных</h2>
@@ -110,8 +112,8 @@ export default function Privacy() {
           </p>
           <p>
             Для реализации прав направьте обращение на email:{" "}
-            <a href="mailto:info@registrationpro.ru">
-              info@registrationpro.ru
+            <a href="mailto:info@registraciya-pro.ru">
+              info@registraciya-pro.ru
             </a>
             . Срок рассмотрения обращения — до 10 календарных дней.
           </p>

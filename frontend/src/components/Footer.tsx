@@ -93,16 +93,16 @@ export function Footer() {
             </p>
             <div className="mt-6 flex flex-col gap-2">
               <a
-                href="tel:+74950000000"
+                href="tel:+79605827246"
                 className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-accent transition-colors"
               >
-                <Phone className="w-4 h-4" aria-hidden="true" /> +7 (495) 000-00-00
+                <Phone className="w-4 h-4" aria-hidden="true" /> +7 (960) 582-72-46
               </a>
               <a
-                href="mailto:info@registrationpro.ru"
+                href="mailto:info@registraciya-pro.ru"
                 className="inline-flex items-center gap-2 text-sm text-ink-500 hover:text-accent transition-colors"
               >
-                <Mail className="w-4 h-4" aria-hidden="true" /> info@registrationpro.ru
+                <Mail className="w-4 h-4" aria-hidden="true" /> info@registraciya-pro.ru
               </a>
             </div>
           </StaggerItem>
@@ -164,7 +164,7 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pt-8 border-t border-line text-xs text-muted">
           <p>
-            © {new Date().getFullYear()} ООО «РегистрацияPRO». Все права защищены.
+            © {new Date().getFullYear()} Регистрация PRO. Все права защищены.
             <span className="block mt-1 md:mt-0 md:inline md:ml-4">
               Пн–Пт 9:00–19:00 · Сб 10:00–16:00
             </span>
@@ -187,7 +187,7 @@ export function Footer() {
 
         <div className="mt-6 flex items-start gap-2 text-xs text-muted">
           <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
-          <span>г. Москва, ул. Примерная, д. 1, офис 101</span>
+          <span>Москва · работаем дистанционно по РФ и очно</span>
         </div>
       </div>
     </footer>

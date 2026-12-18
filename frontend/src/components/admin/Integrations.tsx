@@ -175,7 +175,7 @@ export function Integrations({ token }: { token: string }) {
           <input
             value={whatsappNumber}
             onChange={(e) => setWhatsappNumber(e.target.value)}
-            placeholder="+7 (495) 000-00-00"
+            placeholder="+7 (960) 582-72-46"
             className={inputCls}
           />
         </label>

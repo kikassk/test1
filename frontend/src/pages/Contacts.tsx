@@ -7,15 +7,15 @@ import { LeadForm } from "../components/LeadForm"
 const cards = [
   {
     icon: <MapPin className="w-5 h-5" />,
-    title: "Адрес офиса",
-    body: <>г. Москва, ул. Примерная, д. 1, офис 101</>,
+    title: "Адрес",
+    body: <>Москва · работаем дистанционно по РФ и очно</>,
   },
   {
     icon: <Phone className="w-5 h-5" />,
     title: "Телефон",
     body: (
-      <a href="tel:+74950000000" className="hover:text-accent transition-colors">
-        +7 (495) 000-00-00
+      <a href="tel:+79605827246" className="hover:text-accent transition-colors">
+        +7 (960) 582-72-46
       </a>
     ),
   },
@@ -23,8 +23,8 @@ const cards = [
     icon: <Mail className="w-5 h-5" />,
     title: "Email",
     body: (
-      <a href="mailto:info@registrationpro.ru" className="hover:text-accent transition-colors">
-        info@registrationpro.ru
+      <a href="mailto:info@registraciya-pro.ru" className="hover:text-accent transition-colors">
+        info@registraciya-pro.ru
       </a>
     ),
   },
@@ -41,8 +41,8 @@ const cards = [
   },
   {
     icon: <Building2 className="w-5 h-5" />,
-    title: "Реквизиты",
-    body: <>ООО «РегистрацияPRO» · ИНН 7700000000 · ОГРН 1000000000000</>,
+    title: "Организация",
+    body: <>Регистрация PRO · Москва и регионы РФ</>,
   },
 ]
 
@@ -115,21 +115,13 @@ export default function Contacts() {
             Реквизиты для оплаты
           </h2>
           <div className="grid sm:grid-cols-2 gap-x-12 gap-y-3 text-sm text-ink-500 bg-surface border border-line rounded-2xl p-6">
-            <p><strong className="text-ink">Наименование:</strong> ООО «РегистрацияPRO»</p>
-            <p><strong className="text-ink">ИНН:</strong> 7700000000</p>
-            <p><strong className="text-ink">КПП:</strong> 770001001</p>
-            <p><strong className="text-ink">ОГРН:</strong> 1000000000000</p>
-            <p><strong className="text-ink">Р/с:</strong> 40702810400000000012</p>
-            <p><strong className="text-ink">БИК:</strong> 044525225</p>
-            <p><strong className="text-ink">К/с:</strong> 30101810400000000225</p>
-            <p><strong className="text-ink">Банк:</strong> ПАО «Банк», г. Москва</p>
+            <p><strong className="text-ink">Наименование:</strong> Регистрация PRO</p>
+            <p><strong className="text-ink">Телефон:</strong> +7 (960) 582-72-46</p>
+            <p><strong className="text-ink">Email:</strong> info@registraciya-pro.ru</p>
+            <p><strong className="text-ink">Город:</strong> Москва</p>
             <p className="sm:col-span-2">
-              <strong className="text-ink">Юр. адрес:</strong> 123456, г. Москва,
-              ул. Примерная, д. 1, стр. 1
-            </p>
-            <p className="sm:col-span-2 text-muted text-xs">
-              Реквизиты приведены для примера на тестовом сайте и подлежат
-              замене на фактические данные организации.
+              <strong className="text-ink">Реквизиты для оплаты:</strong> предоставляем
+              по запросу после заключения договора.
             </p>
           </div>
 
@@ -149,9 +141,9 @@ export default function Contacts() {
               <span>Рассчитать стоимость</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </Link>
-            <a href="tel:+74950000000" className="btn-outline">
+            <a href="tel:+79605827246" className="btn-outline">
               <Phone className="w-4 h-4" aria-hidden="true" />
-              +7 (495) 000-00-00
+              +7 (960) 582-72-46
             </a>
           </div>
         </Reveal>

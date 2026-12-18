@@ -273,8 +273,8 @@ export function Navbar() {
             </nav>
 
             <div className="px-8 pb-10 space-y-4 border-t border-line pt-6">
-              <a href="tel:+74950000000" className="flex items-center gap-2 text-ink-700 font-medium">
-                <Phone className="w-4 h-4" aria-hidden="true" /> +7 (495) 000-00-00
+              <a href="tel:+79605827246" className="flex items-center gap-2 text-ink-700 font-medium">
+                <Phone className="w-4 h-4" aria-hidden="true" /> +7 (960) 582-72-46
               </a>
               <p className="text-xs text-muted leading-relaxed">
                 Мы не государственное учреждение. Решение о регистрации принимает

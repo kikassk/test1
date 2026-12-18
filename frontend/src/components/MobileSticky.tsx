@@ -45,7 +45,7 @@ export function MobileSticky({ source = "sticky" }: { source?: string }) {
         >
           <div className="flex items-stretch gap-2 px-4 py-3">
             <a
-              href="tel:+74950000000"
+              href="tel:+79605827246"
               className="btn-outline flex items-center justify-center px-4 shrink-0"
               aria-label="Позвонить"
               data-lead={`${source}-phone`}
